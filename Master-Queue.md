@@ -1,4 +1,4 @@
-# Master Queue
+## Description
 
 During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value.
 
