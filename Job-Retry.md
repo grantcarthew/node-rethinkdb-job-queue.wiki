@@ -14,7 +14,7 @@ As you can see, to disable the retry process and make jobs retry as soon as poss
 
 If we take the job default properties and the Master Queue default `masterReviewPeriod` which is 310 seconds, then the following sequence of events will occur:
 
-1.  Job has never been processed and has default properties.
+1.  The job has never been processed and has default properties.
 
     -   `status = 'waiting'`
     -   `timeout = 300`
@@ -22,48 +22,48 @@ If we take the job default properties and the Master Queue default `masterReview
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
-2.   Job is retrieved from database setting the `dateRetry` value.
+2.   The job is retrieved from the database setting the `dateRetry` value.
 
     -   `status = 'active'`
     -   `dateRetry = now() + timeout`
 
-3.   Job fails for some reason.
+3.   The job fails for some reason.
 
     -   `status = 'retry'`
     -   `retryCount = 1`
 
-4.   Job remains inactive within the database until after __300__ seconds.
+4.   The job remains inactive within the database until after __300__ seconds.
 
-5.   Master Queue database review is initiated and the job is retrieved from the database for first retry.
+5.   The Master Queue database review is initiated and the job is retrieved from the database for first retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)` _900 seconds_
 
-6.   Job fails again for some reason.
+6.   The job fails again for some reason.
 
     -   `status = 'retry'`
     -   `retryCount = 2`
 
-7.   Job remains inactive within the database until after __900__ seconds.
+7.   The job remains inactive within the database until after __900__ seconds.
 
-8.   Master Queue database review is initiated and the job is retrieved from the database for second retry.
+8.   The Master Queue database review is initiated and the job is retrieved from the database for second retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)`
 
-9.   Job fails for some reason.
+9.   The job fails again. What is wrong with this job?
 
     -   `status = 'retry'`
     -   `retryCount = 3`
 
-10.   Job remains inactive within the database until after __1500__ seconds.
+10.   The job remains inactive within the database until after __1500__ seconds.
 
-11.   Master Queue database review is initiated and the job is retrieved from the database for third and final retry.
+11.   The Master Queue database review is initiated and the job is retrieved from the database for third and final retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
 
-12.   Job fails for some reason.
+12.   The job fails for the last time.
 
     -   `status = 'failed'`
 
