@@ -18,6 +18,8 @@ The `dateRetry` value is calculated from the following formula:
 now() + job.timeout + ( job.retryDelay * job.retryCount )
  ```
 
+Again, for more detail see the [[Job Retry]] document.
+
 If a job is `active` and the current time is past the `dateRetry` value, the job is updated to a `timeout` status and the priority is set to `retry` (a stored value of 1) which is the highest priority. The jobs `retryCount` value is incremented.
 
 It is worth noting that the database review process is called when the `queue.process()` function is first called. This means that if you don't have a master queue, orphaned jobs will still be updated on process restart.
