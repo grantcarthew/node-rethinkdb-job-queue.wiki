@@ -6,7 +6,9 @@ Job objects can also be accessed during execution of the `queue.process()` callb
 
 The methods below can be used to interact with the job objects.
 
-### `cleanCopy` _getter_
+### `cleanCopy`
+
+__Type:__ object getter
 
 __Returns:___ A JavaScript Object populated with the properties of the job.
 
