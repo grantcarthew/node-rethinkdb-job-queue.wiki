@@ -1,4 +1,4 @@
-When creating jobs you have an option of setting the `retryMax` and `retryDelay` values. Both of these values will determine what will happen if a job fails either by a worker node not responding or the job process failing.
+When creating jobs objects you have the option of setting the `retryMax` and `retryDelay` values. Both of these values will determine what will happen if a job fails either by a worker node not responding or the job process failing.
 
 Every job has a property called `dateRetry` which is used to determine if the job is ready for processing after a failure has occurred. The `dateRetry` value is set when the job is retrieved from the database for processing. The retrieval query will not return jobs where the `dateRetry` value is greater than the current date time value.
 
