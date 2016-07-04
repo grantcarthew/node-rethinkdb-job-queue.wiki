@@ -13,7 +13,7 @@ However, if a queue worker node fails for any reason whilst working on a job, th
 
 To ensure the job is not forgotten, `rethinkdb-job-queue` has an option called `isMaster` you can pass when creating a Queue. The `isMaster` option defaults to `true` if not supplied. There should be at least one master node per queue.
 
-It is worth noting that only one master can be enabled per process. If the node process already has a queue that is a master, then creating more master queues will not start more masters.
+> It is worth noting that only one master can be enabled per process. If the node process already has a queue that is a master, then creating more master queues will not start more masters.
 
 When a queue node is a master, it will review the queue database backing table based on the `masterReviewPeriod` option which defaults to 310 seconds or 5 minutes and 10 seconds. This is 10 seconds past the default job timeout value of 300 seconds.
 
@@ -27,10 +27,10 @@ It is worth noting that the database review process is called when the `queue.pr
 
 ### Delayed Job Processing
 
-In a busy queue the database will be queried often on completion of jobs to find more jobs to process. This includes finding jobs with a status of `waiting` or `retry`.
+In a busy queue the database will be queried often on completion of jobs to find more jobs to process. This includes finding jobs with a status of `waiting`, `timeout`, or `retry`.
 
 If the last job in the queue fails and the `retryDelay` value is not 0, the jobs status will be set to 'retry' and the queue will enter an idle state.
 
 Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
 
-To prevent this situation from occurring the Master Queue will initiate a queue process task causing the last job to be processed.
+To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Master Queue database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
