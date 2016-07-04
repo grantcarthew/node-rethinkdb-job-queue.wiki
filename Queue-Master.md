@@ -2,7 +2,7 @@
 
 The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed.
 
-During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'retry' and the job will be delayed based on the `retryDelay` and `retryCount` values. See [[Job Retry]] for more detail on the delay process.
+During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'retry' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail on the delay process.
 
 However, if a queue worker node fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
