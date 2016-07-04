@@ -12,10 +12,11 @@ The plan in the future is to move this to an exponential formula once `RethinDB`
 
 As you can see, to disable the retry process and make jobs retry as soon as possible, simply set the `retryDelay` to zero.
 
-If we take the default values for the `retryMax` which is 3, and `retryDelay` which is 600 seconds (10 minutes), then the following sequence of events will occur:
+If we take the job default properties and the Master Queue default `masterReviewPeriod` which is 310 seconds, then the following sequence of events will occur:
 
 1.  Job has never been processed and has default properties.
 
+    -   `status = 'waiting'`
     -   `timeout = 300`
     -   `retryCount = 0`
     -   `retryMax = 3`
@@ -23,37 +24,49 @@ If we take the default values for the `retryMax` which is 3, and `retryDelay` wh
 
 2.   Job is retrieved from database setting the `dateRetry` value.
 
+    -   `status = 'active'`
     -   `dateRetry = now() + timeout`
 
-3.   Job fails for some reason, worker node is still functioning.
+3.   Job fails for some reason.
 
+    -   `status = 'retry'`
     -   `retryCount = 1`
-    -   `status` = 'retry'
 
--   Job is available to be retrieved from the database after __300__ seconds.
+4.   Job remains inactive within the database until after __300__ seconds.
 
--   Job is retrieved from database setting the `dateRetry` value.
+5.   Master Queue database review is initiated and the job is retrieved from the database for first retry.
 
-    -   `dateRetry = now + timeout + (retryDelay * retryCount)`
+    -   `status = 'active'`
+    -   `dateRetry = now + timeout + (retryDelay * retryCount)` _900 seconds_
 
--   Job fails for some reason.
+6.   Job fails again for some reason.
 
+    -   `status = 'retry'`
     -   `retryCount = 2`
 
--   Job is available to be retrieved from the database after __900__ seconds.
+7.   Job remains inactive within the database until after __900__ seconds.
 
--   Job is retrieved from database setting the `dateRetry` value.
+8.   Master Queue database review is initiated and the job is retrieved from the database for second retry.
 
+    -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)`
 
--   Job fails for some reason.
+9.   Job fails for some reason.
 
+    -   `status = 'retry'`
     -   `retryCount = 3`
 
--   Job is available to be retrieved from the database after __1500__ seconds.
+10.   Job remains inactive within the database until after __1500__ seconds.
 
--   Job is retrieved from database setting the `dateRetry` value.
+11.   Master Queue database review is initiated and the job is retrieved from the database for third and final retry.
 
-    -   This is redundant because the job has hard failed, however it is easier to set the value than add branching logic for this one case.
+    -   `status = 'active'`
+    -   `dateRetry = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
 
--   Job has hard failed and will no longer be retrieved from the database.
+12.   Job fails for some reason.
+
+    -   `status = 'failed'`
+
+13.   Because the job status is set to failed it will no longer be retrieved from the database.
+
+
