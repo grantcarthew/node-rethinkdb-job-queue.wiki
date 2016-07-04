@@ -34,7 +34,7 @@ If we take the job default properties and the Master Queue default `masterReview
 
 4.   The job remains inactive within the database until after __300__ seconds.
 
-5.   The Master Queue database review is initiated and the job is retrieved from the database for first retry.
+5.   The Master Queue database review is initiated and the job is retrieved from the database for the first retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)`
@@ -46,7 +46,7 @@ If we take the job default properties and the Master Queue default `masterReview
 
 7.   The job remains inactive within the database until after __900__ seconds.
 
-8.   The Master Queue database review is initiated and the job is retrieved from the database for second retry.
+8.   The Master Queue database review is initiated and the job is retrieved from the database for the second retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)`
@@ -58,7 +58,7 @@ If we take the job default properties and the Master Queue default `masterReview
 
 10.   The job remains inactive within the database until after __1500__ seconds.
 
-11.   The Master Queue database review is initiated and the job is retrieved from the database for third and final retry.
+11.   The Master Queue database review is initiated and the job is retrieved from the database for the third and final retry.
 
     -   `status = 'active'`
     -   `dateRetry = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
