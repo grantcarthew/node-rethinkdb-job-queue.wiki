@@ -14,24 +14,21 @@ As you can see, to disable the retry process and make jobs retry as soon as poss
 
 If we take the default values for the `retryMax` which is 3, and `retryDelay` which is 600 seconds (10 minutes), then the following sequence of events will occur:
 
-1.  Job has never been processed.
-
-    -   `retryCount = 0`
-
--   Job has defaults properties.
+1.  Job has never been processed and has default properties.
 
     -   `timeout = 300`
     -   `retryCount = 0`
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
--   Job is retrieved from database setting the `dateRetry` value.
+2.   Job is retrieved from database setting the `dateRetry` value.
 
     -   `dateRetry = now() + timeout`
 
--   Job fails for some reason.
+3.   Job fails for some reason, worker node is still functioning.
 
     -   `retryCount = 1`
+    -   `status` = 'retry'
 
 -   Job is available to be retrieved from the database after __300__ seconds.
 
