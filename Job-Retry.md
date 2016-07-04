@@ -37,7 +37,7 @@ If we take the job default properties and the Master Queue default `masterReview
 5.   The Master Queue database review is initiated and the job is retrieved from the database for first retry.
 
     -   `status = 'active'`
-    -   `dateRetry = now + timeout + (retryDelay * retryCount)` _900 seconds_
+    -   `dateRetry = now + timeout + (retryDelay * retryCount)`
 
 6.   The job fails again for some reason.
 
