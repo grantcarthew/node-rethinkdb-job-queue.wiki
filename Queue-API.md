@@ -1,4 +1,4 @@
-## `Queue(options, dbConfig)`
+### `Queue(options, dbConfig)`
 
 __Returns__: A new job `Queue` JavaScript object.
 
@@ -74,7 +74,7 @@ const processJobsQueue = jobQueue(options, dbConfig)
 
 <a name="create" />
 
-## `create(queueName)`
+### `create(queueName)`
 
 __Returns__: Promise resolving to a `Queue` object.
 
@@ -102,3 +102,7 @@ localQFactory.create(emailJobQueue).then((newQueue) => {
   emailJobQueue = newQueue
 }).catch(console.error)
 ```
+
+### `cancelJob`
+
+TODO: add notes about err.cancelJob and err.cancelReason (maybe under queue.process)
