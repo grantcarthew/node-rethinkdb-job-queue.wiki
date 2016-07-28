@@ -2,7 +2,7 @@
 
 ### `Queue.createJob()`
 
-__Returns:__ Single JavaScript Job object.
+__Returns:__ `Object` Single JavaScript Job object.
 
 __Example:__
 
@@ -14,7 +14,7 @@ let job = q.createJob()
 
 ### `Queue.createJob(Integer)`
 
-__Returns:__ Array of JavaScript Job objects.
+__Returns:__ `[Object]` Array of JavaScript Job objects.
 
 __Example:__
 
@@ -52,7 +52,9 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
 
 You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like. There is a [[Job.setPayload]] method you can call to add a `Job.payload` property, however there is no difference to calling that method or simply doing `Job.payload = <some data>`.
 
-After adding your custom job data you will be required to call [[Queue.addJob]] to add the job to the queue. For example:
+After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing.
+
+Here is an example of creating a single job and adding it to the Queue using custom job properties:
 
 ```js
 
@@ -65,7 +67,8 @@ job.subject = 'Registration for superheros.com'
 job.body = 'Click this link to activate your account on superheros.com'
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is a valid job object with updated properties
+  // savedJobs is an array of one item which is a valid job objects with updated properties
+  console.log(savedJobs[0].recipient) // Logs 'flash@fast.net'
 }).catch((err) => {
   console.error(err)
 })
@@ -82,7 +85,7 @@ const job = q.createJob().setPayload({ // some custom object or data })
 
 q.addJob(job).then((savedJobs) => {
   // savedJobs is an array of valid job objects with updated properties
-  console.dir(savedJobs[0].payload) // { // some custom object or data }
+  console.dir(savedJobs[0].payload) // Logs { // some custom object or data }
 }).catch((err) => {
   console.error(err)
 })
