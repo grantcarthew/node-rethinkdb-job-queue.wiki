@@ -163,7 +163,7 @@ q.addJob(job).then((savedJobs) => {
 
 ```
 
-### Batch of Jobs
+### Create Multiple Jobs
 
 Here we are using the `Number` parameter to create multiple jobs:
 
@@ -180,6 +180,33 @@ for (let j of jobs) {
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of valid job objects with updated properties
   console.dir(savedJobs[0].data) // Logs 'information'
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+### Multiple Jobs with Custom Options
+
+This example will create multiple jobs with different options than the default:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const options = {
+  priority: 'highest',
+  retryMax: 2
+}
+const jobs = q.createJob(options, 100)
+
+jobs.map((j, i) => {
+  j.path = '\mnt\Store\ProcessFile' + i
+})
+
+q.addJob(jobs).then((savedJobs) => {
+  // savedJobs is an array of valid job objects with updated properties
+  console.dir(savedJobs[0].path) // Logs { path: '\mnt\Store\ProcessFile0' }
 }).catch((err) => {
   console.error(err)
 })
