@@ -1,3 +1,29 @@
+## Method Signature
+
+### `Queue.createJob()`
+
+__Returns:__ Single JavaScript Job object.
+
+__Example:__
+
+```js
+
+let job = q.createJob()
+
+```
+
+### `Queue.createJob(Integer)`
+
+__Returns:__ Array of JavaScript Job objects.
+
+__Example:__
+
+```js
+
+let jobs = q.createJob(100)
+
+```
+
 ## Description
 
 To add jobs to the queue you need to have the basic object structure required for `rethinkdb-job-queue` to be able to work with the data.
