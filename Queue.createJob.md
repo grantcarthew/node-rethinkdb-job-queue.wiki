@@ -2,7 +2,7 @@
 
 ### `Queue.createJob()`
 
-__Returns:__ `Object` Single JavaScript Job object.
+__Returns:__ `Object` - A single JavaScript Job object.
 
 __Example:__
 
@@ -14,9 +14,9 @@ let job = q.createJob()
 
 ### `Queue.createJob(Options)`
 
-__Parameter:__ [[Job Options]] - A JavaScript object to customize the options for the job.
+__Parameter:__ [[Options|Job Options]] - A JavaScript object to customize the options for the job.
 
-__Returns:__ `Object` Single JavaScript Job object.
+__Returns:__ `Object` - A single JavaScript Job object.
 
 __Example:__
 
@@ -35,7 +35,7 @@ __Parameter:__ `Number` - An integer used to create a batch of Job objects.
 
 A valid `Number` will be an integer > 0. There is no upper limit.
 
-__Returns:__ `[Object]` Array of JavaScript Job objects.
+__Returns:__ `[Object]` - An array of JavaScript Job objects.
 
 __Example:__
 
@@ -47,13 +47,13 @@ let jobs = q.createJob(100)
 
 ### `Queue.createJob(Options, Number)`
 
-__Parameter:__ [[Job Options]] - A JavaScript object to customize the options for the job.
+__Parameter:__ [[Options|Job Options]] - A JavaScript object to customize the options for the jobs.
 
 __Parameter:__ `Number` - An integer used to create a batch of Job objects.
 
 A valid `Number` will be an integer > 0. There is no upper limit.
 
-__Returns:__ `[Object]` Array of JavaScript Job objects.
+__Returns:__ `[Object]` - An array of JavaScript Job objects.
 
 __Example:__
 
