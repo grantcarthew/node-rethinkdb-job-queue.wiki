@@ -94,7 +94,7 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
 
 You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like. There is a [[Job.setPayload]] method you can call to add a `Job.payload` property, however there is no difference to calling that method or simply doing `Job.payload = <some data>`.
 
-After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing.
+After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. __Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing__.
 
 Here is an example of creating a single job and adding it to the Queue using custom job properties:
 
@@ -109,7 +109,7 @@ job.subject = 'Registration for superheros.com'
 job.body = 'Click this link to activate your account on superheros.com'
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of one item which is a valid job objects with updated properties
+  // savedJobs is an array of one item which is a valid job object with updated properties
   console.log(savedJobs[0].recipient) // Logs 'flash@fast.net'
 }).catch((err) => {
   console.error(err)
@@ -123,18 +123,39 @@ Here is another example using the [[Job.setPayload]] method. This will create a 
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const job = q.createJob().setPayload({ // some custom object or data })
+const job = q.createJob().setPayload({ path: '\mnt\Videos\xyz.vid' })
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of valid job objects with updated properties
-  console.dir(savedJobs[0].payload) // Logs { // some custom object or data }
+  // savedJobs is an array of one item which is a valid job object with updated properties
+  console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
 }).catch((err) => {
   console.error(err)
 })
 
 ```
 
-Here we are using the `Integer` parameter to create multiple jobs:
+This example will customize the created job with different options than the default:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const options = {
+  priority: 'highest',
+  retryMax: 2
+}
+const job = q.createJob(options).setPayload({ path: '\mnt\Videos\xyz.vid' })
+
+q.addJob(job).then((savedJobs) => {
+  // savedJobs is an array of valid job objects with updated properties
+  console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+Here we are using the `Number` parameter to create multiple jobs:
 
 ```js
 
@@ -148,7 +169,7 @@ for (let j of jobs) {
 
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of valid job objects with updated properties
-  console.dir(savedJobs[0].data) // { // some custom object or data }
+  console.dir(savedJobs[0].data) // Logs 'information'
 }).catch((err) => {
   console.error(err)
 })
