@@ -96,6 +96,10 @@ You will notice there are no properties to hold your job data. You can decorate 
 
 After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. __Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing__.
 
+## Examples
+
+### Single Job with Custom Properties
+
 Here is an example of creating a single job and adding it to the Queue using custom job properties:
 
 ```js
@@ -117,6 +121,8 @@ q.addJob(job).then((savedJobs) => {
 
 ```
 
+### Single Job with Payload Property
+
 Here is another example using the [[Job.setPayload]] method. This will create a `Job.payload` property containing the custom job data:
 
 ```js
@@ -133,6 +139,8 @@ q.addJob(job).then((savedJobs) => {
 })
 
 ```
+
+### Single Job with Custom Options
 
 This example will customize the created job with different options than the default:
 
@@ -154,6 +162,8 @@ q.addJob(job).then((savedJobs) => {
 })
 
 ```
+
+### Batch of Jobs
 
 Here we are using the `Number` parameter to create multiple jobs:
 
