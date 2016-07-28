@@ -78,10 +78,32 @@ Here is another example using the [[Job.setPayload]] method. This will create a 
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const job = q.createJob().setPayload({ // some custom object })
+const job = q.createJob().setPayload({ // some custom object or data })
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is a valid job object with updated properties
+  // savedJobs is an array of valid job objects with updated properties
+  console.dir(savedJobs[0].payload) // { // some custom object or data }
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+Here we are using the `Integer` parameter to create multiple jobs:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const jobs = q.createJob(100)
+
+for (let j of jobs) {
+  j.data = 'information' // Any job data or payload
+}
+
+q.addJob(jobs).then((savedJobs) => {
+  // savedJobs is an array of valid job objects with updated properties
+  console.dir(savedJobs[0].data) // { // some custom object or data }
 }).catch((err) => {
   console.error(err)
 })
