@@ -2,7 +2,7 @@
 
 To add jobs to the queue you need to have the basic structure of a job required for `rethinkdb-job-queue` to be able to work with the data.
 
-You use the `Queue.createJob()` method to get the produce a job object that looks like the following:
+You use the `Queue.createJob()` method to produce a job object that looks like the following:
 
 ```js
 
@@ -26,7 +26,7 @@ You use the `Queue.createJob()` method to get the produce a job object that look
 
 You will notice there are no properties to hold your job data. You can decorate the job object with any property you like. There is a [[Job.setPayload]] method you can call to add a `Job.payload` property however there is no difference to calling that method or simply doing `Job.payload = <some data>`.
 
-So once you have this job object you can feel free to add properties to it anyway you like. For example:
+So once you have this job object you can feel free to add properties to it anyway you like. After adding your custom job data you will be required to call [[Queue.addJob]] to add the job to the queue. For example:
 
 ```js
 
