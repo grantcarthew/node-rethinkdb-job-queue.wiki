@@ -113,7 +113,7 @@ job.subject = 'Registration for superheros.com'
 job.body = 'Click this link to activate your account on superheros.com'
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of one item which is a valid job object with updated properties
+  // savedJobs is an array of one item which is a valid job object
   console.log(savedJobs[0].recipient) // Logs 'flash@fast.net'
 }).catch((err) => {
   console.error(err)
@@ -132,7 +132,7 @@ const q = new Queue()
 const job = q.createJob().setPayload({ path: '\mnt\Videos\xyz.vid' })
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of one item which is a valid job object with updated properties
+  // savedJobs is an array of one item which is a valid job object
   console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
 }).catch((err) => {
   console.error(err)
@@ -155,7 +155,7 @@ const options = {
 const job = q.createJob(options).setPayload({ path: '\mnt\Videos\xyz.vid' })
 
 q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of valid job objects with updated properties
+  // savedJobs is an array of valid job objects
   console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
 }).catch((err) => {
   console.error(err)
@@ -163,7 +163,7 @@ q.addJob(job).then((savedJobs) => {
 
 ```
 
-### Create Multiple Jobs
+### Multiple Jobs with Default Options
 
 Here we are using the `Number` parameter to create multiple jobs:
 
@@ -178,7 +178,7 @@ for (let j of jobs) {
 }
 
 q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of valid job objects with updated properties
+  // savedJobs is an array of valid job objects
   console.dir(savedJobs[0].data) // Logs 'information'
 }).catch((err) => {
   console.error(err)
@@ -205,7 +205,7 @@ jobs.map((j, i) => {
 })
 
 q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of valid job objects with updated properties
+  // savedJobs is an array of valid job objects
   console.dir(savedJobs[0].path) // Logs { path: '\mnt\Store\ProcessFile0' }
 }).catch((err) => {
   console.error(err)
