@@ -2,7 +2,7 @@
 
 To add jobs to the queue you need to have the basic structure of a job required for `rethinkdb-job-queue` to be able to work with the data.
 
-You use the `Queue.createJob()` method to get the basic job structure which will produce a job object that looks like the following:
+You use the `Queue.createJob()` method to get the produce a job object that looks like the following:
 
 ```js
 
@@ -19,7 +19,29 @@ You use the `Queue.createJob()` method to get the basic job structure which will
   log: [],
   dateCreated: 2016-07-27T22:54:45.811Z,
   dateRetry: 2016-07-27T22:54:45.811Z,
-  queueId: 'WebDev:rjqJobQueue:rjqJobList:11761:89c2d49e-5a04-4d9b-b08e-48908625ea64',
+  queueId: 'WebDev:rjqJobQueue:rjqJobList:11761:89c2d49e-5a04-4d9b-b08e-48908625ea64'
 }
+
+```
+
+You will notice there are no properties to hold your job data. You can decorate the job object with any property you like. There is a [[Job.setPayload]] method you can call to add a `Job.payload` property however there is no difference to calling that method or simply doing `Job.payload = <some data>`.
+
+So once you have this job object you can feel free to add properties to it anyway you like. For example:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const job = q.createJob()
+
+job.recipient = 'flash@fast.net'
+job.subject = 'Registration for superheros.com'
+job.body = 'Click this link to activate your account on superheros.com'
+
+q.addJob(job).then((savedJobs) => {
+  // savedJobs is a valid job object with updated properties
+}).catch((err) => {
+  console.error(err)
+})
 
 ```
