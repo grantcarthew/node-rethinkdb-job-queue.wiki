@@ -4,5 +4,6 @@
 
 *   [[Queue.createJob]]
 *   [[Queue.addJob]]
+*   [[Queue.process]]
 
 [[Job API]]
