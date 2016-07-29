@@ -26,11 +26,11 @@ After calling [[Queue.createJob]] you will have a valid Job object which is only
 
 At this point in time, the Job is not in the Queue and will not be processed. Calling `Queue.addJob(job)` will save the job into the backing database table and expose the job to any node available to process it.
 
-### Why separate createJob and addJob?
+### Why separate [[Queue.createJob]] and [[Queue.addJob]]?
 
 To reduce database touch points the `createJob` Queue method only creates Job objects locally in the node the Queue process is on. If you do not add the Job objects to the Queue by calling `addJob` they will never be saved into the backing database and will never be processed.
 
-This allows you to create multiple jobs, many millions of job object, without causing inserts into the database. Once you have configured the multiple jobs with the job data, simply add all the jobs to the Queue at once. By passing an array of jobs to `Queue.addJob(jobs)` they will all be saved to the database with one insert.
+This allows you to create multiple jobs, many millions of Job object, without causing inserts into the database. Once you have configured the multiple jobs with the job data, simply add all the jobs to the Queue at once. By passing an array of jobs to `Queue.addJob(jobs)` they will all be saved to the database with one insert.
 
 ## Examples
 
@@ -58,7 +58,7 @@ jobs.map((j, i) => {
 
 // This is the only time the database is touched inserting 100 jobs
 q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of valid job objects
+  // savedJobs is an array of valid Job objects
   console.dir(savedJobs[0].path) // Logs { path: '\mnt\Store\ProcessFile0' }
 }).catch((err) => {
   console.error(err)
