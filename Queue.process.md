@@ -33,3 +33,22 @@ On completion of your processing call the `next(err, data)` function to let the 
 ### `next(err, data)`
 
 When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler.
+
+If the job processing has failed, create a new error object and pass it in as the only argument.
+
+```js
+
+const err = new Error('Watch out for them gamma rays')
+next(err)
+
+```
+
+This will fail the job in the database and begin the [[Job Retry]] process. If the job is unrecoverable and you wish to cancel it preventing any retry attempt, populate the Error object with a `cancelJob` property containing a cancel reason message.
+
+```js
+
+const err = new Error('Watch out for them gamma rays')
+err.cancelJob = 'Turned into the big green guy'
+next(err)
+
+```
