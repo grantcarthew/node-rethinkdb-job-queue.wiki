@@ -75,7 +75,7 @@ The `err.cancelJob` property is detected by the Queue and will change the jobs s
 
 ### E-Mail Job Processing
 
-This example shows the full functionality of the `rethinkdb-job-queue` for processing an email job.
+This example shows the full functionality of the `rethinkdb-job-queue` for processing an email job. It is just an example that was copied from the `mailgun-js` README with Queue functionality added. It may not work even with your api_key.
 
 ```js
 
@@ -98,14 +98,13 @@ q.addJob(job).catch((err) => {
   console.error(err)
 })
 
+// Queue.process can be placed before or after adding jobs
 q.process((job, next) => {
-
   mailgun.messages().send(data, function (err, body) {
     if (err) { next(err) }
-    console.log(body);
+    console.log(body)
     next(null, 'email sent successfully')
-  });
-
+  })
 }).catch((err) => {
   console.error(err)
 })
