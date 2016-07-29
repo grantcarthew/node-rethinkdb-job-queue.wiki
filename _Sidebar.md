@@ -9,3 +9,4 @@
 [[Job API]]
 
 *   [[Job.setPayload]]
+*   [[Job.setProgress]]
