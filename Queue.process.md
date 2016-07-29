@@ -100,7 +100,10 @@ q.addJob(job).catch((err) => {
 
 // Queue.process can be placed before or after adding jobs
 q.process((job, next) => {
-  mailgun.messages().send(data, function (err, body) {
+  mailgun.messages().send(job.data, function (err, body) {
+    if (err && err.message === 'something really bad') {
+    err.cancelJob = 'something really bad happened'
+    }
     if (err) { next(err) }
     console.log(body)
     next(null, 'email sent successfully')
