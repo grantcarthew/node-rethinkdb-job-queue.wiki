@@ -7,3 +7,5 @@
 *   [[Queue.process]]
 
 [[Job API]]
+
+*   [[Job.setPayload]]
