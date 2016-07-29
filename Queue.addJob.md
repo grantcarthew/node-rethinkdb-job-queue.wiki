@@ -34,7 +34,7 @@ This allows you to create multiple jobs, many millions of Job object, without ca
 
 ## Examples
 
-Note: The example below does not include [[Queue.process]] so the jobs will be committed to the database but not processed.
+Note: The example below does not include [[Queue.process]] so the jobs will be committed to the database successfully however they will never be processed.
 
 ### Multiple Jobs with Custom Options
 
