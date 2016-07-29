@@ -24,9 +24,9 @@ q.process((job, next) => {
 
 This is the business end of `rethinkdb-job-queue` where your jobs get processed. Any type of job can be used with the Queue. From sending e-mails to processing files to training machine learning models.
 
-The function you pass into `Queue.process()` will carry out your job tasks. The details required for your job can be obtained from the Job object that is passed into your process handler. If you populated your jobs with a `Job.recipient` property, then you use the `job.recipient` property in your handling function. If you used the [[Job.setPayload]] method to add data to your jobs, the use the `job.payload` property.
+The function you pass into `Queue.process()` will carry out your job tasks. The details required for your job can be obtained from the Job object that is passed into your process handler. If you populated your jobs with a `Job.recipient` property, then you use the `job.recipient` property in your handling function. If you used the [[Job.setPayload]] method to add data to your jobs, then use the `job.payload` property.
 
-Whilst processing your job you can call the [[Job.progress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.progress]] because each call will touch the database. Another major feature of [[Job.progress]] is that it will reset the `dateRetry` property for the job in the database preventing a long running job from being classed as failed by the [[Queue Master]] process.
+Whilst processing your job you can call the [[Job.progress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.progress]] because each call will touch the database. Another major feature of [[Job.progress]] is that it will reset the `dateRetry` property for the job in the database preventing a long running job from being classed as failed by the [[Queue Master]] database review process.
 
 On completion of your processing call the `next(err, data)` function to let the Queue know you have completed the job or it has failed.
 
@@ -70,3 +70,44 @@ next(err)
 ```
 
 The `err.cancelJob` property is detected by the Queue and will change the jobs status from 'failed' to 'terminated' preventing retries.
+
+## Examples
+
+### E-Mail Job Processing
+
+This example shows the full functionality of the `rethinkdb-job-queue` for processing an email job.
+
+```js
+
+const api_key = 'key-XXXXXXXXXXXXXXXXXXXXXXX'
+const domain = 'mydomain.mailgun.org'
+const mailgun = require('mailgun-js')({apiKey: api_key, domain: domain});
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const job = q.createJob()
+
+// Here we attach the jobs payload. In this case mailgun data.
+job.data = {
+  from: 'Super Heros <admin@superheros.com>',
+  to: 'hulk@lab.com',
+  subject: 'Registration for superheros.com',
+  text: 'Click this link to activate your account on superheros.com'
+}
+
+q.addJob(job).catch((err) => {
+  console.error(err)
+})
+
+q.process((job, next) => {
+
+  mailgun.messages().send(data, function (err, body) {
+    if (err) { next(err) }
+    console.log(body);
+    next(null, 'email sent successfully')
+  });
+
+}).catch((err) => {
+  console.error(err)
+})
+
+``` 
