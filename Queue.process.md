@@ -36,7 +36,7 @@ When your job has finished being processed you inform the Queue that the job has
 
 #### Completed Job
 
-If the job processing completed successfully, simply call `next()` with the first argument, being the error argument, set to null. Pass in the job result as the second argument for logging purposes.
+If the job processing completed successfully, simply call `next()` with the first argument set to null. Pass in the job result as the second argument for logging purposes.
 
 ```js
 
@@ -46,12 +46,12 @@ next(null, 'Radiation levels are nominal')
 
 #### Failed Job
 
-If the job processing has failed, create a new error object and pass it in as the only argument.
+If the job processing has failed, create a new error object and pass it in as the first argument. Optionally you can pass in the reason for the failure as the second argument for logging purposes.
 
 ```js
 
 const err = new Error('Watch out for them gamma rays')
-next(err)
+next(err, 'Radiation levels are spiking')
 
 ```
 
@@ -59,7 +59,7 @@ This will fail the job in the database and begin the [[Job Retry]] process.
 
 #### Failed Job with Cancel
 
-If the job is unrecoverable and you wish to cancel it preventing any retry attempt, populate the Error object with a `cancelJob` property containing a cancel reason message.
+If the job is unrecoverable and you wish to cancel it preventing any retry attempt, populate the Error object with a `cancelJob` property containing a cancel reason message. If you don't want to supply a reason message, just set `cancelJob` to `true`.
 
 ```js
 
@@ -68,3 +68,5 @@ err.cancelJob = 'Turned into the big green guy'
 next(err)
 
 ```
+
+The `err.cancelJob` property is detected by the Queue and will change the jobs status from 'failed' to 'terminated' preventing retries.
