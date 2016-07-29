@@ -98,6 +98,8 @@ After populating the job object with your job details you will be required to ca
 
 ## Examples
 
+Note: The examples below do not include [[Queue.process]] so the jobs will be committed to the database successfully however they will never be processed.
+
 ### Single Job with Custom Properties
 
 Here is an example of creating a single job and adding it to the Queue using custom job properties:
