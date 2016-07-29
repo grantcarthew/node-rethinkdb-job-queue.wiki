@@ -14,7 +14,9 @@ __Example:__
 
 q.process((job, next) => {
   // Process the job here, call next when done
-}
+}).catch((err) => {
+  console.error(err)
+})
 
 ```
 
@@ -27,3 +29,7 @@ The function you pass into `Queue.process()` will carry out your job tasks. The 
 Whilst processing your job you can call the [[Job.progress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.progress]] because each call will touch the database. Another major feature of [[Job.progress]] is that it will reset the `dateRetry` property for the job in the database preventing a long running job from being classed as failed by the [[Queue Master]] process.
 
 On completion of your processing call the `next(err, data)` function to let the Queue know you have completed the job or it has failed.
+
+### `next(err, data)`
+
+When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler.
