@@ -6,11 +6,18 @@ The Queue object is the main interface for `rethinkdb-job-queue`. You use the Qu
 
 Job objects are stored in the RethinkDB database and contain the details or data required for your job processing. 
 
-## API Documents
+## Queue API Documents
 
 | API                 | Description                                  |
 |---------------------|----------------------------------------------|
 | [[Queue.createJob]] | Used to create one or many Job objects       |
 | [[Queue.addJob]]    | Adds Job objects to the queue for processing |
 | [[Queue.process]]   | Accepts your processing handler function     |
+
+## Job API Documents
+
+| API                 | Description                                  |
+|---------------------|----------------------------------------------|
+| [[Job.setPayload]]  | Adds job data to a `payload` property        |
+| [[Job.setProgress]] | Updates the jobs progress                    |
 
