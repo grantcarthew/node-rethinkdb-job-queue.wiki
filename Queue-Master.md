@@ -1,10 +1,10 @@
 ## Description
 
-The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. It will perform three tasks within the job queue:
+The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A master queue will perform three tasks within the job queue:
 
 1.   Retry jobs if the queue worker node stops responding.
 2.   Process delayed jobs if the queue is idle.
-3.   Remove old completed or terminated jobs from the Queue.
+3.   Remove old completed or terminated jobs from the queue.
 
 ### Failed Queue Worker
 
@@ -12,9 +12,9 @@ During normal queue operation, worker nodes processing jobs will detect when a j
 
 However, if a queue worker node fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
-To ensure the job is not forgotten, `rethinkdb-job-queue` has an option called `master` you can pass when creating a Queue. The `master` option defaults to `true` if not supplied. There should be at least one master node per queue.
+To ensure the job is not forgotten, `rethinkdb-job-queue` has an option called `master` you can pass when creating a Queue object. The `master` option defaults to `true` if not supplied. There should be at least one master node per queue.
 
-> It is worth noting that only one master can be enabled per process. If the node process already has a Queue object that is a master, then creating more master Queues will not start more masters.
+> It is worth noting that only one master can be enabled per process. If the nodejs process already has a Queue object that is a master, then creating more master Queue objects will not enable more masters.
 
 When a Queue object is a master, it will review the queue database backing table based on the `masterInterval` option which defaults to 310 seconds or 5 minutes and 10 seconds. This is 10 seconds past the default job timeout value of 300 seconds.
 
@@ -37,5 +37,19 @@ Without something initiating the queue to process jobs, the last job will remain
 To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Master Queue database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
 
 ### Remove Old Jobs
+
+Once a job has finished processing and its status is changed to  either `completed`, `cancelled`, or `terminated`, it will no longer be an active part of the queue. The job details in the database including its log entries and other properties are just taking up space.
+
+Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case they you will want to remove `completed`, `cancelled`, or `terminated` jobs from the database to free up space.
+
+Fortunately `rethinkdb-job-queue` has three options for cleaning up jobs once they are finished. If you set the `Queue.removeFinishedJobs` property to `true`, jobs that are `completed`, `cancelled`, or `terminated` will be removed from the database immediately.
+
+If you set the `Queue.removeFinishedJobs` property to `false`, jobs will never be removed from the database no matter what their status is.
+
+You do have the option of setting the `Queue.removeFinishedJobs` property to a number representing days. The default is 180 days. If the property value is a number, then at some point in the future after a job has been `completed`, `cancelled`, or `terminated` it will need to be removed from the database. This is the final task for a Master Queue.
+
+When the Master Queue reviews the database if the `Queue.removeFinishedJobs` property is a number on the saved jobs, and the date has moved past the expiry day, then the jobs will be removed.
+
+
 
 
