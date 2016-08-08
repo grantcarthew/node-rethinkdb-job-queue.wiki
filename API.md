@@ -26,8 +26,8 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.removeFinishedJobs]] | Property | Queue clean up configuration __[Read Only]__           |
 | [[Queue.running]]            | Property | Number of jobs being processed __[Read Only]__         |
 | [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs __[Read Only]__      |
-| [[Queue.paused]]             | Property | Pause state of the Queue                               |
-| [[Queue.idle]]               | Property | Idle state of the Queue                                |
+| [[Queue.paused]]             | Property | Pause state of the Queue __[Read Only]__               |
+| [[Queue.idle]]               | Property | Idle state of the Queue __[Read Only]__                |
 
 
 
