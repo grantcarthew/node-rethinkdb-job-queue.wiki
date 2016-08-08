@@ -52,4 +52,17 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Job.getCleanCopy]]         | Method   | Returns a copy without the Queue reference             |
 | [[Job.createLog]]            | Method   | Creates a log object                                   |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
+| [[Job.id]]                   | Property | The UUID for the job __[Read Only]__                   |
+| [[Job.priority]]             | Property | Priority value for the job                             |
+| [[Job.timeout]]              | Property | The processing timeout value for the job               |
+| [[Job.retryDelay]]           | Property | After failure, the delay before retry                  |
+| [[Job.retryMax]]             | Property | Maximum number or job retries after failure            |
+| [[Job.retryCount]]           | Property | How many times the job has been retried                |
+| [[Job.progress]]             | Property | Percentage of progress for the job __[Read Only]__     |
+| [[Job.status]]               | Property | Current status for the job __[Read Only]__             |
+| [[Job.log]]                  | Property | Array of log entries                                   |
+| [[Job.dateCreated]]          | Property | Date the job was created __[Read Only]__               |
+| [[Job.dateStarted]]          | Property | Date the job processing started __[Read Only]__        |
+| [[Job.dateFinished]]         | Property | Date the job processing finished __[Read Only]__       |
+| [[Job.queueId]]              | Property | Queue id that last updated the job __[Read Only]__     |
 
