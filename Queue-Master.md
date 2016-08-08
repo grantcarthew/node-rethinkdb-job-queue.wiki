@@ -40,7 +40,7 @@ To prevent this situation from delaying the last job well beyond its `dateRetry`
 
 Once a job has finished processing and its status is changed to  either `completed`, `cancelled`, or `terminated`, it will no longer be an active part of the queue. The job details in the database including its log entries and other properties are just taking up space.
 
-Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case they you will want to remove `completed`, `cancelled`, or `terminated` jobs from the database to free up space.
+Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case then you will want to remove `completed`, `cancelled`, or `terminated` jobs from the database to free up space.
 
 Fortunately `rethinkdb-job-queue` has three options for cleaning up jobs once they are finished. If you set the `Queue.removeFinishedJobs` property to `true`, jobs that are `completed`, `cancelled`, or `terminated` will be removed from the database immediately.
 
