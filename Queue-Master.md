@@ -1,6 +1,6 @@
 ## Description
 
-When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job timeout value of 300 seconds.
+When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job `timeout` value of 300 seconds.
 
 > It is worth noting that only one master review process can be enabled per process. If the nodejs process already has a Queue object that is a master, then creating more Master Queue objects will not enable multiple database reviews.
 
