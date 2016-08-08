@@ -1,6 +1,8 @@
 ## Description
 
-When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 300 seconds or five minutes.
+When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job timeout value of 300 seconds.
+
+> It is worth noting that only one master can be enabled per process. If the nodejs process already has a Queue object that is a master, then creating more master Queue objects will not enable more masters.
 
 The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Master Queue will perform three tasks within the job queue:
 
@@ -14,19 +16,15 @@ During normal queue operation, worker nodes processing jobs will detect when a j
 
 However, if a queue worker node fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
-To ensure the job is not forgotten, 
-
-> It is worth noting that only one master can be enabled per process. If the nodejs process already has a Queue object that is a master, then creating more master Queue objects will not enable more masters.
-
-When a Queue object is a master, it will review the queue database backing table based on the `masterInterval` option which defaults to 310 seconds or 5 minutes and 10 seconds. This is 10 seconds past the default job timeout value of 300 seconds.
-
-When the master node reviews the queue backing table, it looks for jobs that are `active` and past their `dateRetry` value which is set when the job is retrieved from the database and made active.
+To ensure the job is not forgotten, a Master Queue will repeatedly review the queue database backing table based on the `masterInterval`. When the master node reviews the queue backing table, it looks for jobs that are `active` and past their `dateRetry` value which is set when the job is retrieved from the database and made active.
 
 Again, for more detail on the `dateRetry` value see the [[Job Retry]] document.
 
-If a job is in the database with a status of `active` and the current time is past the `dateRetry` value, this indicates the worker node has stalled or failed. The database review process will updated the job to a `timeout` status and the priority will be set to `retry` (a stored value of 1) which is the highest priority. The jobs `retryCount` value will also be incremented.
+If a job is in the database with a status of `active` and the current time is past the `dateRetry` value, this indicates the worker node has stalled or failed. The database review process will updated the job to a `failed` status and the priority will be set to `retry` (a stored value of 1) which is the highest priority. The jobs `retryCount` value will also be incremented.
 
-It is worth noting that the database review process is called when the `queue.process()` function is first called. This means that if you don't have a master queue, orphaned jobs will still be updated on process restart.
+It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateRetry` value is also updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review. 
+
+> It is worth noting that the database review process is called when the `queue.process()` function is first called. This means that if you don't have a master queue, orphaned jobs will still be updated on process restart.
 
 ### Delayed Job Processing
 
