@@ -1,18 +1,20 @@
 ## Description
 
-The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A master queue will perform three tasks within the job queue:
+When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 300 seconds.
+
+The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Master Queue will perform three tasks within the job queue:
 
 1.   Retry jobs if the queue worker node stops responding.
-2.   Process delayed jobs if the queue is idle.
-3.   Remove old completed or terminated jobs from the queue.
+2.   Process jobs delayed for retry if the Queue object is idle.
+3.   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
 
-### Failed Queue Worker
+### Failed Queue Worker Node
 
 During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail on the delay process.
 
 However, if a queue worker node fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
-To ensure the job is not forgotten, `rethinkdb-job-queue` has an option called `master` you can pass when creating a Queue object. The `master` option defaults to `true` if not supplied. There should be at least one master node per queue.
+To ensure the job is not forgotten, 
 
 > It is worth noting that only one master can be enabled per process. If the nodejs process already has a Queue object that is a master, then creating more master Queue objects will not enable more masters.
 
