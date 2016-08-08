@@ -1,6 +1,6 @@
 ## Description
 
-There are two main public object within `rethinkdb-job-queue` being the Queue object and the Job object.
+There are two main public objects within `rethinkdb-job-queue` being the Queue object and the Job object.
 
 The Queue object is the main interface for `rethinkdb-job-queue`. You use the Queue to create Job objects and also to add the Job objects to the job queue. The Queue is also used to process your jobs.
 
@@ -10,9 +10,21 @@ Job objects are stored in the RethinkDB database and contain the details or data
 
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
+| [[Queue.setJobDefaults]]     | Method   | Defines the default options applied to new jobs        |
 | [[Queue.createJob]]          | Method   | Used to create one or many Job objects                 |
 | [[Queue.addJob]]             | Method   | Adds Job objects to the queue for processing           |
 | [[Queue.process]]            | Method   | Accepts your processing handler function               |
+| [[Queue.getJob]]             | Method   | Returns one or more jobs by Job id                     |
+| [[Queue.cancelJob]]          | Method   | Permanently cancel one or more jobs in the Queue       |
+| [[Queue.removeJob]]          | Method   | Permanently removes one or more jobs from the Queue    |
+| [[Queue.review]]             | Method   | Initiates the Queue review process                     |
+| [[Queue.summary]]            | Method   | Produces a Queue status summary report object          |
+| [[Queue.ready]]              | Method   | Indicates the ready state of the Queue                 |
+| [[Queue.pause]]              | Method   | Use to pause the Queue                                 |
+| [[Queue.resume]]             | Method   | Use to resume a paused Queue                           |
+| [[Queue.reset]]              | Method   | Removes all jobs from the Queue or empties the Queue   |
+| [[Queue.stop]]               | Method   | Stops the Queue for graceful shutdown                  |
+| [[Queue.drop]]               | Method   | Stops the Queue and drops the database table           |
 | [[Queue.name]]               | Property | Name of the Queue (Database Table) __[Read Only]__     |
 | [[Queue.id]]                 | Property | Queue identification string __[Read Only]__            |
 | [[Queue.host]]               | Property | RethinkDB host name or IP address __[Read Only]__      |
@@ -25,7 +37,7 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.masterInterval]]     | Property | The master Queue review interval __[Read Only]__       |
 | [[Queue.removeFinishedJobs]] | Property | Queue clean up configuration __[Read Only]__           |
 | [[Queue.running]]            | Property | Number of jobs being processed __[Read Only]__         |
-| [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs __[Read Only]__      |
+| [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs                      |
 | [[Queue.paused]]             | Property | Pause state of the Queue __[Read Only]__               |
 | [[Queue.idle]]               | Property | Idle state of the Queue __[Read Only]__                |
 
@@ -33,8 +45,11 @@ Job objects are stored in the RethinkDB database and contain the details or data
 
 ## Job API
 
-| API                 | Description                                  |
-|---------------------|----------------------------------------------|
-| [[Job.setPayload]]  | Adds job data to a `payload` property        |
-| [[Job.setProgress]] | Updates the jobs progress                    |
+| API                          | Type     | Description                                            |
+|------------------------------|----------|--------------------------------------------------------|
+| [[Job.setPayload]]           | Method   | Adds job data to a `payload` property                  |
+| [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
+| [[Job.getCleanCopy]]         | Method   | Returns a copy without the Queue reference             |
+| [[Job.createLog]]            | Method   | Creates a log object                                   |
+| [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
 
