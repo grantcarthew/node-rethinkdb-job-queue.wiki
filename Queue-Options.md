@@ -9,6 +9,7 @@ The priority option allows you to control the order of processing for the jobs i
 There are seven priority values as follows:
 
 | Name    | Value | Description                                    |
+|---------|-------|------------------------------------------------|
 | lowest  | 60    | The last jobs to get processed                 |
 | low     | 50    | Not as important and a typical job             |
 | normal  | 40    | The default job priority                       |
