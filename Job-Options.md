@@ -7,6 +7,10 @@ To process anything using `rethinkdb-job-queue` you need to create Job objects. 
 *   [retryMax](#job-retrymax-option)
 *   [retryDelay](#job-retrydelay-option)
 
+You can change the default values for these options for the whole Queue object.
+
+*   [Queue Job Defaults](#queue-job-defaults)
+
 ## Job Priority Option
 
 ### Default value: `normal`
@@ -135,6 +139,37 @@ const options = {
 }
 
 let job = q.createJob(options)
+
+// Now add the job to the Queue
+
+```
+## Queue Job Defaults
+
+It is important to note that you can set the default job options when you first instantiate the Queue object.
+This is a feature of the Queue object to help you change the options for all jobs created with that Queue object.
+
+### Default Options Example
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const options = {
+  priority: 'low',
+  timeout: 200,
+  retryMax: 2,
+  retryDelay: 0
+}
+
+q.jobOptions = options
+
+let job = q.createJob()
+
+// job will have the new defaults as follows:
+// priority = 'low'
+// timeout = 200 seconds
+// retryMax = 2 retries
+// retryDelay is disabled
 
 // Now add the job to the Queue
 
