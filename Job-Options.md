@@ -83,6 +83,8 @@ There are two ways a job will be considered a __failed__ job; if the nodejs proc
 
 The `timeout` option is involved in this process and is discussed in greater depth in the [[Job Retry]] document.
 
+See [[Job.progress]] for details on how you can control this timeout process whilst a job is being processed.
+
 ### `timeout` Example
 
 The below example sets the `timeout` value to __600__ seconds (ten minutes).
