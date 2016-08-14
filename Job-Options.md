@@ -7,9 +7,28 @@ To process anything using `rethinkdb-job-queue` you need to create Job objects. 
 *   [retryMax](#job-retrymax-option)
 *   [retryDelay](#job-retrydelay-option)
 
-You can change the default values for these options for the whole Queue object.
+You can change the job option default values for the Queue object meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
-*   [Queue Job Defaults](#queue-job-defaults)
+## Options Example
+
+This example is to show all the options being customized:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const options = {
+  priority: 'low',
+  timeout: 200,
+  retryMax: 2,
+  retryDelay: 0
+}
+
+let job = q.createJob(options)
+
+// Now add the job to the Queue
+
+```
 
 ## Job Priority Option
 
@@ -24,7 +43,7 @@ There are seven `priority` values as follows:
 | Name    | Number | Description                                    |
 |---------|--------|------------------------------------------------|
 | lowest  | 60     | The last jobs to get processed                 |
-| low     | 50     | Not as important and a typical job             |
+| low     | 50     | Not as important as a typical job              |
 | normal  | 40     | The default job priority                       |
 | medium  | 30     | For more important jobs                        |
 | high    | 20     | Need to be processed first                     |
@@ -58,7 +77,7 @@ let job = q.createJob(options)
 
 ### Valid: Any positive integer. Make it as high as possible.
 
-The job `timeout` option is for defining the maximum time a job should be processed for before getting classed as __failed__.
+The job `timeout` option is for defining the maximum time a job should be processed for before getting classified as __failed__.
 
 There are two ways a job will be considered a __failed__ job; if the nodejs process takes too long and runs past the `timeout` value, or if the nodejs process hangs or crashes.
 
@@ -84,11 +103,11 @@ let job = q.createJob(options)
 
 ## Job retryMax Option
 
-### Default value: 3
+### Default value: `3`
 
 ### Valid: 0 to disable. Any positive integer.
 
-If the `retryMax` value of a job is greater than zero, then it will be retried if the job processing fails. See [[Job Retry]] for more details.
+If the `retryMax` value of a job is greater than zero, then it will be retried if the job processing fails. See [[Job Retry]] for more detail.
 
 Setting the `retryMax` value to __0__ will disable retries.
 
@@ -124,7 +143,7 @@ let job = q.createJob(options)
 
 The `retryDelay` option allows you to progressively delay the job processing on successive retries.
 
-See the [[Job Retry]] document for more details.
+See the [[Job Retry]] document for more detail.
 
 ### `retryDelay` Example
 
@@ -143,56 +162,3 @@ let job = q.createJob(options)
 // Now add the job to the Queue
 
 ```
-## Queue Job Defaults
-
-It is important to note that you can set the default job options when you first instantiate the Queue object.
-This is a feature of the Queue object to help you change the options for all jobs created with that Queue object.
-
-### Default Options Example
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-const options = {
-  priority: 'low',
-  timeout: 200,
-  retryMax: 2,
-  retryDelay: 0
-}
-
-q.jobOptions = options
-
-let job = q.createJob()
-
-// job will have the new defaults as follows:
-// priority = 'low'
-// timeout = 200 seconds
-// retryMax = 2 retries
-// retryDelay is disabled
-
-// Now add the job to the Queue
-
-```
-
-## All Options Example
-
-This example is to show all the options being customized:
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-const options = {
-  priority: 'low',
-  timeout: 200,
-  retryMax: 2,
-  retryDelay: 0
-}
-
-let job = q.createJob(options)
-
-// Now add the job to the Queue
-
-```
-
