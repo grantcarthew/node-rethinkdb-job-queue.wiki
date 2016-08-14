@@ -79,7 +79,7 @@ let job = q.createJob(options)
 
 The job `timeout` option is for defining the maximum time a job should be processed for before getting classified as __failed__.
 
-There are two ways a job will be considered a __failed__ job; if the nodejs process takes too long and runs past the `timeout` value, or if the nodejs process hangs or crashes.
+There are two ways a job will be considered a __failed__ job; if the Queue object job processing takes too long and runs past the `timeout` value, or if the nodejs process hangs or crashes.
 
 The `timeout` option is involved in this process and is discussed in greater depth in the [[Job Retry]] document.
 
