@@ -13,6 +13,26 @@ When creating the Queue object you can supply options to customize the way the q
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`           |
 | [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `180` days    | 
 
+## Options Example
+
+This example is to show all the options being customized:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const options = {
+  host: 'proddb.domain.com',
+  port: 10000,
+  db: 'JobQueue',
+  name: 'VideoProcess',
+  masterInterval: 1000,
+  changeFeed: true,
+  concurrency: 50,
+  removeFinishedJobs: false
+}
+const q = new Queue(options)
+
+```
 
 ## Queue `host` Option
 
