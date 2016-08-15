@@ -2,10 +2,12 @@
 
 To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are four options available for you to customize how the job is processed within the queue.
 
-*   [priority](#job-priority-option)
-*   [timeout](#job-timeout-option)
-*   [retryMax](#job-retrymax-option)
-*   [retryDelay](#job-retrydelay-option)
+| Option                               | Type      | Default       |
+|--------------------------------------|-----------|---------------|
+| [priority](#job-priority-option)     | String    | `normal`      |
+| [timeout](#job-timeout-option)       | Integer   | `300` seconds |
+| [retryMax](#job-retrymax-option)     | Integer   | `3`           |
+| [retryDelay](#job-retrydelay-option) | Integer   | `600` seconds |
 
 You can change the job option default values for the Queue object meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
@@ -30,7 +32,7 @@ let job = q.createJob(options)
 
 ```
 
-## Job Priority Option
+## Job `priority` Option
 
 ### Default value: `normal`
 
@@ -71,7 +73,7 @@ let job = q.createJob(options)
 
 ```
 
-## Job Timeout Option
+## Job `timeout` Option
 
 ### Default value: `300` seconds (five minutes)
 
@@ -103,7 +105,7 @@ let job = q.createJob(options)
 
 ```
 
-## Job retryMax Option
+## Job `retryMax` Option
 
 ### Default value: `3`
 
@@ -137,7 +139,7 @@ let job = q.createJob(options)
 
 ```
 
-## Job retryDelay Option
+## Job `retryDelay` Option
 
 ### Default value: `600` seconds (ten minutes)
 
