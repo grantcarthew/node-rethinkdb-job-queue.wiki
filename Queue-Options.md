@@ -8,12 +8,26 @@ When creating the Queue object you can supply options to customize the way the q
 *   [db](#queue-db-option)
 *   [masterInterval](#queue-masterinterval-option)
 *   [changeFeed](#queue-changefeed-option)
-## Queue Name Option
-## Queue Host Option
-## Queue Port Option
-## Queue DB Option
-## Queue MasterInterval Option
-## Queue ChangeFeed Option
+*   [concurrency](#queue-concurrency-option)
+*   [removeFinishedJobs](#queue-removefinishedjobs-option)
+
+## Queue `name` Option
+
+## Queue `host` Option
+
+## Queue `port` Option
+
+## Queue `db` Option
+
+## Queue `masterInterval` Option
+
+## Queue `changeFeed` Option
+
+## Queue `concurrenty` Option
+
+## Queue `removeFinishedJobs` Option
+
+
 
 
  
