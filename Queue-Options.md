@@ -124,7 +124,7 @@ const videoProcessQ = new Queue({ name: 'video' })
 
 ### Default: `310` seconds
 
-### Valid: A positive Integer.
+### Valid: Enable with a positive Integer. Disable with `false` or `0`.
 
 The `masterInterval` option determines how often the [[Queue Master]] review process is carried out against the queue.
 Please refer to the [[Queue Master]] document for more detail.
