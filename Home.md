@@ -9,6 +9,10 @@ Find all the details you need about the job queue in this wiki.
 
 ### __Documentation is not complete. I'm working on it.__
 
+List of completed documents:
+
+*   [[Queue Options]]
+
 
 ## Resources
 
