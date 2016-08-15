@@ -111,7 +111,7 @@ Please refer to the [[Queue Master]] document for more detail.
 
 The default value of `310` seconds was chosen because it is 10 seconds past the job `timeout` default value of `300` seconds. This is to improve detection of failed nodejs processes on queue startup.
 
-__Warning:__ Setting the `masterInterval` value to low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
+__Warning:__ Setting the `masterInterval` value too low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
 
 ### `masterInterval` Example
 
