@@ -12,6 +12,7 @@ Find all the details you need about the job queue in this wiki.
 List of completed documents:
 
 *   [[Queue Options]]
+*   [[Job Options]]
 
 
 ## Resources
