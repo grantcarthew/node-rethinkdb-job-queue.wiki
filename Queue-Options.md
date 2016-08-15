@@ -120,7 +120,7 @@ This example shows setting the `masterInterval` to one minute to ensure the queu
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q= new Queue({ masterInterval: 60 })
+const q = new Queue({ masterInterval: 60 })
 
 ```
 
