@@ -146,6 +146,27 @@ const q = new Queue({ masterInterval: 60 })
 
 ## Queue `changeFeed` Option
 
+### Default: `true`
+
+### Valid: `true` or `false` boolean.
+
+If enabled the `changeFeed` option will cause the Queue object to raise events for the entire queue rather than just the local Queue object.
+
+Behind the scenes a RethinkDB change feed is created for the whole of the queue Table in the database. Once the changes are received by the Queue object, they are checked to ensure they are not local changes. If the changes are detected as local changes (a change made by self) they are ignored because the events will be raised by the Queue object. If the changes are not local then the relevant event is raised.
+
+See the [[Queue Events]] document for more detail.
+
+### `changeFeed` Example
+
+This example simply disables the `changeFeed` option.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue({ changeFeed: false })
+
+```
+
 ## Queue `concurrency` Option
 
 ## Queue `removeFinishedJobs` Option
