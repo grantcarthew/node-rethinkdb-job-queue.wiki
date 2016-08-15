@@ -148,7 +148,7 @@ const q = new Queue({ masterInterval: 60 })
 
 ### Default: `true`
 
-### Valid: `true` or `false` boolean.
+### Valid: `true` or `false`.
 
 If enabled the `changeFeed` option will cause the Queue object to raise events for the entire queue rather than just the local Queue object.
 
