@@ -142,5 +142,25 @@ Setting the `removeFinishedJobs` option to `false` or `0` will prevent the queue
 
 By setting the `removeFinishedJobs` option to a number such as `180`, the [[Queue Master]] review process will permanently remove jobs that are were finished `180` days ago.
 
+### `removeFinishedJobs` Example
+
+This example shows setting `removeFinishedJobs` option to `false` causing the queue to never remove jobs from the database:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q= new Queue({ removeFinishedJobs: false })
+
+```
+
+This example shows setting the `removeFinishedJobs` option to `30` days. The [[Queue Master]] review process will remove finished jobs when they are a month old.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q= new Queue({ removeFinishedJobs: 30 })
+
+```
+
 
  
