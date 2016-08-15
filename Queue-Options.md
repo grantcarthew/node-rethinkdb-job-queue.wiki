@@ -169,6 +169,24 @@ const q = new Queue({ changeFeed: false })
 
 ## Queue `concurrency` Option
 
+### Default: `1`
+
+### Valid: Any positive Integer.
+
+The Queue object can process many jobs at once. Keep in mind the blocking nature of long running tasks. If your jobs are external and will not block the node process, feel free to push the concurrency value through the roof.
+
+### `concurrency` Example
+
+This example sets the `concurrency` option to 100. If more than 100 jobs are available on the queue then 100 will be processed at once.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue({ concurrency: 100 })
+
+```
+
+
 ## Queue `removeFinishedJobs` Option
 
 ### Default: `180` days
