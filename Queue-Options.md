@@ -85,7 +85,7 @@ const q = new Queue({ port: 8000 })
 
 ### Valid: Any string value. Don't use spaces.
 
-Set the `db` option to be the name of your job database in RethinkDB. The `db` option will either create a new database if it does not exist, or use an existing database. If you would like your existing database to hold your job Tables, simple set the `db` option to the existing name you are using in RethinkDB.
+Set the `db` option to be the name of your job database in RethinkDB. The `db` option will either create a new database if it does not exist, or use an existing database. If you would like your existing database to hold your job Tables, simply set the `db` option to the existing name you are using in RethinkDB.
 
 __Important:__ There is no [[API]] call in `rethinkdb-job-queue` that can drop the database. The [[Queue.drop]] method only drops the queue Table in the database, not the database itself.
 
