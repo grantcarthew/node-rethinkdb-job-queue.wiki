@@ -122,23 +122,25 @@ Setting the `masterInterval` option to `true`
 
 ### Valid: `true`, `false` or a positive Integer.
 
-The `removeFinishedJobs` option is used to control how the queue removes jobs from the database. Jobs which have a status of either `completed`, `cancelled`, or `terminated` will be permanently removed from the database based on the values you assign to `removeFinishedJobs`. This is one of the more flexible options available on Queue objects. You have three values you can assign to the `removeFinishedJobs` option.
+The `removeFinishedJobs` option is used to control how the queue removes jobs which are considered to be finished from the database.
 
-Again, to remove confusion, a finished job is a job in the queue with a status of either `completed`, `cancelled`, or `terminated`.
+A job is considered finished when it has a status of either `completed`, `cancelled`, or `terminated`. See the [[Job Status]] document for more detail.
 
-See the [[Job Status]] document for more detail.
+Finished jobs will be permanently removed from the database based on the values you assign to `removeFinishedJobs`.
 
-#### Option 1: `true`
+This is one of the more flexible options available on Queue objects. You have three values you can assign to the `removeFinishedJobs` option.
 
-Setting the `removeFinishedJobs` option to `true` will cause the queue to remove jobs from the queue immediately if they are finished.
+#### Value 1: `true`
 
-#### Option 2: `false` or `0`
+Setting the `removeFinishedJobs` option to `true` will cause jobs to be removed from the queue immediately when they are finished. They will no longer be in the database.
+
+#### Value 2: `false` or `0`
 
 Setting the `removeFinishedJobs` option to `false` or `0` will prevent the queue from ever removing jobs from the database.
 
-#### Option 3: Integer as number of days
+#### Value 3: Integer as number of days
 
-By setting the `removeFinishedJobs` option to a number such as the default of `180`, the [[Queue Master]] review process will permanently remove jobs that are were finished the configured number of days ago.
+By setting the `removeFinishedJobs` option to a number such as `180`, the [[Queue Master]] review process will permanently remove jobs that are were finished `180` days ago.
 
 
  
