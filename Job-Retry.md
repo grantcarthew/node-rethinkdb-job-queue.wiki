@@ -1,4 +1,4 @@
-When creating job objects you have the option of setting the `timeout`, `retryMax`, and `retryDelay` values. These values will determine what will happen if a job fails either by a worker node not responding or the job process failing.
+When creating job objects you have the option of setting the `timeout`, `retryMax`, and `retryDelay` values. These values will determine what will happen if a job fails either by a worker node not responding or the job process failing. See the [[Job Options]] document for more detail.
 
 Every job has a property called `dateRetry` which is used to determine if the job is ready for processing after a failure has occurred. The `dateRetry` value is set when the job is retrieved from the database for processing. The retrieval query will not return jobs where the `dateRetry` value is greater than the current date time value.
 
@@ -95,3 +95,6 @@ If we take the job default properties and the Master Queue default `masterInterv
 13.   Because the job status is set to `terminated` it will no longer be retrieved from the database.
 
 
+## Job Progress
+
+As a final note, please review the [[Job.progress]] document. This document explains how your job handling function can report progress updates. These progress updates will extend the job timeout counter and update the `dateRetry` property. This will prevent the job from failing due to extended job processing time.
