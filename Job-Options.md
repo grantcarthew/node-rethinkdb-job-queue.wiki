@@ -34,7 +34,7 @@ let job = q.createJob(options)
 
 ## Job `priority` Option
 
-### Default value: `normal`
+### Default: `normal`
 
 ### Valid: See the table below.
 
@@ -75,7 +75,7 @@ let job = q.createJob(options)
 
 ## Job `timeout` Option
 
-### Default value: `300` seconds (five minutes)
+### Default: `300` seconds (five minutes)
 
 ### Valid: Any positive integer. Make it as high as possible.
 
@@ -107,7 +107,7 @@ let job = q.createJob(options)
 
 ## Job `retryMax` Option
 
-### Default value: `3`
+### Default: `3`
 
 ### Valid: 0 to disable. Any positive integer.
 
@@ -141,7 +141,7 @@ let job = q.createJob(options)
 
 ## Job `retryDelay` Option
 
-### Default value: `600` seconds (ten minutes)
+### Default: `600` seconds (ten minutes)
 
 ### Valid: 0 to disable. Any positive integer.
 
