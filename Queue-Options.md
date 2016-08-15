@@ -102,15 +102,27 @@ const videoProcessQ = new Queue({ name: 'video' })
 
 ## Queue `masterInterval` Option
 
-### Default: `180` days
+### Default: `310` seconds
 
-### Valid: `true`, `false` or a positive Integer.
+### Valid: A positive Integer.
 
-The `masterInterval` option is one of the more flexible options available on Queue objects. You have three options for values you can assign to the `masterInterval`
+The `masterInterval` option determines how often the [[Queue Master]] review process is carried out against the queue.
+Please refer to the [[Queue Master]] document for more detail.
 
-#### Option 1: `true`
+The default value of `310` seconds was chosen because it is 10 seconds past the job `timeout` default value of `300` seconds. This is to improve detection of failed nodejs processes on queue startup.
 
-Setting the `masterInterval` option to `true` 
+__Warning:__ Setting the `masterInterval` value to low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
+
+### `masterInterval` Example
+
+This example shows setting the `masterInterval` to one minute to ensure the queue is kept clean and failed jobs get processed.
+ 
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q= new Queue({ masterInterval: 60 })
+
+```
 
 ## Queue `changeFeed` Option
 
