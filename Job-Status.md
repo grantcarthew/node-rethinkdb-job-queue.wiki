@@ -55,7 +55,7 @@ A `failed` job can be made [active](#job-active-status) again up to the `retryMa
 
 ## Job `terminated` Status
 
-A job is set to a status of `terminated` if it fails processing for some reason and has either `retryMax` is set to zero or the `retryCount` has hit the `retryMax` value.
+A job is set to a status of `terminated` if it fails processing for some reason and has either `retryMax` set to zero or the `retryCount` has hit the `retryMax` value. See the [[Job Options]] for more detail.
 
 This is a bad status for a job to get. It was never successfully processed and is no longer going to get processed.
 
