@@ -10,7 +10,10 @@
 
 [[Testing]]
 
-## [[API]]
+## API
+
+*   [[Queue API]]
+*   [[Job API]]
 
 ## Queue Methods
 
