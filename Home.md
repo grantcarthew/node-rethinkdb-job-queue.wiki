@@ -14,6 +14,7 @@ Find all the details you need about the job queue in this wiki.
 *   [[Queue Master]]
 *   [[Queue Options]]
 *   [[Job Options]]
+*   [[Job Status]]
 
 
 ## Resources
