@@ -65,13 +65,9 @@ The third value you can assign to the `removeFinishedJobs` Queue option is a pos
 
 When the Queue Master review process queries the database it will find finished jobs that have their `dateFinished` property older than `dateFinished` plus `removeFinishedJobs`. These jobs will be permanently removed from the queue.
 
-Setting the `removeFinishedJobs` value to a low number such as 7 days would give you enough time to use the job logs to help you debug issues with your job processing while still keeping your queue database clean.
+Setting the `removeFinishedJobs` value to a low number such as 7 days would give you enough time to use the job logs to help you debug issues while still keeping your queue database clean.
 
 Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days would give you plenty of data for analysis.
 
 Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.
-
-
-
-
 
