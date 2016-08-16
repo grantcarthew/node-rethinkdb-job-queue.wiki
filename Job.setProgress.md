@@ -42,9 +42,21 @@ When you create jobs in `rethinkdb-job-queue` you can configure a [[job timeout 
 
 If you are processing lots of long running jobs that have a varying degree of time to complete, it is possible for a job to be processed past its configured `timeout` value.
 
-If this happens the Queue object processing your job will update the job to a status of 'failed' and depending on the [[job options|Job Options]] will be delayed for retry.
+If this happens the Queue object processing your job will update the job to a status of __'failed'__ and depending on the [[job options|Job Options]] will be delayed for retry.
 
 This is a bad situation to occur and can easily be avoided by calling `Job.setProgress` periodically during the job processing withing the `timeout` period.
+
+### How does it reset the timeout?
+
+There are two ways a job can be detected as __'failed'__ due to job timeout; the timeout algorithm with the Queue object, the [[Queue Master]] review process.
+
+In a active Queue object when it starts processing a job the `setTimeout` JavaScript function is called. Its job is to detect a failed job due to the handling function taking too long to process the job. This could be due to an external failure etc. This is also why you should configure the `timeout` value for your jobs well past the expected time the jobs will take to be processed.
+
+When `Job.setProgress` is called the `setTimeout` function is cleared and recreated.
+
+The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.setProgress` the database gets updated with the new progress value. This update query also updates the `dateRetry` value. This prevents the review process from marking the job with a __'failed'__ status.
+
+
 
 
 
