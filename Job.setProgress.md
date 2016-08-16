@@ -64,7 +64,7 @@ Another option would be to set the job `timeout` value so high, an hour for exam
 
 ## Examples
 
-This example updates the progress based on a fictional task object called `foo`. The `foo` module supports an update event.
+This example updates the job progress based on a fictional task object called `foo`. The `foo` module supports an update event.
 
 ```js
 
@@ -97,7 +97,7 @@ return q.addJob(job).catch((err) => {
 
 ```
 
-This example updates the progress based on a fictional task object called `bar`. The `bar` module does not support an update event however it does have a status property. 
+This example updates the job progress based on a fictional task object called `bar`. The `bar` module does not support an update event however it does have a status property. 
 
 ```js
 
