@@ -10,7 +10,7 @@ When the time period elapses, the Queue Master will review the database Table ba
 
 The queue master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Queue Master will perform three tasks within the job queue during the Queue Review process:
 
-1.   [Failed Node.js Process](#failed-node-js-process)
+1.   [Failed Node.js Process](#failed-nodejs-process)
    *   Discover and retry jobs that have failed due to the nodejs process crashing or hanging.
 2.   [Delayed Job Processing](#delayed-job-processing)
    *   Process failed jobs delayed for retry if the Queue object is idle.
