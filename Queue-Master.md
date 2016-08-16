@@ -1,16 +1,23 @@
 ## Description
 
-When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Master Queue. If the `masterInterval` option is set to a number then you will have a Master Queue. The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job `timeout` value of 300 seconds.
+When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Queue Master. If the `masterInterval` option is set to a positive Integer then you will have a Queue Master.
 
-> It is worth noting that only one master review process can be enabled per nodejs process. If the nodejs process already has a Queue object that is a master, then creating more Master Queue objects will not enable multiple database reviews.
+The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job `timeout` value of 300 seconds.
 
-The queue master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Master Queue will perform three tasks within the job queue:
+When the time period elapses, the Queue Master will review the database Table backing the queue. This is called the Queue Review Process.
 
-1.   Retry jobs if the queue worker node stops responding.
-2.   Process jobs delayed for retry if the Queue object is idle.
-3.   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
+> It is worth noting that only one Queue Master can be enabled per nodejs process. If the nodejs process already has a Queue object that is a master, then creating more Queue Master objects will not enable multiple database reviews.
 
-### Failed Queue Worker Node
+The queue master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Queue Master will perform three tasks within the job queue during the Queue Review process:
+
+1.   [Failed Node.js Process](#failed-node.js-process)
+   *   Discover and retry jobs that have failed due to the nodejs process crashing or hanging.
+2.   [Delayed Job Processing](#delayed-job-processing)
+   *   Process failed jobs delayed for retry if the Queue object is idle.
+3.   [Remove Finished Jobs](#remove-finished-jobs)
+   *   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
+
+### Failed Node.js Process
 
 During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail on the delay process.
 
@@ -36,7 +43,7 @@ Without something initiating the queue to process jobs, the last job will remain
 
 To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Master Queue database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
 
-### Remove Old Jobs
+### Remove Finished Jobs
 
 Once a job has finished processing and its status is changed to  either `completed`, `cancelled`, or `terminated`, it will no longer be an active part of the queue. The job details in the database including its log entries and other properties are just taking up space.
 
