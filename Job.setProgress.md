@@ -44,7 +44,7 @@ If you are processing lots of long running jobs that have a varying degree of ti
 
 If this happens the Queue object processing your job will update the job to a status of __'failed'__ and depending on the [[job options|Job Options]] will be delayed for retry.
 
-This is a bad situation to occur and can easily be avoided by calling `Job.setProgress` periodically during the job processing withing the `timeout` period.
+This is a bad situation to occur and can easily be avoided by calling `Job.setProgress` periodically during the job processing within the `timeout` period.
 
 #### How does it reset the timeout?
 
