@@ -26,9 +26,11 @@ Once a job gets picked up for processing the `added` status will no longer be as
 
 ## Job `active` Status
 
-A job gets a status of `active` when it is picked up by a Queue object enabled for processing jobs. If you do not add a job handling function to your Queue objects using [[Queue.process]] they will never process jobs. Once a Queue object has a handling function assigned, it will query the queue database for the next pool of jobs and they will all be assigned an `active` status.
+A job gets a status of `active` when it is picked up by a Queue object enabled for processing jobs. If you do not add a job handling function to your Queue objects using [[Queue.process]] they will never process jobs.
 
-The `active` job status can be assigned to a job a number of times if it fails processing and is available to retry processing. See the [[Job Retry]] document for more detail.
+Job processing begins once a Queue object has a job handling function assigned. The Queue object will query the queue database for the next pool of jobs and they will all be assigned an `active` status. The number of jobs getting processed and marked with the `active` status depends on the `concurrency` [[Queue option|Queue Options]].
+
+The `active` job status can be assigned to a job a number of times if it fails processing and is available for retry. See the [[Job Retry]] document for more detail.
 
 ## Job `completed` Status
 
