@@ -12,11 +12,11 @@ The plan in the future is to move this to an exponential formula once `RethinDB`
 
 As you can see, to disable the retry process and make jobs retry as soon as possible, simply set the `retryDelay` to zero.
 
-If we take the job default properties and the Queue Master default `masterInterval` value, which is __310__ seconds, then the following sequence of events will occur:
+If we take the job default properties and the [[Queue Master]] default [['masterInterval'|Queue Options]] value, which is __310__ seconds, then the following sequence of events will occur:
 
-1.  The job has never been processed and has default properties.
+1.  The job has never been processed and has default properties. It has been added to the queue.
 
-    -   `status = 'waiting'`
+    -   `status = 'added'`
     -   `timeout = 300`
     -   `retryCount = 0`
     -   `retryMax = 3`
