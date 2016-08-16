@@ -34,7 +34,7 @@ Hang on. There is more to `Job.setProgress` than just informing the queue of the
 
 ## Reset Job Timeout
 
-The other major function of calling `Job.setProgress` is resetting the job timeout algorithm.\
+The other major function of calling `Job.setProgress` is resetting the job timeout algorithm.
 
 ### Why should I care about resetting the job timeout?
 
