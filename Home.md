@@ -24,10 +24,7 @@ I will delete this list once the documentation is complete.
 
 See the sidebar on your right for links to the pages within the Wiki.
 
-To understand how `rethinkdb-job-queue` works, read the [[Concepts]] documents.
-
-The API is fully documented with links to all the content on the [[API]] page.
-
+To understand `rethinkdb-job-queue` read the __How It Works__ documents.
 
 ## Help
 
