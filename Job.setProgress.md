@@ -97,7 +97,7 @@ return q.addJob(job).catch((err) => {
 
 ```
 
-This example updates the job progress based on a fictional task object called `bar`. The `bar` module does not support an update event however it does have a status property. 
+This example updates the job progress based on a fictional task object called `bar`. The `bar` module does not support an update event however it does have a status property. This example is not changing the percent value and is only used to reset the job `timeout` algorithm.
 
 ```js
 
