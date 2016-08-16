@@ -56,8 +56,81 @@ When `Job.setProgress` is called the `setTimeout` function is cleared and recrea
 
 The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.setProgress` the database gets updated with the new progress value. This update query also updates the `dateRetry` value. This prevents the review process from marking the job with a __'failed'__ status.
 
+##### Summary
 
+Even if you don't need to inform other Queue object about your jobs progress, it is a good idea to periodically call `Job.setProgress` to reset the `timeout` for the job.
 
+Another option would be to set the job `timeout` value so high, an hour for example, that if a job gets detected as timed out, it truly is a failed job.
+
+## Examples
+
+This example updates the progress based on a fictional task object called `foo`. The `foo` module supports an update event.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue(options)
+const foo = require('some-strange-task-module')
+
+const job = q.createJob()
+job.data = 'something important'
+
+q.process((job, next) => {
+    try {
+
+      foo.on('update', (percent) => {
+        return job.setProgress(percent)
+      }
+
+      let result = foo.process(job.data)
+
+      next(null, result)
+    } catch (err) {
+      console.error(err)
+      next(err)
+    }
+})
+
+return q.addJob(job).catch((err) => {
+  console.error(err)
+})
+
+```
+
+This example updates the progress based on a fictional task object called `bar`. The `bar` module does not support an update event however it does have a status property. 
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue(options)
+const bar = require('some-strange-task-module')
+
+const job = q.createJob()
+job.data = 'something important'
+
+q.process((job, next) => {
+    try {
+
+      setInterval(() => {
+        if (bar.status === 'running') {
+          job.setProgress(0)
+        }
+      }, 10000)
+
+      let result = bar.process(job.data)
+
+      next(null, result)
+    } catch (err) {
+      console.error(err)
+      next(err)
+    }
+})
+
+return q.addJob(job).catch((err) => {
+  console.error(err)
+})
+
+```
 
 
 
