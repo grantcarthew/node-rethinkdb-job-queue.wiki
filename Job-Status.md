@@ -1,6 +1,6 @@
 ## Description
 
-During the life cycle of a job it can have it status changed a number of times. This document will give you a better understanding of the job status values and when they get assigned.
+During the life cycle of a job it can have its status changed a number of times. This document will give you a better understanding of the job status values and when they get assigned.
 
 | Status                               | Description                                     |
 |--------------------------------------|-------------------------------------------------|
