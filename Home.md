@@ -9,7 +9,7 @@ Find all the details you need about the job queue in this wiki.
 
 ### __Documentation is not complete. I'm working on it.__
 
-## List of completed documents (in not particular order)
+## List of completed documents (in no particular order)
 
 I will delete this list once the documentation is complete.
 
