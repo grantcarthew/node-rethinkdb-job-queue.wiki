@@ -51,13 +51,15 @@ Once a job has finished processing and its status is changed to  either `complet
 
 Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case then you will want to remove `completed`, `cancelled`, or `terminated` jobs from the database to free up space.
 
-Fortunately `rethinkdb-job-queue` has three options for cleaning up jobs once they are finished. If you set the `Queue.removeFinishedJobs` property to `true`, jobs that are `completed`, `cancelled`, or `terminated` will be removed from the database immediately.
+Fortunately `rethinkdb-job-queue` has three options for cleaning up jobs once they are finished based on the [[Queue Option|Queue Options]] `removeFinishedJobs`.
 
-If you set the `Queue.removeFinishedJobs` property to `false`, jobs will never be removed from the database no matter what their status is.
+*   If you set the `removeFinishedJobs` to `true`, jobs that are `completed`, `cancelled`, or `terminated` will be removed from the database immediately.
 
-You do have the option of setting the `Queue.removeFinishedJobs` property to a number representing days. The default is 180 days. If the property value is a number, then at some point in the future after a job has been `completed`, `cancelled`, or `terminated` it will need to be removed from the database. This is the final task for a Master Queue.
+If you set `removeFinishedJobs` option to `false`, jobs will never be removed from the database no matter what their status is.
 
-When the Master Queue reviews the database if the `Queue.removeFinishedJobs` property is a number on the saved jobs, and the date has moved past the expiry day, then the jobs will be removed.
+You do have the option of setting the `removeFinishedJobs` option to a number representing days. The default is `180` days. If the property value is a number, then at some point in the future after a job has been `completed`, `cancelled`, or `terminated` it will need to be removed from the database.
+
+When the Queue Master reviews the database if the `removeFinishedJobs` option is a positive Integer, the job status is either `completed`, `cancelled`, or `terminated`, and the current date has moved past the `dateFinished` value, then the jobs will be removed.
 
 
 
