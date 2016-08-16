@@ -6,8 +6,6 @@ The Queue object is the main interface for `rethinkdb-job-queue`. You use the Qu
 
 Job objects are stored in the RethinkDB database and contain the details or data required for your job processing. 
 
-## Queue API
-
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
 | [[Queue.jobOptions]]         | Property | Defines the default options applied to new jobs        |
@@ -40,31 +38,3 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs                      |
 | [[Queue.paused]]             | Property | Pause state of the Queue __[Read Only]__               |
 | [[Queue.idle]]               | Property | Idle state of the Queue __[Read Only]__                |
-
-
-
-## Job API
-
-Note: Although the properties below do not indicate __[Read Only]__, do not change them without first looking at the documentation. They have not been made as getters or setters to facilitate serialization.
-
-| API                          | Type     | Description                                            |
-|------------------------------|----------|--------------------------------------------------------|
-| [[Job.setPayload]]           | Method   | Adds job data to a `payload` property                  |
-| [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
-| [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
-| [[Job.createLog]]            | Method   | Creates a log object                                   |
-| [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
-| [[Job.id]]                   | Property | The UUID for the job                                   |
-| [[Job.priority]]             | Property | Priority value for the job                             |
-| [[Job.timeout]]              | Property | The processing timeout value for the job               |
-| [[Job.retryDelay]]           | Property | After failure, the delay before retry                  |
-| [[Job.retryMax]]             | Property | Maximum number or job retries                          |
-| [[Job.retryCount]]           | Property | How many times the job has been retried                |
-| [[Job.progress]]             | Property | Percentage of progress for the job                     |
-| [[Job.status]]               | Property | Current status for the job                             |
-| [[Job.log]]                  | Property | Array of log entries                                   |
-| [[Job.dateCreated]]          | Property | Date the job was created                               |
-| [[Job.dateStarted]]          | Property | Date the job processing started                        |
-| [[Job.dateFinished]]         | Property | Date the job processing finished                       |
-| [[Job.queueId]]              | Property | Queue id that last updated the job                     |
-
