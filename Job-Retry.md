@@ -12,6 +12,8 @@ The plan in the future is to move this to an exponential formula once `RethinDB`
 
 As you can see, to disable the retry process and make jobs retry as soon as possible, simply set the `retryDelay` to zero.
 
+__Note:__ In the below step through I am stating that the queue review process is re-activating the jobs after failure. This may not be the case with an active queue. If the Queue object is constantly working on jobs then the jobs will be activated as soon as the time is right.
+ 
 If we take the job default properties and the [[Queue Master]] default [['masterInterval'|Queue Options]] value, which is __310__ seconds, then the following sequence of events will occur:
 
 1.  The job has never been processed and has default properties. It has been added to the queue.
