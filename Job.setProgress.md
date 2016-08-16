@@ -32,11 +32,11 @@ Do you need to update the progress of the job anyway? Maybe not. If none of the 
 
 Hang on. There is more to `Job.setProgress` than just informing the queue of the jobs progression. Keep reading below.
 
-## Reset Job Timeout
+### Reset Job Timeout
 
 The other major function of calling `Job.setProgress` is resetting the job timeout algorithm.
 
-### Why should I care about resetting the job timeout?
+#### Why should I care about resetting the job timeout?
 
 When you create jobs in `rethinkdb-job-queue` you can configure a [[job timeout option|Job Options]]. This value is set to 300 seconds by default which is five minutes.
 
@@ -46,7 +46,7 @@ If this happens the Queue object processing your job will update the job to a st
 
 This is a bad situation to occur and can easily be avoided by calling `Job.setProgress` periodically during the job processing withing the `timeout` period.
 
-### How does it reset the timeout?
+#### How does it reset the timeout?
 
 There are two ways a job can be detected as __'failed'__ due to job timeout; the timeout algorithm with the Queue object, and the [[Queue Master]] review process.
 
