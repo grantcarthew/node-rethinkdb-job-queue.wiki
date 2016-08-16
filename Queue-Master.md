@@ -21,19 +21,19 @@ The queue master role in `rethinkdb-job-queue` is an integral role to ensure fai
 
 ### Failed Node.js Process
 
-During normal queue operation, worker nodes processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail.
+During normal queue operation, Queue objects processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail.
 
 However, if a Node.js process fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
 To ensure the job is not forgotten, a Queue Master will repeatedly review the queue database backing table based on the `masterInterval`. When the Queue Master reviews the queue backing table, it looks for jobs that have a status of `active` and are past their `dateRetry` value. The `dateRetry` value is set when the job is retrieved from the database for processing. Again, for more detail on the `dateRetry` value see the [[Job Retry]] document.
 
-If a job is in the database with a status of `active` and the current time is past the `dateRetry` value, this indicates the Node.js process has stalled or crashed. The database review process will updated the job status based on the `retryCount` and `retryMax` values. If the jobs `retryCount` value is less than the `retryMax` then the job status will be set to 'failed' and the job will be ready for processing. If the jobs `retryCount` value is equal to the `retryMax` value then the job status will be set to `terminated` and the job is considered finished.
+The queue review process will update the job status based on the `retryCount` and `retryMax` values:
 
+*   If the jobs `retryCount` value is less than the `retryMax` then the job status will be set to 'failed' and the `retryCount` value will be incremented. This job will now be ready for processing.
 
+*   If the jobs `retryCount` value is equal to the `retryMax` value then the job status will be set to `terminated` and the job is considered finished.
 
-It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateRetry` value is also updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review. 
-
-> It is worth noting that the database review process is called when the `queue.process()` function is first called. This means that if you don't have a master queue, orphaned jobs will still be updated on process restart.
+It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateRetry` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review. 
 
 ### Delayed Job Processing
 
