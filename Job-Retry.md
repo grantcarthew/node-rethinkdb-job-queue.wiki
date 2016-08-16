@@ -41,7 +41,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 4.   The job remains inactive within the database until after `dateRetry` or approximately __300__ seconds.
 
-5.   The Master Queue database review is initiated and the job is retrieved from the database for the first retry.
+5.   The Queue Master database review is initiated and the job is retrieved from the database for the first retry.
 
     -   `status = 'active'`
     -   `timeout = 300`
@@ -60,7 +60,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 7.   The job remains inactive within the database until after `dateRetry` or approximately __900__ seconds.
 
-8.   The Master Queue database review is initiated and the job is retrieved from the database for the second retry.
+8.   The Queue Master database review is initiated and the job is retrieved from the database for the second retry.
 
     -   `status = 'active'`
     -   `timeout = 300`
@@ -79,7 +79,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 10.   The job remains inactive within the database until after `dateRetry` or approximately __1500__ seconds.
 
-11.   The Master Queue database review is initiated and the job is retrieved from the database for the third and final retry.
+11.   The Queue Master database review is initiated and the job is retrieved from the database for the third and final retry.
 
     -   `status = 'active'`
     -   `timeout = 300`
