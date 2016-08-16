@@ -8,6 +8,7 @@ During the life cycle of a job it can have it status changed a number of times. 
 | [added](#job-added-status)           | After being added to the queue                  |
 | [active](#job-active-status)         | Whilst the job is being processed               |
 | [completed](#job-completed-status)   | When the job has been processed successfully    |
+| [cancelled](#job-cancelled-status)   | If you cancel a job                             |
 | [failed](#job-failed-status)         | When the job has failed being processed         |
 | [terminated](#job-terminated-status) | When a job has failed and will not be retried   |
 
@@ -35,6 +36,15 @@ On the successful completion of job processing, jobs will be updated to have a `
 
 The `completed` job status is the end game for any jobs. Not all jobs will make it this far.
 
+## Job `cancelled` status
+
+A job can get cancelled by one of two processes;
+
+1.   Using the [[Queue.cancelJob]] method.
+2.   Passing an `error` object into the [[Queue.process]] `next()` callback with the `error.cancelJob` property set.
+
+For whatever reason you want to cancel the job, using one of the above methods will set the job status to cancelled. The job will no longer get processed by the queue and is now dead.
+
 ## Job `failed` Status
 
 Depending on the `retryMax` [[Job option|Job Options]], a job may get assigned the `failed` status. This is not all that bad, it means the job still has a life left. See the [[Job Retry]] document for more detail.
@@ -42,3 +52,10 @@ Depending on the `retryMax` [[Job option|Job Options]], a job may get assigned t
 A `failed` job can be made [active](#job-active-status) again up to the `retryMax` number of times. Once this happens it only has two places to go; `completed` (yay!), or `terminated` (it will not be back). 
 
 ## Job `terminated` Status
+
+A job is set to a status of `terminated` if it fails processing for some reason and has either `retryMax` is set to zero or the `retryCount` has hit the `retryMax` value.
+
+This is a bad status for a job to get. It was never successfully processed and is no longer going to get processed.
+
+The `terminated` status for a job indicates the job has chosen the wrong path in its life and it has come to the ultimate end.
+
