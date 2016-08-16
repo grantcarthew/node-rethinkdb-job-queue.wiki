@@ -8,7 +8,7 @@ When the time period elapses, the Queue Master will review the database Table ba
 
 > It is worth noting that only one Queue Master can be enabled per Node.js process. If the Node.js process already has a Queue object that is a master, then creating more Queue Master objects will not enable multiple database reviews.
 
-The queue master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Queue Master will perform three tasks within the job queue during the Queue Review process:
+The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Queue Master will perform three tasks within the job queue during the Queue Review process:
 
 1.   [Failed Node.js Process](#failed-nodejs-process)
    *   Discover and retry jobs that have failed due to the Node.js process crashing or hanging.
@@ -47,19 +47,30 @@ To prevent this situation from delaying the last job well beyond its `dateRetry`
 
 ### Remove Finished Jobs
 
-Once a job has finished processing and its status is changed to  either `completed`, `cancelled`, or `terminated`, it will no longer be an active part of the queue. The job details in the database including its log entries and other properties are just taking up space.
+In this context a finished job is defined as a job in the queue that has a status of either `completed`, `cancelled`, or `terminated`.
 
-Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case then you will want to remove `completed`, `cancelled`, or `terminated` jobs from the database to free up space.
+Once a job has finished processing it will no longer be an active part of the queue. The job details in the database including its log entries and other properties are just taking up space.
 
-Fortunately `rethinkdb-job-queue` has three options for cleaning up jobs once they are finished based on the [[Queue Option|Queue Options]] `removeFinishedJobs`.
+Now if you are processing thousands of jobs a day this might not be a big deal and you may very well be happy to just leave the job details in the database for future reference. However if you are processing millions of jobs a day, the space taken up by the completed jobs could add up over a year or more. If that is the case then you will want to remove finished jobs from the database to free up space.
 
-*   If you set the `removeFinishedJobs` to `true`, jobs that are `completed`, `cancelled`, or `terminated` will be removed from the database immediately.
+Fortunately Queue objects have three options for cleaning up jobs once they are finished based on the `removeFinishedJobs` [[Queue Option|Queue Options]].
 
-If you set `removeFinishedJobs` option to `false`, jobs will never be removed from the database no matter what their status is.
+Two of the values you can set the `removeFinishedJobs` Queue option to will be ignored by the Queue Master review process; true or false.
 
-You do have the option of setting the `removeFinishedJobs` option to a number representing days. The default is `180` days. If the property value is a number, then at some point in the future after a job has been `completed`, `cancelled`, or `terminated` it will need to be removed from the database.
+*   If you set the `removeFinishedJobs` option to `true`, finished jobs will be removed from the database immediately.
 
-When the Queue Master reviews the database if the `removeFinishedJobs` option is a positive Integer, the job status is either `completed`, `cancelled`, or `terminated`, and the current date has moved past the `dateFinished` value, then the jobs will be removed.
+*   If you set the `removeFinishedJobs` option to `false`, jobs will never be removed from the database no matter what their status is.
+
+The third value you can assign to the `removeFinishedJobs` Queue option is a positive Integer. This number represents a time period in days.
+
+When the Queue Master review process queries the database it will find finished jobs that have their `dateFinished` property older than `dateFinished` plus `removeFinishedJobs`. These jobs will be permanently removed from the queue.
+
+Setting the `removeFinishedJobs` value to a low number such as 7 days would give you enough time to use the job logs to help you debug issues with your job processing while still keeping your queue database clean.
+
+Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days would give you plenty of data for analysis.
+
+Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.
+
 
 
 
