@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Concepts]]
+[[How It Works]]
 
 *   [[Queue Options]]
 *   [[Queue Master]]
