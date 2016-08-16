@@ -48,7 +48,7 @@ This is a bad situation to occur and can easily be avoided by calling `Job.setPr
 
 ### How does it reset the timeout?
 
-There are two ways a job can be detected as __'failed'__ due to job timeout; the timeout algorithm with the Queue object, the [[Queue Master]] review process.
+There are two ways a job can be detected as __'failed'__ due to job timeout; the timeout algorithm with the Queue object, and the [[Queue Master]] review process.
 
 In a active Queue object when it starts processing a job the `setTimeout` JavaScript function is called. Its job is to detect a failed job due to the handling function taking too long to process the job. This could be due to an external failure etc. This is also why you should configure the `timeout` value for your jobs well past the expected time the jobs will take to be processed.
 
