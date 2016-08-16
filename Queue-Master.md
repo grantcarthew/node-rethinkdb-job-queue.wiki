@@ -43,7 +43,7 @@ If the last job in the queue fails and the `retryDelay` value is not 0, the jobs
 
 Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
 
-To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Master Queue database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
+To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Queue Master database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
 
 ### Remove Finished Jobs
 
