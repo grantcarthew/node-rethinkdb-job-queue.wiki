@@ -69,7 +69,7 @@ This example updates the progress based on a fictional task object called `foo`.
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue(options)
+const q = new Queue()
 const foo = require('some-strange-task-module')
 
 const job = q.createJob()
@@ -102,7 +102,7 @@ This example updates the progress based on a fictional task object called `bar`.
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue(options)
+const q = new Queue()
 const bar = require('some-strange-task-module')
 
 const job = q.createJob()
