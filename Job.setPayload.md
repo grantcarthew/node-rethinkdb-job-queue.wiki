@@ -77,8 +77,8 @@ q.addJob(job).then(() => {
 }).then((savedJobs) => {
   let sJob = savedJob[0]
   // sJob.name === 'Spider Man'
-  // sJob.primaryColour = 'Red'
-  // sJob.skills = [
+  // sJob.primaryColour === 'Red'
+  // sJob.skills === [
   //   'Shoot Web',
   //   'Swing',
   //   'Climb Things',
