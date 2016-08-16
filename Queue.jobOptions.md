@@ -6,7 +6,7 @@ See the [[Job Options]] document for a description of the available job options 
 
 ## Example
 
-This example creates two jobs called job1 and job2 after changing the `jobOptions` property. After creating the jobs, job1 will have the new default options while job2 will have a different `timeout` value:
+This example creates two jobs called job1 and job2 after changing the `jobOptions` property. After creating the jobs, job1 will have the new default options while job2 will have a different `timeout` value.
 
 
 ```js
