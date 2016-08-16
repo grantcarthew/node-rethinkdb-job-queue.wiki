@@ -1,6 +1,6 @@
 [[Home]]
 
-[[How It Works]]
+## How It Works
 
 *   [[Queue Options]]
 *   [[Queue Master]]
@@ -10,7 +10,7 @@
 
 [[Testing]]
 
-[[API]]
+## [[API]]
 
 ## Queue Methods
 
