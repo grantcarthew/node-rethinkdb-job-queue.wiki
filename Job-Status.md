@@ -36,7 +36,7 @@ The `active` job status can be assigned to a job a number of times if it fails p
 
 On the successful completion of job processing, jobs will be updated to have a `completed` status. This is the desired state of all jobs added to the queue. Depending on the `removeFinishedJobs` [[Queue option|Queue Options]] a `completed` job may be removed from the queue database table.
 
-The `completed` job status is the end game for any jobs. Not all jobs will make it this far.
+The `completed` job status is the end game for any job. Not all jobs will make it this far.
 
 ## Job `cancelled` status
 
