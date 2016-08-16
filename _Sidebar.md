@@ -8,34 +8,10 @@
 *   [[Job Status]]
 *   [[Job Retry]]
 
+[[Testing]]
+
 [[API]]
 
-[[Testing]]
- -
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
-test
+*   [[Queue.jobOptions]]
+
+
