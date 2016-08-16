@@ -18,7 +18,7 @@ job.setProgress(30).catch((err) => {
 
 ## Description
 
-The `Job.setProgress` method carries out two very important tasks; inform the queue of the jobs progress, and reset the job timeout algorithm.
+The `Job.setProgress` method carries out two very important tasks; inform the queue of the jobs progress, and resetting the job timeout algorithm.
 
 ### Job Progress
 
