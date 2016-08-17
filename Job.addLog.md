@@ -95,3 +95,29 @@ Here is what a job with log history looks like. This job was taken from the `ret
   timeout: 1 }
 
 ```
+
+## Examples
+
+The following is a complete example of creating a job, adding it to the queue, creating a log, adding the log to the job. This example does not include processing jobs with [[Queue.process]].
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+let job = q.createJob()
+job.data = 'some job data'
+
+q.addJob(job).then((savedJobs) => {
+  sJob = savedJobs[0]
+  const newLog = sJob.createLog('log history message')
+  
+  newLob.extraInformation = 'Something you want to add'
+
+  return sJob.addLog(newLog)
+}).then((result) => {
+  // result === 1
+}).catch((err) => {
+  console.error(err)
+})
+
+```
