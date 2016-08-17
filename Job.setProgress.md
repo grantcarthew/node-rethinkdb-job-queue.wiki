@@ -1,8 +1,8 @@
 ## Method Signature
 
-### `Job.setProgress(Number)`
+### `Job.setProgress(percent)`
 
-__Parameter:__ `Number`
+__Parameter:__ `percent` _Number_
 
 *   An Integer between 0 and 100 representing percentage processed.
 
