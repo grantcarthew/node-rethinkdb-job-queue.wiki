@@ -40,6 +40,8 @@ Once you have the `log` object, populate it with any values you would like to re
 
 ## Examples
 
+For a more complete example of using the `Job.createLog` method, see the [[Job.addLog]] document.
+
 So you can appreciate what a job log looks like, here is the result of calling `Job.getCleanCopy(true)` on a job with some history.
 
 ```js
