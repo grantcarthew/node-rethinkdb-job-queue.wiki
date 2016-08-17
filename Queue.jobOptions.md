@@ -1,3 +1,34 @@
+## Property Details
+
+### Usage: Read / Write
+
+__Set:__ _Object_
+
+*   A valid [[Job Options]] object to change the job default options for the Queue object.
+
+__Get:__ _Object_
+
+*   The currently configured default job options for the Queue object.
+
+__Example:__
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+let originalOptions = q.jobOptions
+// Original options will be as follows
+// { priority: 'normal', timeout: 300, retryMax: 3, retryDelay: 600 }
+
+q.jobOptions = { timeout: 400 }
+let newOptions = q.jobOptions
+
+// New options will be as follows
+// { priority: 'normal', timeout: 400, retryMax: 3, retryDelay: 600 }
+
+```
+
 ## Description
 
 The Queue object `jobOptions` property is used to define the default options for new jobs created with [[Queue.createJob]]. You do not need to change the default job options using this property. Only use it if you are not happy with the builtin defaults.
