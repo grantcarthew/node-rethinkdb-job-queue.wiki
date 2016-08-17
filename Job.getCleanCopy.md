@@ -2,9 +2,9 @@
 
 ### `Job.getCleanCopy(priorityAsString)`
 
-__Parameter:__ `priorityAsString` _OPTIONAL_
+__Parameter:__ `priorityAsString` _Boolean_ _OPTIONAL_
 
-*  Return the [[priority value|Job Options]] as a string if set to `true`.
+*  Returns the [[priority value|Job Options]] as a string if set to `true`.
 
 __Returns:__ `Object`
 
