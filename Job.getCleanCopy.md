@@ -23,9 +23,9 @@ The returned job object has all methods and the reference to the owning Queue re
 
 Depending if you pass in a `true` or `false` the `Job.priority` value will be either an Integer or a String. See the [[Job Options]] document for more detail.
 
-Examples
+## Examples
 
-The following is an example of that will be returned by `Job.getCleanCopy` when passing in a `true` value to `priorityAsString'.
+The following is an example of what will be returned by `Job.getCleanCopy` when passing in a `true` value to `priorityAsString`. The property `priority` would be the number 40 if we did not set `priorityAsString` to `true`.
 
 ```js
 
@@ -51,10 +51,14 @@ The following is an example of that will be returned by `Job.getCleanCopy` when 
 
 ```
 
-```js
-const Queue = require('rethinkdb-job-queue')
-const queue = new Queue(options)
+This example is simply showing how to call `Job.getCleanCopy`. Notice the `priorityAsString` parameter is not being passed. The returned `priority` value will be 40.
 
-const job = queue.createJob({ job:data })
-const cleanCopy = job.cleanCopy
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const queue = new Queue()
+
+const job = queue.createJob()
+const cleanCopy = job.getcleanCopy()
+
 ```
