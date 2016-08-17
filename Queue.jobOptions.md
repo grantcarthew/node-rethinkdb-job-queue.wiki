@@ -50,6 +50,10 @@ const options = {
   retryDelay: 0
 }
 
+let originalOptions = q.jobOptions
+// originalOptions will be as follows
+// { priority: 'normal', timeout: 300, retryMax: 3, retryDelay: 600 }
+
 // Setting the new job default options
 q.jobOptions = options
 
