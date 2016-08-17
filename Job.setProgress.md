@@ -64,6 +64,8 @@ Another option would be to set the job `timeout` value so high, an hour for exam
 
 ## Examples
 
+Note: The following examples are ignoring the async nature of the fictional modules. The fictional modules should be using a callback or promise base mechanism.
+
 This example updates the job progress based on a fictional task object called `foo`. The `foo` module supports an update event.
 
 ```js
