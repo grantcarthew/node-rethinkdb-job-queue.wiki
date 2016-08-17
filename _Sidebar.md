@@ -52,7 +52,6 @@
 
 ## Job Methods
 
-*   [[Job.setPayload]]
 *   [[Job.setProgress]]
 *   [[Job.getCleanCopy]]
 *   [[Job.createLog]]
