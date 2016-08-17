@@ -2,9 +2,13 @@
 
 ### `Job.getCleanCopy(priorityAsString)`
 
-__Parameter:__ `priorityAsString` - Return the priority value as a string if set to `true`.
+__Parameter:__ `priorityAsString` _OPTIONAL_
 
-__Returns:__ A JavaScript Object populated with the properties of the job.
+*  Return the [[priority value|Job Options]] as a string if set to `true`.
+
+__Returns:__ `Object`
+
+*   Holds a copy of the jobs properties.
 
 __Example:__
 
