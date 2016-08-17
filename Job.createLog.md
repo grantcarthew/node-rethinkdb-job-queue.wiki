@@ -2,16 +2,16 @@
 
 ### `Job.createLog(message[, type, status])`
 
-__Parameter:__ `String` `message`
+__Parameter:__ `message` _String_
 
 *   A string message added to the `log.message` property.
 
-__Parameter:__ `String` `type` _OPTIONAL_
+__Parameter:__ `type` _String_ _OPTIONAL_
 
 *   The type of log message being either `information`, `warning`, or `error`.
 *   Default: `information`
 
-__Parameter:__ `String` `status` _OPTIONAL_
+__Parameter:__ `status` _String_ _OPTIONAL_
 
 *   The [[job status|Job Status]] for the log entry.
 *   Default: The jobs current status.
