@@ -8,13 +8,13 @@ __Parameter:__ `message`
 
 __Parameter:__ `type` _OPTIONAL_
 
-*   Default: `information`
 *   The type of log message being either `information`, `warning`, or `error`.
+*   Default: `information`
 
 __Parameter:__ `status` _OPTIONAL_
 
-*   Default: The jobs current status.
 *   The [[job status|Job Status]] for the log entry.
+*   Default: The jobs current status.
 
 __Returns:__ `Object`
 
