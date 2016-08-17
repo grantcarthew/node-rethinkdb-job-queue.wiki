@@ -2,7 +2,7 @@
 
 ### Job.setPayload(Data)
 
-__Parameter:__ `Data`
+__Parameter:__ `Data` _String_ _Number_ _Object_ _Array_
 
 *   Any object or value you need for the job to be processed.
 
