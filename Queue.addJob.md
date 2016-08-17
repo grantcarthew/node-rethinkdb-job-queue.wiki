@@ -2,9 +2,13 @@
 
 ### `Queue.addJob(Job)`
 
-__Parameter:__ `Job` - A single Job object or an Array of Job objects from [[Queue.createJob]].
+__Parameter:__ `Job`
 
-__Returns:__ `Promise` => `Array` - An array of one or more Job objects.
+*   A single Job object or an Array of Job objects from [[Queue.createJob]].
+
+__Returns:__ `Promise` => `Array`
+
+*   An array of one or more Job objects.
 
 __Example:__
 
