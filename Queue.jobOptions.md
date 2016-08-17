@@ -18,13 +18,13 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
 let originalOptions = q.jobOptions
-// Original options will be as follows
+// originalOptions will be as follows
 // { priority: 'normal', timeout: 300, retryMax: 3, retryDelay: 600 }
 
 q.jobOptions = { timeout: 400 }
 let newOptions = q.jobOptions
 
-// New options will be as follows
+// newOptions will be as follows
 // { priority: 'normal', timeout: 400, retryMax: 3, retryDelay: 600 }
 
 ```
