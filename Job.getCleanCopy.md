@@ -1,12 +1,22 @@
-### `cleanCopy`
+## Method Signature
 
-__Type:__ object getter
+### `Job.getCleanCopy()`
 
-__Returns:___ A JavaScript Object populated with the properties of the job.
+__Parameter:__ None.
+
+__Returns:__ A JavaScript Object populated with the properties of the job.
+
+__Example:__
+
+```js
+
+let jobData = job.getCleanCopy()
+
+```
 
 This method is mostly used within the `rethinkdb-job-queue` to save the jobs to the database. You can use this method if you want a copy of the job properties.
 
-The returned job object has all methods and the reference to the owning Queue removed leaving only the jobs properties. The `job.priority` value will be converted to a string rather than the integer saved in the database.
+The returned job object has all methods and the reference to the owning Queue removed leaving only the jobs properties. The `Job.priority` value will be converted to an integer rather than the string used within your code.
 
 ```js
 const Queue = require('rethinkdb-job-queue')
