@@ -16,14 +16,82 @@ During the life cycle of a job the Queue objects will populate job history as lo
 
 For any reason at all you may want to add your own log entry to a job in the queue. This is easy to do thanks to both the [[Job.createLog]] and the [[Job.addLog]] methods on a Job object. Once a log has been added to the job it will exist in the database on the `Job.log` property within an Array of log entries.
 
-Here is what a job with log history looks like.
+Here is what a job with log history looks like. This job was taken from the `rethinkdb-job-queue` process [[tests|Testing]].
 
+```js
 
+{ dateCreated: 2016-08-17T03:44:30.634Z,
+  dateFinished: 2016-08-17T03:44:42.123Z,
+  dateRetry: 2016-08-17T03:44:48.086Z,
+  dateStarted: 2016-08-17T03:44:41.086Z,
+  id: '0e4a717c-84b1-43f3-98dd-2e670ebc28f9',
+  log:
+  [ { date: 2016-08-17T03:44:30.634Z,
+      message: 'Job added to the queue',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 0,
+      status: 'added',
+      type: 'information' },
+    { date: 2016-08-17T03:44:30.672Z,
+      message: 'Job retrieved and active',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 0,
+      status: 'active',
+      type: 'information' },
+    { date: 2016-08-17T03:44:31.728Z,
+      duration: 1056,
+      message: 'Job timed out (run time > 1 sec)',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 1,
+      status: 'failed',
+      type: 'warning' },
+    { date: 2016-08-17T03:44:31.746Z,
+      message: 'Job retrieved and active',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 1,
+      status: 'active',
+      type: 'information' },
+    { date: 2016-08-17T03:44:32.765Z,
+      duration: 1018,
+      message: 'Job timed out (run time > 1 sec)',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 2,
+      status: 'failed',
+      type: 'warning' },
+    { date: 2016-08-17T03:44:35.883Z,
+      message: 'Job retrieved and active',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 2,
+      status: 'active',
+      type: 'information' },
+    { date: 2016-08-17T03:44:36.904Z,
+      duration: 1021,
+      message: 'Job timed out (run time > 1 sec)',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 3,
+      status: 'failed',
+      type: 'warning' },
+    { date: 2016-08-17T03:44:41.086Z,
+      message: 'Job retrieved and active',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 3,
+      status: 'active',
+      type: 'information' },
+    { date: 2016-08-17T03:44:42.123Z,
+      duration: 1037,
+      message: 'Job timed out (run time > 1 sec)',
+      queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+      retryCount: 3,
+      status: 'terminated',
+      type: 'error' } ],
+  payload: 'The quick brown fox jumped over the lazy dog',
+  priority: 'normal',
+  progress: 0,
+  queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
+  retryCount: 3,
+  retryDelay: 2,
+  retryMax: 3,
+  status: 'terminated',
+  timeout: 1 }
 
-
-
- 
-
-
-After calling `job.createLog()` and getting a `log` object, save it against the job in the database using `job.addLog(log)`.
-
+```
