@@ -1,14 +1,24 @@
 ## Method Signature
 
-### `Job.createLog(message, _type_, _status_)
+### `Job.createLog(message[, type, status])`
 
-__Parameter:__ `message` - A string message added to the `log.message` property.
+__Parameter:__ `message`
 
-__Parameter:__ `type` - _OPTIONAL_ The type of log message being `information`, `warning`, or `error`. 
+*   A string message added to the `log.message` property.
 
-__Parameter:__ `status` - _OPTIONAL_ The job status for the log entry. See [[Job Status]].
+__Parameter:__ `type` _OPTIONAL_
 
-__Returns:__ `Object` - Use to add more log information if desired.
+*   Default: `information`
+*   The type of log message being either `information`, `warning`, or `error`.
+
+__Parameter:__ `status` _OPTIONAL_
+
+*   Default: The jobs current status.
+*   The [[job status|Job Status]] for the log entry.
+
+__Returns:__ `Object`
+
+*   Customize the log entry then [[Job.addLog]].
 
 __Example:__
 
@@ -20,6 +30,8 @@ let logEntry = job.createLog('Job priority change')
 
 ## Description
 
-Use `createLog` to get a basic schema populated with the jobs main properties. The returned `log` object will not be saved into the database until `job.addLog()` is called passing in the `log` object.
+During the life cycle of a Job object, log entries are added to the job by the Queue object. These log entries are useful for seeing the history of a job.
 
-Once you have the `log` object, populate it with any values you would like to record for future reference prior to calling `job.addLog()`.
+As a convenience you can use `Job.createLog` to get a basic log schema populated with the jobs main properties. The returned `log` object will not be saved into the database until [[Job.addLog]] is called passing in the `log` object.
+
+Once you have the `log` object, populate it with any values you would like to record for future reference prior to calling [[Job.addLog]].
