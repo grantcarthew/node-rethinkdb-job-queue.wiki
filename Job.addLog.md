@@ -111,7 +111,7 @@ q.addJob(job).then((savedJobs) => {
   sJob = savedJobs[0]
   const newLog = sJob.createLog('log history message')
   
-  newLob.extraInformation = 'Something you want to add'
+  newLog.extraInformation = 'Something you want to add'
 
   return sJob.addLog(newLog)
 }).then((result) => {
