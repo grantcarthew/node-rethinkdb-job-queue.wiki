@@ -2,7 +2,7 @@
 
 ### `Job.getCleanCopy(priorityAsString)`
 
-__Parameter:__ `priorityAsString` - `true` or `false` value to return the numeric or string bases priority.
+__Parameter:__ `priorityAsString` - Return the priority value as a string if set to `true`.
 
 __Returns:__ A JavaScript Object populated with the properties of the job.
 
@@ -19,9 +19,9 @@ let jobData = job.getCleanCopy()
 
 This method is mostly used within the `rethinkdb-job-queue` to save the jobs to the database. You can use this method if you want a copy of the job properties.
 
-The returned job object has all methods and the reference to the owning Queue removed leaving only the jobs properties.
+The returned job object has all methods and the reference to the owning Queue object removed leaving only the job properties.
 
-Depending if you pass in a `true` or `false` the `Job.priority` value will be either an Integer or a String. See the [[Job Options]] document for more detail.
+If you pass in a boolean `true` to the `priorityAsString` parameter, the returned object will have its `priority` value set as a string. If you don't need a string value for `priority` then leave this parameter out or set it to `false`. See the [[Job Options]] document for more detail.
 
 ## Examples
 
