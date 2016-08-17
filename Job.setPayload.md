@@ -2,9 +2,13 @@
 
 ### Job.setPayload(Data)
 
-__Parameter:__ `Data` - Any object or value you need for the job to be processed.
+__Parameter:__ `Data`
 
-__Returns:__ `this` being the Job object.
+*   Any object or value you need for the job to be processed.
+
+__Returns:__ `this`
+
+*   A reference to the Job object.
 
 __Example:__
 
