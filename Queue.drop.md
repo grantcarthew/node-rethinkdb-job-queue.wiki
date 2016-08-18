@@ -32,4 +32,6 @@ Do not call `Queue.drop` without good reason.
 
 It is assumed that you have finished with the queue after calling `Queue.drop`. Therefore the Queue object will be detached from the database after dropping the table. See the [[Queue.stop]] document for more detail.
 
+If your intention is only to empty the queue, see the [[Queue.reset]] document.
+
 As a final note, [[Queue.ready]] will resolve successfully after calling `Queue.drop`, however the resolved value will be `false`. See the [[Queue.ready]] document for more detail.
