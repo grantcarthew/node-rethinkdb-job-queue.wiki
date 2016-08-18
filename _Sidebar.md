@@ -22,6 +22,7 @@
 *   [[Queue.getJob]]
 *   [[Queue.cancelJob]]
 *   [[Queue.removeJob]]
+*   [[Queue.process]]
 *   [[Queue.review]]
 *   [[Queue.summary]]
 *   [[Queue.ready]]
