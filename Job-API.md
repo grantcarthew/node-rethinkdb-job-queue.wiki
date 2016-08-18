@@ -10,7 +10,6 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
-| [[Job.setPayload]]           | Method   | Adds job data to a `payload` property                  |
 | [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
 | [[Job.createLog]]            | Method   | Creates a log object                                   |
