@@ -4,9 +4,9 @@
 
 __Returns:__ `Promise` => `Object`
 
-*   Object containing two properties, reviewed and removed.
-*   The reviewed property contains the number of jobs ready for retry after failure.
-*   The removed property contains the number of jobs that have been removed.
+*   Object containing two properties, `reviewed` and `removed`.
+*   The `reviewed` property contains the number of jobs ready for retry after failure.
+*   The `removed` property contains the number of jobs that have been removed.
 
 __Example:__
 
