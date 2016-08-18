@@ -4,7 +4,7 @@
 
 __Returns:__ `Promise` => `true`
 
-*   Will only ever return `true`.
+*   Will only ever resolve to `true`.
 
 __Example:__
 
