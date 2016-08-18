@@ -13,7 +13,7 @@ __Example:__
 ```js
 
 q.review().then((result) => {
-  // result.reviewed === integer
+  // result.reviewed === Integer
   // result.removed === Integer
 }).catch((err) => {
   console.error(err)
