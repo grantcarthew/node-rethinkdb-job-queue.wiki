@@ -35,14 +35,14 @@
 
 ## Queue Properties
 
-*   [[Queue.jobOptions]]
-*   [[Queue.name]]
-*   [[Queue.id]]
 *   [[Queue.host]]
 *   [[Queue.port]]
 *   [[Queue.db]]
+*   [[Queue.name]]
 *   [[Queue.r]]
 *   [[Queue.connection]]
+*   [[Queue.id]]
+*   [[Queue.jobOptions]]
 *   [[Queue.changeFeed]]
 *   [[Queue.master]]
 *   [[Queue.masterInterval]]
