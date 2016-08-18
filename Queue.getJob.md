@@ -28,7 +28,7 @@ At any time and for any reason you may want to retrieve the details of a job in 
 
 Simply call `Queue.getJob` passing in a single or array of jobs or job ids.
 
-It is important to note that the returned Promise resolves to an array or jobs even if you only supplied a single job or id.
+It is important to note that the returned Promise resolves to an array of jobs even if you only supplied a single job or id.
 
 ## Examples
 
