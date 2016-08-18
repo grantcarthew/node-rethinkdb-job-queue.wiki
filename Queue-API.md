@@ -8,13 +8,12 @@ Job objects are stored in the RethinkDB database and contain the details or data
 
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
-| [[Queue.jobOptions]]         | Property | Defines the default options applied to new jobs        |
 | [[Queue.createJob]]          | Method   | Used to create one or more Job objects                 |
 | [[Queue.addJob]]             | Method   | Adds Job objects to the queue for processing           |
-| [[Queue.process]]            | Method   | Accepts your processing handler function               |
 | [[Queue.getJob]]             | Method   | Returns updated jobs from the Queue                    |
 | [[Queue.cancelJob]]          | Method   | Permanently cancel one or more jobs in the Queue       |
 | [[Queue.removeJob]]          | Method   | Permanently removes one or more jobs from the Queue    |
+| [[Queue.process]]            | Method   | Accepts your processing handler function               |
 | [[Queue.review]]             | Method   | Initiates the Queue review process                     |
 | [[Queue.summary]]            | Method   | Produces a Queue status summary report object          |
 | [[Queue.ready]]              | Method   | Indicates the ready state of the Queue                 |
@@ -23,6 +22,7 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.reset]]              | Method   | Removes all jobs from the Queue or empties the Queue   |
 | [[Queue.stop]]               | Method   | Stops the Queue for graceful shutdown                  |
 | [[Queue.drop]]               | Method   | Stops the Queue and drops the database table           |
+| [[Queue.jobOptions]]         | Property | Defines the default options applied to new jobs        |
 | [[Queue.name]]               | Property | Name of the Queue (Database Table) __[Read Only]__     |
 | [[Queue.id]]                 | Property | Queue identification string __[Read Only]__            |
 | [[Queue.host]]               | Property | RethinkDB host name or IP address __[Read Only]__      |
