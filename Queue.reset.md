@@ -24,7 +24,7 @@ This method call should be use with caution. When you call `Queue.reset` the Que
 
 There is no recovery from this unless you have a backup of your RethinDB database.
 
-As a best practice, never call your queue the same name as another table withing the database you point the Queue object at. See the [[Queue Options]] document for more detail.
+As a best practice, never call your queue the same name as another table within the database you point the Queue object at. See the [[Queue Options]] document for more detail.
 
 Do not call `Queue.reset` without good reason.
 
