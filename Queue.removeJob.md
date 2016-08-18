@@ -28,7 +28,9 @@ If you are trying to cleanup your queue backing table you have two options. You 
 
 If you like the idea of [[Queue.reset]], consider looking at [[Queue.summary]] first.
 
-If wiping out the whole queue it a little too heavy for you, then get the list of ids or jobs you want to remove and call `Queue.removeJob`
+If wiping out the whole queue it a little too heavy for you, then get the list of ids or jobs you want to remove and call `Queue.removeJob`.
+
+> Have you read the [[Queue Master]] document yet?
 
 You can pass a job or job id, or an array of jobs or job ids to the `Queue.removeJob` method and it will remove them totally from the database.
 
