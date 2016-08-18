@@ -56,7 +56,7 @@ let jobs = q.createJob(100)
 
 ### `Queue.createJob(Options, Number)`
 
-__Parameter:__ [[Options|Job Options]]
+__Parameter:__ [[Options|Job Options]] _Object_
 
 *   A JavaScript object to customize the options for the jobs.
 
