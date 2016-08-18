@@ -35,7 +35,7 @@ The resulting object will look like this:
 
 ```
 
-See the [[Job Status]] document to understand more about these status values.
+See the [[Job Status]] document to understand more about these status names.
 
 Use `Queue.summary` at any time to inspect your queue.
 
