@@ -28,4 +28,4 @@ It is easy to recover from if you need to. Simply remove all references to the c
 
 Calling `Queue.stop` will first [[pause|Queue.pause]] the Queue object. This means it could take some time to resolve the Promise. The method will not resolve until all running jobs have completed.
 
-As a final note, [[Queue.ready]] will resolve successfully after calling `Queue.stop` however the resolved value will be `false`. See the [[Queue.ready]] document for more detail.
+As a final note, [[Queue.ready]] will resolve successfully after calling `Queue.stop`, however the resolved value will be `false`. See the [[Queue.ready]] document for more detail.
