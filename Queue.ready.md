@@ -2,9 +2,9 @@
 
 ### `Queue.ready()`
 
-__Returns:__ `Promise` => `true` or `false`
+__Returns:__ `Promise` => `Boolean`
 
-*   Only returns `false` if the Queue object has been [[stopped|Queue.stop]].
+*   Only returns `false` if the Queue object has been [[stopped|Queue.stop]] or [[dropped|Queue.drop]].
 
 __Example:__
 
