@@ -24,6 +24,6 @@ The `Queue.stop` method call is very different to [[Queue.pause]]. If a Queue ob
 
 When you call `Queue.stop` the Queue object is detached from the database. The RethinkDBDash driver connection pool is drained and the Queue object, for all intents and purposes, is dead.
 
-It is easy to recover from if you need to. Simple remove all references to the current Queue object and create a new one `const q = new Queue()`.
+It is easy to recover from if you need to. Simply remove all references to the current Queue object and create a new one `const q = new Queue()`.
 
 Calling `Queue.stop` will first [[pause|Queue.pause]] the Queue object. This means it could take some time to resolve the Promise. The method will not resolve until all running jobs have completed.
