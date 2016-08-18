@@ -29,3 +29,5 @@ As a best practice, never call your queue the same name as another table within 
 Do not call `Queue.drop` without good reason.
 
 It is assumed that you have finished with the queue after calling `Queue.drop`. Therefore the Queue object will be detached from the database after dropping the table. See the [[Queue.stop]] document for more detail.
+
+As a final note, [[Queue.ready]] will resolve successfully after calling `Queue.drop`, however the resolved value will be `false`. See the [[Queue.ready]] document for more detail.
