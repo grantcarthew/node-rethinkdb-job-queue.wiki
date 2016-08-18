@@ -1,5 +1,7 @@
 ## Description
 
+The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned.
+
 When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Queue Master. If the `masterInterval` option is set to a positive Integer then you will have a Queue Master. See the [[Queue Options]] document for more detail.
 
 The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job `timeout` value of 300 seconds. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
@@ -8,7 +10,7 @@ When the time period elapses, the Queue Master will review the database Table ba
 
 > It is worth noting that only one Queue Master can be enabled per Node.js process. If the Node.js process already has a Queue object that is a master, then creating more Queue Master objects will not enable multiple database reviews.
 
-The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure failed jobs get processed and the database is cleaned. A Queue Master will perform three tasks within the job queue during the Queue Review process:
+A Queue Master will perform three tasks within the job queue during the Queue Review process:
 
 1.   [Failed Node.js Process](#failed-nodejs-process)
    *   Discover and retry jobs that have failed due to the Node.js process crashing or hanging.
