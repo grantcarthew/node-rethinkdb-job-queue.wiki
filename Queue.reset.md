@@ -1,0 +1,29 @@
+## Method Signature
+
+### `Queue.reset()`
+
+__Returns:__ `Promise` => `Number`
+
+*   Returns the number of jobs removed from the queue.
+
+__Example:__
+
+```js
+
+q.reset().then((total) => {
+  console.log('Total jobs reset: ' + total)
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+## Description
+
+This method call should be use with caution. When you call `Queue.reset` the Queue object will drop the table. There is no function within `rethinkdb-job-queue` that can drop the database.
+
+There is no recovery from this unless you have a backup of your RethinDB database.
+
+Do not call `Queue.reset` without good reason.
+
+Although the database table will be gone, next time you create a Queue object pointing to the same table you reset, it will be recreated.
