@@ -20,7 +20,7 @@ q.reset().then((total) => {
 
 ## Description
 
-This method call should be use with caution. When you call `Queue.reset` the Queue object will delete all jobs in the queue backing table. There is no function within `rethinkdb-job-queue` that can drop the database.
+This method call should be used with caution. When you call `Queue.reset` the Queue object will delete all jobs in the queue backing table. There is no function within `rethinkdb-job-queue` that can drop the database.
 
 There is no recovery from this unless you have a backup of your RethinDB database.
 
