@@ -14,8 +14,8 @@ __Example:__
 
 ```js
 
-q.cancelJob(jobs).then((cancelledJobs) => {
-  // cancelledJobs is an array of one or more ids of the cancelled jobs
+q.cancelJob(jobs).then((cancelledJobIds) => {
+  // cancelledJobIds is an array of one or more ids of the cancelled jobs
 }).catch((err) => {
   console.error(err)
 })
@@ -42,9 +42,9 @@ const job = q.createJob()
 q.addJob(job).then((savedJobs) => {
   // savedJobs is an array of a single job object
   return q.cancelJob(savedJobs)
-}).then((cancelledJobs) => {
+}).then((cancelledJobIds) => {
   // If you need the cancelled job id for any reason, here it is
-  console.dir(cancelledJobs)
+  console.dir(cancelledJobIds)
 }).catch((err) => {
   console.error(err)
 })
@@ -64,9 +64,9 @@ const jobs = q.createJob(10)
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of a 10 job objects
   return q.cancelJob(savedJobs)
-}).then((cancelledJobs) => {
+}).then((cancelledJobIds) => {
   // If you need the cancelled job ids for any reason, here they are
-  console.dir(cancelledJobs)
+  console.dir(cancelledJobIds)
 }).catch((err) => {
   console.error(err)
 })
