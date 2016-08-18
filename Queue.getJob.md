@@ -2,7 +2,7 @@
 
 ### `Queue.getJob(JobOrId)`
 
-__Parameter:__ `JobOrId` _Object or String_
+__Parameter:__ `JobOrId` _Object or String or Array_
 
 *   A single Job or Id, or an array of Jobs or Ids.
 
