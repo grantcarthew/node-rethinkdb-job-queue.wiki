@@ -13,7 +13,10 @@
 ## API
 
 *   [[Queue API]]
+*   [[Queue Events]]
 *   [[Job API]]
+*   [[Job Status]]
+
 
 ## Queue Methods
 
