@@ -22,4 +22,4 @@ q.resume().then(() => {
 
 There is only one time you should call `Queue.resume` and that is after calling [[Queue.pause]]. There is nothing wrong with pausing and resuming the Queue object.
 
-_Warning:_ You can not resume a [[stopped|Queue.stop]] Queue object.
+_Warning:_ You can not resume a [[stopped|Queue.stop]] Queue object. If you have a stopped Queue object, remove any reference to it and create a new Queue object.
