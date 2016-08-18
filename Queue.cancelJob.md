@@ -24,7 +24,7 @@ q.cancelJob(jobs).then((cancelledJobIds) => {
 
 ## Description
 
-If a job is no longer valid for any reason, cancel it. Calling `Queue.cancelJob` does not delete the jobs from the queue backing table. It simply prevents the job from ever being processed. Depending on the [[queue option removeFinishedJobs|Queue Options]], the job details may be deleted from the database.
+If a job is no longer valid for any reason, cancel it. Calling `Queue.cancelJob` does not delete the jobs from the queue backing table. It simply prevents the job from ever being processed. Depending on the queue option [[removeFinishedJobs|Queue Options]], the job details may be deleted from the database.
 
 It is important to note that the returned Promise resolves to an array of job ids even if you only supplied a single job or id.
 
