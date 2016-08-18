@@ -44,6 +44,8 @@ If the job processing completed successfully, simply call `next()` with the firs
 
 ```js
 
+next()
+// or
 next(null, 'Radiation levels are nominal')
 
 ```
