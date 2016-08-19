@@ -28,4 +28,4 @@ q.addJob(job).then(() => {
 ## Description
 
 The job progress is updated by the job handler function passed to [[Queue.process]] and hence is in the consumers control.
-For detail on how `progress` works, see the [[Job.progress]] document.
+For detail on how `progress` works, see the [[Job.setProgress]] document.
