@@ -38,7 +38,9 @@ One of the ways the `Queue.id` is used internally is to determine if queue chang
 
 See the [[Queue Events]] document for more detail.
 
-Below is an example of a job from the database with log history. Not that this example was taken from the queue process tests and all changes have been made from the same Queue object. Therefore the `Queue.id` value is the same throughout.
+Below is an example of a job from the database with log history. Note that this example was taken from the queue process tests and all changes have been made from the same Queue object. Therefore the `Queue.id` value is the same throughout.
+
+In a complex queue with multiple Queue objects distributed between different hosts, expect the `Queue.id` values in a similar job to be different between the log entries.
 
 ```js
 
