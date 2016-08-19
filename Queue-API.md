@@ -38,3 +38,24 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs                      |
 | [[Queue.paused]]             | Property | Pause state of the Queue __[Read Only]__               |
 | [[Queue.idle]]               | Property | Idle state of the Queue __[Read Only]__                |
+| [[Event.ready]]              | Event    | The Queue object is ready                              |
+| [[Event.added]]              | Event    | Job has been added to the queue                        |
+| [[Event.active]]             | Event    | Job status has been changed to `active`                |
+| [[Event.processing]]         | Event    | Job is being processed                                 |
+| [[Event.progress]]           | Event    | Job progress has been updated                          |
+| [[Event.log]]                | Event    | Custom Job log entry has been added                    |
+| [[Event.paused]]             | Event    | Queue object has been paused                           |
+| [[Event.resumed]]            | Event    | Queue object has been resumed                          |
+| [[Event.completed]]          | Event    | Job processing has been completed                      |
+| [[Event.cancelled]]          | Event    | Job has been cancelled                                 |
+| [[Event.failed]]             | Event    | Job has failed processing                              |
+| [[Event.terminated]]         | Event    | Job has failed and will not be retried                 |
+| [[Event.removed]]            | Event    | Job has been removed from the queue                    |
+| [[Event.idle]]               | Event    | Queue is not processing jobs                           |
+| [[Event.reset]]              | Event    | All jobs on the queue have been removed                |
+| [[Event.error]]              | Event    | An error has occurred                                  |
+| [[Event.reviewed]]           | Event    | [[Queue Master]] review process has completed          |
+| [[Event.detached]]           | Event    | RethinkDB connection pool has been drained             |
+| [[Event.stopping]]           | Event    | Queue is stopping                                      |
+| [[Event.stopped]]            | Event    | Queue is stopped and detached                          |
+| [[Event.dropped]]            | Event    | Queue database table has been dropped                  |
