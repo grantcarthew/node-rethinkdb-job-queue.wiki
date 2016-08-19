@@ -40,7 +40,6 @@
 *   [[Queue.db]]
 *   [[Queue.name]]
 *   [[Queue.r]]
-*   [[Queue.connection]]
 *   [[Queue.id]]
 *   [[Queue.jobOptions [R/W]|Queue.jobOptions]]
 *   [[Queue.changeFeed]]
