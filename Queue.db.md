@@ -11,9 +11,9 @@ __Example:__
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ host: 'db01.company.com' })
-let currentHost = q.host
-// currentHost === 'db01.company.com'
+const q = new Queue({ db: 'JobQueue' })
+let currentDb = q.db
+// currentDb === 'JobQueue'
 
 ```
 
