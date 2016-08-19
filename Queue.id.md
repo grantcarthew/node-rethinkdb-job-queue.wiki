@@ -30,10 +30,12 @@ The `id` value is created from the following colon separated information.
 *   Node.js Process Id
 *   Generated UUID
 
-During job processing the `Queue.id` is recorded against the [[Job.queueId]] property and each [[Job log|Job.addLog]] entry.
+During job processing the `Queue.id` is recorded against the [[Job.queueId]] property and each [[Job log|Job.addLog]] entry. Every time a Queue object updates a job in the database, the [[Job.queueId]] will be updated to the `Queue.id` of the Queue object that made the change.
 
-Another way the `Queue.id` value is used internally is to determine if queue changes have been made locally or not. If a Queue object has the  [[changeFeed|Queue Options]] queue option enabled it will receive all changes to the queue database table.
+Using the updated [[Job.queueId]] value internally we can determine if queue changes have been made locally or not when the [[changeFeed|Queue Options]] queue option is enabled.
 
-To determine if these changes are made by the local Queue object or not, the change `Job.queueId` is compared to the local `Queue.id`. If they are the same, then the change was a local change and there is no need to raise events.
+By doing this each Queue object within your code will raise events for the whole queue rather than just local events.
 
-If the two ids are not the same then the change has been made by a different Queue object. In this case the related [[Queue Events]] will be raised.
+See the [[Queue Events]] document for more detail.
+
+
