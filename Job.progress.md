@@ -17,7 +17,7 @@ let job = q.createJob()
 q.addJob(job).then(() => {
   return q.getJob(job.id)
 }).then((savedJobs) => {
-  let pc = savedJobs.progress
+  let pc = savedJobs[0].progress
   // pc === 0
 }).catch((err) => {
   console.log(err)
