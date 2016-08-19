@@ -35,3 +35,4 @@ You can change the concurrency at any time to any positive value.
 
 __Warning:__ If your jobs will block the Node.js process, consider scaling out your queue to multiple Node.js processes.
 
+See the [[Queue Options]] document for more detail.
