@@ -7,8 +7,6 @@
 
 Find all the details you need about the job queue in this wiki.
 
-## __Documentation is not complete. I'm working on it.__
-
 ## Resources
 
 See the sidebar on your right for links to the pages within the Wiki.
