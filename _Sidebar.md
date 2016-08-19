@@ -4,7 +4,6 @@
 
 *   [[Queue Options]]
 *   [[Queue Master]]
-*   [[Queue Events]]
 *   [[Job Options]]
 *   [[Job Status]]
 *   [[Job Retry]]
@@ -14,6 +13,7 @@
 ## API
 
 *   [[Queue API]]
+*   [[Queue Events]]
 *   [[Job API]]
 
 ## Queue Methods
