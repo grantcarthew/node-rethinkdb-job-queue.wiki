@@ -4,7 +4,7 @@
 
 __Get:__ _Boolean_
 
-*   Returns `true` or `false` depending on if the [[change feed|Queue Events]] has been enabled.
+*   Returns `true` or `false` depending on if the [[change feed|Queue Events]] has been enabled or not.
 
 __Example:__
 
