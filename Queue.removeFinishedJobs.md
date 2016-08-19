@@ -19,4 +19,4 @@ let rfj = q.removeFinishedJobs
 
 ## Description
 
-For detail on what the `removeFinishedJobs` value is used for, see the [[Queue Options]] document and the [[Queue Master removeFinishedJobs|Queue-Master#remove-finished-jobs]] document.
+For detail on what the `removeFinishedJobs` value is used for, see the [[Queue Options]] document and the [[Queue Master|Queue-Master#remove-finished-jobs]] document.
