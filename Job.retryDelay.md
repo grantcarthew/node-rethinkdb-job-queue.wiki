@@ -17,7 +17,7 @@ let job = q.createJob()
 q.addJob(job).then(() => {
   return q.getJob(job.id)
 }).then((savedJobs) => {
-  let retryDelay = savedJobs.retryDelay
+  let retryDelay = savedJobs[0].retryDelay
   // retryDelay === 600
 }).catch((err) => {
   console.log(err)
