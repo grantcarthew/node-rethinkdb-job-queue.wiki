@@ -51,6 +51,30 @@
 *   [[Queue.paused]]
 *   [[Queue.idle]]
 
+## Queue Events
+
+*   [[Event.ready]]
+*   [[Event.added]]
+*   [[Event.active]]
+*   [[Event.processing]]
+*   [[Event.progress]]
+*   [[Event.log]]
+*   [[Event.paused]]
+*   [[Event.resumed]]
+*   [[Event.completed]]
+*   [[Event.cancelled]]
+*   [[Event.failed]]
+*   [[Event.terminated]]
+*   [[Event.removed]]
+*   [[Event.idle]]
+*   [[Event.reset]]
+*   [[Event.error]]
+*   [[Event.reviewed]]
+*   [[Event.detached]]
+*   [[Event.stopping]]
+*   [[Event.stopped]]
+*   [[Event.dropped]]
+
 ## Job Methods
 
 *   [[Job.setProgress]]
