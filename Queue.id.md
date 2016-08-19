@@ -4,7 +4,7 @@
 
 __Get:__ _String_
 
-*   Returns a complex id string used to identify the Queue object processs.
+*   Returns a complex id string used to identify the Queue object process.
 
 __Example:__
 
