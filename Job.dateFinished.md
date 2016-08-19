@@ -36,6 +36,6 @@ Once a job is done and dusted its [[status|Job Status]] in the queue database ta
 
 Depending on the `removeFinishedJobs` [[Queue Master]] option, the `Job.dateFinished` value is used to determine if the job should be removed from the database. Specifically if `removeFinishedJobs` is set to a `Number` of days.
 
-
+See the [[Queue Options]] and [[Queue Master]] documents for more detail.
 
  
