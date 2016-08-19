@@ -99,4 +99,4 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 ## Job Progress
 
-As a final note, please review the [[Job.progress]] document. This document explains how your job handling function can report progress updates. These progress updates will extend the job timeout counter and update the `dateRetry` property. This will prevent the job from failing due to extended job processing time.
+As a final note, please review the [[Job.setProgress]] document. This document explains how your job handling function can report progress updates. These progress updates will extend the job timeout counter and update the `dateRetry` property. This will prevent the job from failing due to extended job processing time.
