@@ -19,4 +19,4 @@ let currentHost = q.host
 
 ## Description
 
-For detail on what the host value is used for, see the [[Queue Options]] document.
+For detail on what the `host` value is used for, see the [[Queue Options]] document.
