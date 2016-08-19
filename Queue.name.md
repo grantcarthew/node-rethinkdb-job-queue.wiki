@@ -4,7 +4,7 @@
 
 __Get:__ _String_
 
-*   The currently configured name of the Queue object and database table.
+*   The currently configured `name` of the Queue object and database table.
 
 __Example:__
 
