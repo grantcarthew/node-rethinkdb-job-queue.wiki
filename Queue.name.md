@@ -19,4 +19,4 @@ let currentName = q.name
 
 ## Description
 
-For detail on what the name value is used for, see the [[Queue Options]] document.
+For detail on what the `name` value is used for, see the [[Queue Options]] document.
