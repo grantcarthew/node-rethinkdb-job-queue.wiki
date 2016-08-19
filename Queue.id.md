@@ -32,4 +32,8 @@ The `id` value is created from the following colon separated information.
 
 During job processing the `Queue.id` is recorded against the [[Job.queueId]] property and each [[Job log|Job.addLog]] entry.
 
-If a Queue object has the  [[changeFeed|Queue Options]] queue option enabled it will receive all changes to the queue database table. To determine if these changes are made by the local Queue object or not, the change `Job.queueId` is compared to the local `Queue.id`. If they are the same, then the change was a local change and there is no need to raise events. If the two ids are not the same then the change has been made by a different Queue object. In this case the related [[Queue Events]] will be raised.
+If a Queue object has the  [[changeFeed|Queue Options]] queue option enabled it will receive all changes to the queue database table.
+
+To determine if these changes are made by the local Queue object or not, the change `Job.queueId` is compared to the local `Queue.id`. If they are the same, then the change was a local change and there is no need to raise events.
+
+If the two ids are not the same then the change has been made by a different Queue object. In this case the related [[Queue Events]] will be raised.
