@@ -4,7 +4,7 @@
 
 __Get:__ _String_
 
-*   The currently configured host address for the Queue object database.
+*   The currently configured `host` address for the Queue object database.
 
 __Example:__
 
