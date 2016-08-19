@@ -29,7 +29,6 @@ Job objects are stored in the RethinkDB database and contain the details or data
 | [[Queue.port]]               | Property | RethinkDB access port number __[Read Only]__           |
 | [[Queue.db]]                 | Property | RethinkDB database name __[Read Only]__                |
 | [[Queue.r]]                  | Property | The rethinkdbdash instance __[Read Only]__             |
-| [[Queue.connection]]         | Property | Alias for `Queue.r` __[Read Only]__                    |
 | [[Queue.changeFeed]]         | Property | Queue change feed instance __[Read Only]__             |
 | [[Queue.master]]             | Property | Queue master status __[Read Only]__                    |
 | [[Queue.masterInterval]]     | Property | The master Queue review interval __[Read Only]__       |
