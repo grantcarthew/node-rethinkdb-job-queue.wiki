@@ -26,7 +26,7 @@ q.addJob(job).then(() => {
 
 ## Description
 
-As with most databases, [RethinkDB using a primary key](https://rethinkdb.com/api/python/insert/) value to store and index documents. The `Job.id` property returns this primary key.
+As with most databases, [RethinkDB using a primary key](https://rethinkdb.com/api/javascript/insert/) value to store and index documents. The `Job.id` property returns this primary key.
 
 See the example job from the queue process tests as an example of a job in the queue database table. Note the `Job.id` on the fifth property.
 
