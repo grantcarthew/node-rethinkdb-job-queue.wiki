@@ -47,22 +47,35 @@ Within the queue we create jobs. A job can either be data in the backing databas
 
 For a job to be processed with a `rethinkdb-job-queue` Queue object, it needs to have a minimum set of information. Here is what a newly created job looks like in the database.
 
+Using this code:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+let job = q.createJob()
+q.addJob(job).catch((err) => {
+  console.error(err)
+})
+
+```
+
+We get this job in the database:
+
 ```js
 
 {
 "dateCreated": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
 "dateRetry": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
 "id":  "2250b4fc-5167-49ae-a139-eff48b7b1580" ,
-"log": [
-{
-"date": Sat Aug 20 2016 21:27:03 GMT+00:00 ,
-"message":  "Job added to the queue" ,
-"queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
-"retryCount": 0 ,
-"status":  "added" ,
-"type":  "information"
-}
-] ,
+"log": [{
+  "date": Sat Aug 20 2016 21:27:03 GMT+00:00 ,
+  "message":  "Job added to the queue" ,
+  "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+  "retryCount": 0 ,
+  "status":  "added" ,
+  "type":  "information"
+}] ,
 "priority": 40 ,
 "progress": 0 ,
 "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
@@ -74,6 +87,19 @@ For a job to be processed with a `rethinkdb-job-queue` Queue object, it needs to
 }
 
 ```
+
+By looking at the basic schema of a job above it will give you an understanding of what a job is. There is a lot of information here and it is explained in more detail elsewhere within the documentation. With that said there are a couple of points worth looking at.
+
+*   The job and the processing Queue object can be easily identified.
+*   There are a number of date values for chronological job management.
+*   Job processing can be controlled with the job `priority`.
+*   There are a number of values to manage job failure and retry.
+*   Processing history is recorded.
+*   Job status is easy to see.
+
+If you closely analyze the job data above you should notice something missing. This job is basically useless. There is nothing in the job data related to the actual job you want to process. No email addresses, no processing numbers, no file paths.
+
+One of the interesting features of `rethinkdb-job-queue` is the ability for you to decorate your JavaScript Job objects with any properties you want or need for job processing. The properties you place on your Job objects will be stored in the database for later processing by a Queue object.
 
 
 
