@@ -21,6 +21,6 @@ q.on('active', (jobId) => {
 
 ## Description
 
-The `active` event is raised whenever a new job is starting to be processed by the queue.
+The `active` event is raised whenever a job is starting to be processed by the queue.
 
 See the [[Queue.process]] method and the `changeFeed` [[queue option|Queue Options]] for more detail.
