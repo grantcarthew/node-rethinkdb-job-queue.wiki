@@ -7,7 +7,7 @@
 
 Find all the details you need about the job queue in this wiki.
 
-See the sidebar on your right for links to the pages within the Wiki.
+See the menu on your right for links to the documents.
 
 ## What is a job queue?
 
