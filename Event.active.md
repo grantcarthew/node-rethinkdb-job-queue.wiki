@@ -4,7 +4,7 @@
 
 ### Signature: `(jobId)`
 
-__Returns:__ `jobId`
+__Returns:__ `jobId` _String_
 
 *   The [[Job.id]] for the job that is ready to be processed.
 
