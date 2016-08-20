@@ -58,6 +58,7 @@
 *   [[Event.processing]]
 *   [[Event.progress]]
 *   [[Event.log]]
+*   [[Event.pausing]]
 *   [[Event.paused]]
 *   [[Event.resumed]]
 *   [[Event.completed]]
