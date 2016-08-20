@@ -28,7 +28,7 @@ With `rethinkdb-job-queue` the queue jobs are saved to an instance of a [Rethink
 
 ## Why use `rethinkdb-job-queue`?
 
-If you decided to build your application using [RethinkDB](https://www.rethinkdb.com/) as the NoSQL data store, then you have chosen an extremely flexible, scalable, performant, realtime database.
+If you decided to build your application using [RethinkDB](https://www.rethinkdb.com/) as the NoSQL data store, then you have chosen an extremely flexible, scalable, performant, and realtime database.
 
 By using `rethinkdb-job-queue` you are removing the need to add other data stores to your application. If you are already using Redis as well for some other data store solution, then your choice of job queue comes down to simply performance and API.
 
