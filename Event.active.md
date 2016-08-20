@@ -4,7 +4,7 @@
 
 ### Signature: `(jobId)`
 
-*   Returns the [[Job.id]] for the job that is starting to be processed.
+*   Returns the [[Job.id]] for the job that is ready to be processed.
 
 __Example:__
 
@@ -14,13 +14,13 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
 q.on('active', (jobId) => {
-  console.log('Job being processed:' + jobId)
+  console.log('Job ready to be processed:' + jobId)
 })
 
 ```
 
 ## Description
 
-The `active` event is raised whenever a job is starting to be processed by the queue.
+The `active` event is raised whenever a job is retrieved from the queue database table and is ready to be processed.
 
 See the [[Queue.process]] method and the `changeFeed` [[queue option|Queue Options]] for more detail.
