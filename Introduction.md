@@ -99,7 +99,15 @@ By looking at the basic schema of a job above it will give you an understanding 
 
 If you closely analyze the job data above you should notice something missing. This job is basically useless. There is nothing in the job data related to the actual job you want to process. No email addresses, no processing numbers, no file paths.
 
-One of the interesting features of `rethinkdb-job-queue` is the ability for you to decorate your JavaScript Job objects with any properties you want or need for job processing. The properties you place on your Job objects will be stored in the database for later processing by a Queue object.
+One of the interesting features of `rethinkdb-job-queue` is the ability for you to decorate your JavaScript Job objects with any properties you want or need for job processing. The properties you place on your Job objects will be stored in the database for later processing by a Queue object. Here is an example storing email details.
+
+```js
+
+job.recipient = 'batman@superheros.com'
+job.subject = 'New Gadget'
+job.body = 'Your new fancy gadgets are ready to be picked up.'
+
+```
 
 
 
