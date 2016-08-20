@@ -4,7 +4,9 @@
 
 ### Signature: `(jobId)`
 
-*   Returns the [[Job.id]] for the job that has been added to the queue.
+__Returns:__ `jobId`
+
+*   The [[Job.id]] for the job that has been added to the queue.
 
 __Example:__
 
