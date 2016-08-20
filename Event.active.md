@@ -4,7 +4,9 @@
 
 ### Signature: `(jobId)`
 
-*   Returns the [[Job.id]] for the job that is ready to be processed.
+__Returns:__ `jobId`
+
+*   The [[Job.id]] for the job that is ready to be processed.
 
 __Example:__
 
