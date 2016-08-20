@@ -23,4 +23,4 @@ q.on('added', (jobId) => {
 
 The `added` event is raised whenever a new job is added to the queue.
 
-See the [[Queue.addJob]] method and the `changeFeed` [[queue option|Queue Options]] for more detail.
+See the [[Queue.addJob]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.
