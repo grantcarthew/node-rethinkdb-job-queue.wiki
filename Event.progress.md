@@ -4,7 +4,12 @@
 
 ### Signature: `(jobId, percent)`
 
-*   Returns the [[Job.id]] for the job that has been added to the queue.
+__Returns:__ `jobId` _String_
+
+*   The [[Job.id]] for the job that has been added to the queue.
+
+__Returns:__ `percent` _Number_
+
 *   The reported percentage completed for the job.
 
 __Example:__
