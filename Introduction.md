@@ -35,7 +35,7 @@ Alternatively, if the queue already exists the following will take place.
 
 In this case, the `new Queue()` instantiation call is not creating the queue but connecting to it.
 
-With this in mine if the documentation talks about the Queue object it is talking about a single JavaScript object. If the documentation talks about the queue it is talking about the table in the database hosted by RethinkDB.
+With this in mind, if the documentation talks about the Queue object it is talking about a single JavaScript object. If the documentation talks about the queue it is talking about the table in the database hosted by RethinkDB.
 
 There can be many Queue objects hosted either within one Node.js process, across multiple Node.js processes in the same computer, or across multiple Node.js processes in multiple computers.
 
