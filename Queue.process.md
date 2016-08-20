@@ -36,7 +36,13 @@ On completion of your processing call the `next(err, data)` function to let the 
 
 ### `next(err, data)`
 
-When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler.
+__Returns:__ `Promise` => `Number`
+
+*   The number of running jobs for the Queue object.
+
+When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. Don't forget to catch errors returned by the `next()` Promise.
+
+Just for information purposes the `next()` Promise resolves to the total number of currently running jobs in the Queue object.
 
 #### Completed Job
 
