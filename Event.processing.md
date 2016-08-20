@@ -4,7 +4,9 @@
 
 ### Signature: `(jobId)`
 
-*   Returns the [[Job.id]] for the job that is currently being processed.
+__Returns:__ `jobId` _String_
+
+*   The [[Job.id]] for the job that is currently being processed.
 
 __Example:__
 
