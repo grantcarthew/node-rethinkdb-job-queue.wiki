@@ -23,4 +23,4 @@ q.on('active', (jobId) => {
 
 The `active` event is raised whenever a job is retrieved from the queue database table and is ready to be processed.
 
-See the [[Queue.process]] method and the `changeFeed` [[queue option|Queue Options]] for more detail.
+See the [[Queue.process]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.
