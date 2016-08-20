@@ -7,6 +7,8 @@
 
 Find all the details you need about the job queue in this wiki.
 
+See the sidebar on your right for links to the pages within the Wiki.
+
 ## What is a job queue?
 
 When building an application you will typically need to process many tasks or jobs for one reason or another. Some examples of jobs you may need to process within an application are;
@@ -31,12 +33,6 @@ If you decided to build your application using [RethinkDB](https://www.rethinkdb
 By using `rethinkdb-job-queue` you are removing the need to add other data stores to your application. If you are already using Redis as well for some other data store solution, then your choice of job queue comes down to simply performance and API.
 
 I would urge you to try out the different job queues available on [NPM](https://npms.io/search?term=job+queue) and make an informed decision. Keeping in mine the activity of the packages and the number or open issues.
-
-## Resources
-
-See the sidebar on your right for links to the pages within the Wiki.
-
-To understand `rethinkdb-job-queue` read the __How It Works__ documents.
 
 ## Help
 
