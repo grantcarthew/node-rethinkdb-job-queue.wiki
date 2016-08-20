@@ -25,4 +25,4 @@ q.on('log', (jobId) => {
 
 The `log` event is raised whenever a job has a custom log entry added to the job. It is not raised on the standard queue logging process. For example; if a job fails, a log entry is added to the job with details about the failure. This will not raise the `log` event. Only custom log entries will raise the `log` event.
 
-See the [[Jog.addLog]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.
+See the [[Job.addLog]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.
