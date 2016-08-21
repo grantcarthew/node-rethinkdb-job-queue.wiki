@@ -1,6 +1,6 @@
 ## How does `rethinkdb-job-queue` work?
 
-To understand how the job queue works you first need to understand the components being the Queue and Job objects.
+To understand how the job queue works you first need to understand the components. There are two JavaScript objects used to  being the Queue and Job objects.
 
 ### What is a Queue object?
 
