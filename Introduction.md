@@ -45,7 +45,7 @@ There can be many Queue objects hosted either within one Node.js process, across
 
 Right. So we know what a queue is now. That's a good start. Let's shine some light on jobs.
 
-Within the queue we create jobs. A job can either be data in the backing database table waiting to be processed, or a JavaScript Job object within your code populated with the data from the database.
+Within the queue we create jobs. A job can either be data in the backing table waiting to be processed, or a JavaScript Job object within your code populated with the data from the database. It would be very unusual to interact with the job data in the database so think of a job as a Job object in your code.
 
 For a job to be processed with a `rethinkdb-job-queue` Queue object, it needs to have a minimum set of information. Here is what a newly created job looks like in the database.
 
