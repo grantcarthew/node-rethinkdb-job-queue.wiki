@@ -12,7 +12,7 @@ Throughout this documentation you will see references to either the "Queue objec
    *   `const q = new Queue()`.
 *   "queue" is referencing the list of jobs that need to be processed. It is the named table in the database.
 
-As you can see above, it is easy to create a Queue object. Here is a slightly more complete example.
+As you can see above, it is easy to create a Queue object. Here is a more complete example.
 
 ```js
 
