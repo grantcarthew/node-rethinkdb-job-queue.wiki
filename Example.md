@@ -4,6 +4,10 @@ To really understand how to use `rethinkdb-job-queue` we need to go through a re
 
 The example we are going through will be very similar to the one on the [README](https://github.com/grantcarthew/node-rethinkdb-job-queue) document with a little more detail.
 
+This example is broken down into the following parts.
+
+*   [Installation](#installation)
+
 ## Installation
 
 The `rethinkdb-job-queue` requires an installation of [RethinkDB](https://www.rethinkdb.com/). Please follow the [installation procedure](https://www.rethinkdb.com/docs/install/) for your operating system to get RethinkDB up and running.
