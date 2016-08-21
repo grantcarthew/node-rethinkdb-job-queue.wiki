@@ -1,5 +1,7 @@
 ## How does `rethinkdb-job-queue` work?
 
+To understand how the job queue works you first need to understand the components being the Queue and Job objects.
+
 ### What is a Queue object?
 
 The main component of `rethinkdb-job-queue` is the Queue object.
