@@ -44,5 +44,24 @@ npm install nodemailer --save
 
 At this point we have all the programs and packages installed that we need to start coding.
 
+## Create Email Module
+
+To make this a complete tutorial we need to modularize out code. In this section we are going to make a node module that returns a function we can use to email an application user.
+
+### Create the Module
+
+To start with, create a new file in your project called 'email.js'.
+
+### Require Modules
+
+At the top of the `email.js` file add the following code.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const transporter = require('rethinkdb-job-queue')
+
+```
+
 
 
