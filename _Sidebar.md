@@ -3,6 +3,7 @@
 ## How It Works
 
 *   [[Introduction]]
+*   [[Example]]
 *   [[Queue Options]]
 *   [[Queue Master]]
 *   [[Job Options]]
