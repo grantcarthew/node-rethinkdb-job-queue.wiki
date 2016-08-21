@@ -2,8 +2,8 @@
 
 ## How It Works
 
+*   [[Introduction]]
 *   [[Tutorial]]
-*   [[Example]]
 *   [[Queue Options]]
 *   [[Queue Master]]
 *   [[Job Options]]
