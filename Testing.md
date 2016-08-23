@@ -42,7 +42,7 @@ Edit the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue
 
 ```
 
-Have you read the [Debugging] document yet?
+Have you read the [[Debugging]] document yet?
 
 ## Test Cleanup
 
