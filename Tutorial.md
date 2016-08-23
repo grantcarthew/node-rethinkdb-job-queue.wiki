@@ -9,6 +9,7 @@ This example is broken down into the following parts.
 *   [Installation](#installation)
 *   [Create send-mail.js File](#create-send-mailjs-file)
 *   [Create index.js File](#create-indexjs-file)
+*   [Test Sending Emails](#test-sending-emails)
 *   [Full Code](#full-code)
 *   [Summary](#summary)
 
