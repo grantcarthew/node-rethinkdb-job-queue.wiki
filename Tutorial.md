@@ -123,7 +123,7 @@ To send emails we need to provide a job handler function to the Queue object.
 
 ```js
 
-emailQ.process((job, next) => {
+emailQueue.process((job, next) => {
   console.log('Job processing started')
   mailOptions.to = job.to
   mailOptions.text = mailOptions.text.replace('url', job.url)
@@ -203,6 +203,81 @@ Job processing started
    { from: 'support@application.com',
      to: [ 'your@email.address' ] },
   messageId: '75ea8cfa-f6a8-395f-c12b-f4dc3cb4f70f@application.com' }
+
+```
+
+## Full Code
+
+Below is a copy of the `send-email.js` file and the `index.js` file for reference.
+
+### `send-email.js`
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const nodemailer = require('nodemailer')
+
+const transporter = nodemailer.createTransport({
+  service: 'Mailgun',
+  auth: {
+    user: 'postmaster@your-account-domain-here.com',
+    pass: 'your-api-key-here'
+  }
+}, {
+  // Default message fields
+  from: '"Application" <support@application.com>'
+})
+
+// setup e-mail data with unicode symbols
+const mailOptions = {
+  subject: 'Email Address Confirmation',
+  text: `
+  Thankyou for registering for this great Application.
+  Please click the link below to confirm your email address.
+
+  url`
+}
+
+const options = {
+  db: 'JobQueue', // The name of the database in RethinkDB
+  name: 'RegistrationEmail' // The name of the table in the database
+}
+
+const emailQueue = new Queue(options)
+
+emailQueue.process((job, next) => {
+  console.log('Job processing started')
+  mailOptions.to = job.to
+  mailOptions.text = mailOptions.text.replace('url', job.url)
+  return transporter.sendMail(mailOptions).then((info) => {
+    console.dir(info)
+    return next(info)
+  }).catch((err) => {
+    console.error(err)
+    return next(err)
+  })
+})
+
+module.exports = function sendMail (recipient, confirmUrl) {
+  const job = emailQueue.createJob()
+  job.to = recipient
+  job.url = confirmUrl
+
+  emailQueue.addJob(job).then((savedJobs) => {
+    console.log('Job Added: ' + savedJobs[0].id)
+  }).catch((err) => {
+    console.error(err)
+  })
+}
+
+```
+
+### `index.js`
+
+```js
+
+const sendMail = require('./send-mail')
+sendMail('your@email.address', 'http://confirm.net')
 
 ```
 
