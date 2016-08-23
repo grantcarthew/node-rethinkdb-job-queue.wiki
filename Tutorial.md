@@ -104,7 +104,20 @@ const options = {
   db: 'JobQueue', // The name of the database in RethinkDB
   name: 'RegistrationEmail' // The name of the table in the database
 }
-const emailQ = new Queue(options)
+
+const emailQueue = new Queue(options)
+
+```
+
+The above statements do alot.
+
+*   Connect to a RethinkDB instance operating on the `localhost` at port `28015`.
+*   Create a database in 
+
+This creates a new Queue object called `emailQueue` with a queue name of `RegistrationEmail` within a database called 'JobQueue'. Within the RethinkDB
+
+```js
+
 emailQ.process((job, next) => {
   console.log('Job processing started')
   mailOptions.to = job.to
