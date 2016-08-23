@@ -34,36 +34,36 @@ Whilst processing your job you can call the [[Job.setProgress]] method on the Jo
 
 On completion of your processing call the `next(err, data)` function to let the Queue know you have completed the job or it has failed.
 
-### `next(err, data)`
+### `next(jobResult)`
 
 __Returns:__ `Promise` => `Number`
 
 *   The number of running jobs for the Queue object.
 
-When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. Don't forget to catch errors returned by the `next()` Promise.
+When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. There is no need to catch errors returned by the `next()` Promise. They will be raised as [[error events|Event.error]].
 
 Just for information purposes the `next()` Promise resolves to the total number of currently running jobs in the Queue object.
 
 #### Completed Job
 
-If the job processing completed successfully, simply call `next()` with the first argument set to null. Pass in the job result as the second argument for logging purposes.
+If the job processing completed successfully, simply call `next()` and pass in the job result as the only argument for logging purposes. The result will be added as a [[log|Job.log]] entry for the job.
 
 ```js
 
 next()
 // or
-next(null, 'Radiation levels are nominal')
+next('Radiation levels are nominal')
 
 ```
 
 #### Failed Job
 
-If the job processing has failed, create a new error object and pass it in as the first argument. Optionally you can pass in the reason for the failure as the second argument for logging purposes.
+If the job processing has failed, create a new error object and pass it in as the only argument. The `error.message` property will be [[logged|Job.log]] against the job.
 
 ```js
 
 const err = new Error('Watch out for them gamma rays')
-next(err, 'Radiation levels are spiking')
+next(err)
 
 ```
 
@@ -118,7 +118,7 @@ q.process((job, next) => {
     }
     if (err) { next(err) }
     console.log(body)
-    next(null, 'email sent successfully')
+    next('email sent successfully')
   })
 }).catch((err) => {
   console.error(err)
