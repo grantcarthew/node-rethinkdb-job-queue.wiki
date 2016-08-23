@@ -10,7 +10,10 @@
 *   [[Job Status]]
 *   [[Job Retry]]
 
-[[Testing]]
+## Contributing
+
+*   [[Debugging]]
+*   [[Testing]]
 
 ## API
 
