@@ -42,11 +42,22 @@ __Returns:__ `Promise` => `Number`
 
 When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. There is no need to catch errors returned by the `next()` Promise. They will be raised as [[error events|Event.error]].
 
+Within the Queue object the argument you pass to the `next()` function is parsed by a Promise. This means the argument can be one of the following.
+
+*   Promise that resolves to your job results or error.
+   *   `next(Promise)`
+*   Any object or value to indicate job success.
+   *   `next('Success Message')`
+*   An `undefined` value to indicate job success.
+   *   `next()`
+*   An `Error` object to indicate job failure.
+   *   `next(new Error('Something went wrong'))`
+
 Just for information purposes the `next()` Promise resolves to the total number of currently running jobs in the Queue object.
 
 #### Completed Job
 
-If the job processing completed successfully, simply call `next()` and pass in the job result as the only argument for logging purposes. The result will be added as a [[log|Job.log]] entry for the job.
+If the job processing completed successfully, simply call `next()` and pass in the job result as the only argument for logging purposes. The job result will be added as a [[log|Job.log]] entry for the job. It can be anything to want to log against the job including complex objects.
 
 ```js
 
@@ -81,7 +92,7 @@ next(err)
 
 ```
 
-The `err.cancelJob` property is detected by the Queue and will change the jobs status from 'failed' to 'terminated' preventing retries.
+The `Error.cancelJob` property is detected by the Queue and will change the jobs status from 'failed' to 'terminated' preventing retries.
 
 ## Examples
 
@@ -116,9 +127,9 @@ q.process((job, next) => {
     if (err && err.message === 'something really bad') {
     err.cancelJob = 'something really bad happened'
     }
-    if (err) { next(err) }
+    if (err) { return next(err) }
     console.log(body)
-    next('email sent successfully')
+    return next('email sent successfully')
   })
 }).catch((err) => {
   console.error(err)
