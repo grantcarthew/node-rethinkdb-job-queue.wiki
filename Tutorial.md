@@ -94,9 +94,11 @@ const mailOptions = {
 
 There are two configurations above. The first creates the Nodemailer transport object with service, authentication, and default fields setup. The second is creating an object holding the Nodemailer options for sending email.
 
+__Important:__ You will need to register with [mailgun](https://www.mailgun.com/) or some other SMTP service provider. Replace the `service` and `Auth` Nodemailer options above with your own account details.
+
 ### Create the Queue
 
-Next we are going to use the `rethinkdb-job-queue` to create the Queue object.
+Next we are going to use the `rethinkdb-job-queue` to create the Queue object and queue.
 
 ```js
 
@@ -109,12 +111,15 @@ const emailQueue = new Queue(options)
 
 ```
 
-The above statements do alot.
+The above statements do a lot as listed below.
 
 *   Connect to a RethinkDB instance operating on the `localhost` at port `28015`.
-*   Create a database in 
+*   Create a database in RethinkDB called `JobQueue` if it doesn't exist.
+*   Create a table in the database called `RegistrationEmail` if it doesn't exist.
 
-This creates a new Queue object called `emailQueue` with a queue name of `RegistrationEmail` within a database called 'JobQueue'. Within the RethinkDB
+### Provide Job Handler
+
+To send emails we need to provide a job handler function to the Queue object.
 
 ```js
 
@@ -132,6 +137,82 @@ emailQ.process((job, next) => {
 })
 
 ```
+
+The `process` method call above provides the job handler with two parameters being the `job` and the `next` function. You can see we are using the `job.to` property for the recipients and the `job.url` for the confirmation address.
+
+In this simple example we are using a simple `text.replace` to replace the template `mailOptions.text` url value with the provided URL from the job.
+
+Lastly we are calling the `transporter.sendMail` method to send the email. If it succeeds we call `next(info)` and the job is completed. If it fails we call `next(err)` to retry the job at a later time.
+
+### Export the Function
+
+With all the setup complete, we need to expose the function we can call to send emails by adding jobs to the queue.
+Place the following code at the bottom of the `send-mail.js` file.
+
+```js
+
+module.exports = function sendMail (recipient, confirmUrl) {
+  const job = emailQueue.createJob()
+  job.to = recipient
+  job.url = confirmUrl
+
+  emailQueue.addJob(job).then((savedJobs) => {
+    console.log('Job Added: ' + savedJobs[0].id)
+  }).catch((err) => {
+    console.error(err)
+  })
+}
+
+```
+
+As you can see, the function takes two parameters being the `recipient` and the `confirmUrl`. We create a new `job` calling `emailQueue.createJob()` and populate it with the `job.to = recipient` and the `job.url = confirmUrl`. Finally we add the job to the queue calling `emailQueue.addJob(job)`.
+
+## Create `index.js` File
+
+Finally we need to test out our `send-email.js` module. To do this create a file called `indes.js` and place the following at the top of the file.
+
+```js
+
+const sendMail = require('./send-mail')
+sendMail('your@email.address', 'http://confirm.net')
+
+```
+
+That's all we need in the `index.js` file to test our new module.
+
+## Test Sending Emails
+
+Now the fun part. Lets test sending emails by calling the `index.js` file with Node.js.
+
+```sh
+
+> node index.js
+
+```
+
+If everything is setup correctly we should see something like the following in the console.
+
+```js
+
+Job Added: 638855b9-0d40-4558-ae07-c431f0b5f9a0
+Job processing started
+{ accepted: [ 'your@email.address' ],
+  rejected: [],
+  response: '250 Great success',
+  envelope:
+   { from: 'support@application.com',
+     to: [ 'your@email.address' ] },
+  messageId: '75ea8cfa-f6a8-395f-c12b-f4dc3cb4f70f@application.com' }
+
+```
+
+## Summary
+
+That's it. We have created a module file that will send emails using Nodemailer and the Job Queue.
+
+There are a few things missing from this tutorial. For example the recipient email address is hard coded in the `index.js` file. You need to get these from your application users. You will need to also generate the confirmation urls.
+
+This is a very simple tutorial to get you started. It is not a best practice or recommendation in any way. You will need to come up with your own modules and functions for your application.
 
 
 
