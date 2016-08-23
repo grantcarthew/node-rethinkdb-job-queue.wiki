@@ -21,7 +21,7 @@ Note that some of the tests are time sensitive and I have seen the odd error in 
 
 ## Customize Tests
 
-If you do not have `RethinkDB` installed locally or you want to change the names of the database, please edit the `tests\test-options.js` file to your liking. The top of the file looks like the following:
+If you do not have `RethinkDB` installed locally or you want to change the names of the database, please edit the [test-options.js](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-options.js) file to your liking. The top of the file looks like the following:
 
 ```js
 
