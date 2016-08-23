@@ -7,6 +7,10 @@ The example we are going through will be very similar to the one on the [README]
 This example is broken down into the following parts.
 
 *   [Installation](#installation)
+*   [Create send-mail.js File](#create-send-mailjs-file)
+*   [Create index.js File](#create-indexjs-file)
+*   [Full Code](#full-code)
+*   [Summary](#summary)
 
 ## Installation
 
