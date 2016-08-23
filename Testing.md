@@ -32,6 +32,18 @@ const queueName = module.exports.queueName = 'rjqJobQueueTestJobs'
 
 ```
 
+Also, take note of the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-current.js) file. If you are trying to work on just a limited feature this will make your testing a lot faster.
+
+Edit the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-current.js) file to change the module under test and run with the following command.
+
+```sh
+
+> npm run tc
+
+```
+
+Have you read the [Debugging] document yet?
+
 ## Test Cleanup
 
 The integration tests for `rethinkdb-job-queue` will leave an empty database on your `RethinkDB` server. Please connect to the web interface and delete the database.
