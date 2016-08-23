@@ -44,24 +44,83 @@ npm install nodemailer --save
 
 At this point we have all the programs and packages installed that we need to start coding.
 
-## Create Email Module
+## Create `send-mail.js` File
 
-To make this a complete tutorial we need to modularize our code. In this section we are going to make a node module that returns a function we can use to email a new user to confirm their email address.
+To make this a complete tutorial we need to make our code modular. In this section we are going to make a node module that returns a function we can use to email a new user to confirm their email address.
 
-### Create the Module
-
-To start with, create a new file in your project called 'sendMail.js'.
+To start with, create a new file in your project directory called 'send-mail.js'.
 
 ### Require Modules
 
-At the top of the `email.js` file add the following code.
+At the top of the `send-mail.js` file add the following code.
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const transporter = require('rethinkdb-job-queue')
+const nodemailer = require('nodemailer')
 
 ```
+
+These two statements give us access to `rethinkdb-job-queue` and `nodemailer` modules.
+
+### Configure Nodemailer
+
+Now under the require statements add the following to configure Nodemailer.
+
+```js
+
+const transporter = nodemailer.createTransport({
+  service: 'Mailgun',
+  auth: {
+    user: 'postmaster@your-account-domain-here.com',
+    pass: 'your-api-key-here'
+  }
+}, {
+  // Default message fields
+  from: '"Application" <support@application.com>'
+})
+
+// setup e-mail data with unicode symbols
+const mailOptions = {
+  subject: 'Email Address Confirmation',
+  text: `
+  Thankyou for registering for this great Application.
+  Please click the link below to confirm your email address.
+
+  url`
+}
+
+```
+
+There are two configurations above. The first creates the Nodemailer transport object with service, authentication, and default fields setup. The second is creating an object holding the Nodemailer options for sending email.
+
+### Create the Queue
+
+Next we are going to use the `rethinkdb-job-queue` to create the Queue object.
+
+```js
+
+const options = {
+  db: 'JobQueue', // The name of the database in RethinkDB
+  name: 'RegistrationEmail' // The name of the table in the database
+}
+const emailQ = new Queue(options)
+emailQ.process((job, next) => {
+  console.log('Job processing started')
+  mailOptions.to = job.to
+  mailOptions.text = mailOptions.text.replace('url', job.url)
+  return transporter.sendMail(mailOptions).then((info) => {
+    console.dir(info)
+    return next(info)
+  }).catch((err) => {
+    console.error(err)
+    return next(err)
+  })
+})
+
+```
+
+
 
 
 
