@@ -145,7 +145,7 @@ emailQueue.process((job, next) => {
 
 The `process` method call above provides the job handler with two parameters being the `job` and the `next` function. You can see we are using the `job.to` property for the recipients and the `job.url` for the confirmation address.
 
-In this simple example we are using a simple `text.replace` to replace the template `mailOptions.text` url value with the provided URL from the job.
+In this example we are using a simple `text.replace` to replace the template `mailOptions.text` url value with the provided URL from the job.
 
 Lastly we are calling the `transporter.sendMail` method to send the email. If it succeeds we call `next(info)` and the job is completed. If it fails we call `next(err)` to retry the job at a later time.
 
@@ -290,7 +290,7 @@ sendMail('your@email.address', 'http://confirm.net')
 
 That's it. We have created a module file that will send emails using Nodemailer and the Job Queue.
 
-There are a few things missing from this tutorial. For example the recipient email address is hard coded in the `index.js` file. You need to get these from your application users. You will need to also generate the confirmation urls.
+There are a few things missing from this tutorial. For example the recipient email address is hard coded in the `index.js` file. You need to get these from your application users. You will also need to generate the confirmation urls.
 
 This is a very simple tutorial to get you started. It is not a best practice or recommendation in any way. You will need to come up with your own modules and functions for your application.
 
