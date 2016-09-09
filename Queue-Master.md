@@ -27,7 +27,7 @@ During normal queue operation, Queue objects processing jobs will detect when a 
 
 However, if a Node.js process fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
 
-To ensure the job is not forgotten, a Queue Master will repeatedly review the queue database backing table based on the `masterInterval`. When the Queue Master reviews the queue backing table, it looks for jobs that have a status of `active` and are past their `dateRetry` value. The `dateRetry` value is set when the job is retrieved from the database for processing. Again, for more detail on the `dateRetry` value see the [[Job Retry]] document.
+To ensure the job is not forgotten, a Queue Master will repeatedly review the queue database backing table based on the `masterInterval`. When the Queue Master reviews the queue backing table, it looks for jobs that have a status of `active` and are past their `dateEnable` value. The `dateEnable` value is set when the job is created or when it is retrieved from the database for processing. Again, for more detail on the `dateEnable` value see the [[Job Retry]] document.
 
 The queue review process will update the job status based on the `retryCount` and `retryMax` values:
 
@@ -35,7 +35,7 @@ The queue review process will update the job status based on the `retryCount` an
 
 *   If the jobs `retryCount` value is equal to the `retryMax` value then the job status will be set to `terminated` and the job is considered finished.
 
-It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateRetry` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review. 
+It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateEnable` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review.
 
 ### Delayed Job Processing
 
@@ -45,7 +45,7 @@ If the last job in the queue fails and the `retryDelay` value is not 0, the jobs
 
 Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
 
-To prevent this situation from delaying the last job well beyond its `dateRetry` value, the Queue Master database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
+To prevent this situation from delaying the last job well beyond its `dateEnable` value, the Queue Master database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
 
 ### Remove Finished Jobs
 
@@ -72,4 +72,3 @@ Setting the `removeFinishedJobs` value to a low number such as 7 days would give
 Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days would give you plenty of data for analysis.
 
 Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.
-

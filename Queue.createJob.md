@@ -100,7 +100,7 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
   status: 'created',
   log: [],
   dateCreated: 2016-07-27T22:54:45.811Z,
-  dateRetry: 2016-07-27T22:54:45.811Z,
+  dateEnable: 2016-07-27T22:54:45.811Z,
   queueId: 'WebDev:rjqJobQueue:rjqJobList:11761:89c2d49e-5a04-4d9b-b08e-48908625ea64'
 }
 

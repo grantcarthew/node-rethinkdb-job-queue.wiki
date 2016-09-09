@@ -34,7 +34,7 @@ The following is an example of what will be returned by `Job.getCleanCopy` when 
 ```js
 
 { dateCreated: 2016-08-17T00:31:39.155Z,
-  dateRetry: 2016-08-17T00:31:39.155Z,
+  dateEnable: 2016-08-17T00:31:39.155Z,
   id: 'c7f759f2-53b7-4fa4-9cce-d45edbf23541',
   log:
    [ { date: 2016-08-17T00:31:39.280Z,

@@ -34,7 +34,7 @@ Below is an example of a job in the queue database table. Note the `Job.id` on t
 
 { dateCreated: 2016-08-17T03:44:30.634Z,
   dateFinished: 2016-08-17T03:44:42.123Z,
-  dateRetry: 2016-08-17T03:44:48.086Z,
+  dateEnable: 2016-08-17T03:44:48.086Z,
   dateStarted: 2016-08-17T03:44:41.086Z,
   id: '0e4a717c-84b1-43f3-98dd-2e670ebc28f9',
   log:

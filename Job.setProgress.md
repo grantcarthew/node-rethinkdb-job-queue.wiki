@@ -56,7 +56,7 @@ In an active Queue object when it starts processing a job the `setTimeout` JavaS
 
 When `Job.setProgress` is called the `setTimeout` function is cleared and recreated.
 
-The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.setProgress` the database gets updated with the new progress value. This update query also updates the `dateRetry` value. This prevents the review process from marking the job with a __'failed'__ status.
+The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.setProgress` the database gets updated with the new progress value. This update query also updates the `dateEnable` value. This prevents the review process from marking the job with a __'failed'__ status.
 
 ##### Summary
 

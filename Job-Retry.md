@@ -1,8 +1,8 @@
 When creating job objects you can configure the `timeout`, `retryMax`, and `retryDelay` options. These options will determine what will happen if a job fails either by a Node.js process not responding or the job process failing. See the [[Job Options]] document for more detail.
 
-Every job has a property called `dateRetry` which is used to determine if the job is ready for processing after a failure has occurred. The `dateRetry` value is set when the job is retrieved from the database for processing. The retrieval query will not return jobs where the `dateRetry` value is greater than the current date time value.
+Every job has a property called `dateEnable` which is used to determine if the job is ready for processing. The `dateEnable` value is set when the job is created and when it is retrieved from the database for processing. The retrieval query will not return jobs where the `dateEnable` value is greater than the current date time value.
 
-Currently the formula used to set the `dateRetry` value during the job retrieval process is:
+Currently the formula used to set the `dateEnable` value during the job retrieval process is:
 
 ```js
 now() + job.timeout + ( job.retryDelay * job.retryCount )
@@ -13,7 +13,7 @@ The plan in the future is to move this to an exponential formula once `RethinDB`
 As you can see, to disable the retry process and make jobs retry as soon as possible, simply set the `retryDelay` to zero.
 
 __Note:__ In the below step through I am stating that the queue review process is re-activating the jobs after failure. This may not be the case with an active queue. If the Queue object is constantly working on jobs then the jobs will be activated as soon as the time is right.
- 
+
 If we take the job default properties and the [[Queue Master]] default [['masterInterval'|Queue Options]] value, which is __310__ seconds, then the following sequence of events will occur:
 
 1.  The job has never been processed and has default properties. It has been added to the queue.
@@ -24,14 +24,14 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
-2.   The job is retrieved from the database setting the `dateRetry` value.
+2.   The job is retrieved from the database setting the `dateEnable` value.
 
     -   `status = 'active'`
     -   `timeout = 300`
     -   `retryCount = 0`
     -   `retryMax = 3`
     -   `retryDelay = 600`
-    -   `dateRetry = now() + timeout`
+    -   `dateEnable = now() + timeout`
 
 3.   The job fails for some reason.
 
@@ -41,7 +41,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
-4.   The job remains inactive within the database until after `dateRetry` or approximately __300__ seconds.
+4.   The job remains inactive within the database until after `dateEnable` or approximately __300__ seconds.
 
 5.   The Queue Master database review is initiated and the job is retrieved from the database for the first retry.
 
@@ -50,7 +50,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 1`
     -   `retryMax = 3`
     -   `retryDelay = 600`
-    -   `dateRetry = now + timeout + (retryDelay * retryCount)`
+    -   `dateEnable = now + timeout + (retryDelay * retryCount)`
 
 6.   The job fails again for some reason.
 
@@ -60,7 +60,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
-7.   The job remains inactive within the database until after `dateRetry` or approximately __900__ seconds.
+7.   The job remains inactive within the database until after `dateEnable` or approximately __900__ seconds.
 
 8.   The Queue Master database review is initiated and the job is retrieved from the database for the second retry.
 
@@ -69,7 +69,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 2`
     -   `retryMax = 3`
     -   `retryDelay = 600`
-    -   `dateRetry = now + timeout + (retryDelay * retryCount)`
+    -   `dateEnable = now + timeout + (retryDelay * retryCount)`
 
 9.   The job fails again. What is wrong with this job?
 
@@ -79,7 +79,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryMax = 3`
     -   `retryDelay = 600`
 
-10.   The job remains inactive within the database until after `dateRetry` or approximately __1500__ seconds.
+10.   The job remains inactive within the database until after `dateEnable` or approximately __1500__ seconds.
 
 11.   The Queue Master database review is initiated and the job is retrieved from the database for the third and final retry.
 
@@ -88,7 +88,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 3`
     -   `retryMax = 3`
     -   `retryDelay = 600`
-    -   `dateRetry = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
+    -   `dateEnable = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
 
 12.   The job fails for the last time.
 
@@ -99,4 +99,4 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 ## Job Progress
 
-As a final note, please review the [[Job.setProgress]] document. This document explains how your job handling function can report progress updates. These progress updates will extend the job timeout counter and update the `dateRetry` property. This will prevent the job from failing due to extended job processing time.
+As a final note, please review the [[Job.setProgress]] document. This document explains how your job handling function can report progress updates. These progress updates will extend the job timeout counter and update the `dateEnable` property. This will prevent the job from failing due to extended job processing time.
