@@ -1,6 +1,6 @@
 ## What is `dateEnable`?
 
-One of the extremely important properties of the `rethinkdb-job-queue` Job objects is the `dateEnable` property. Every job in the queue will have a `dateEnable` property and it will be populated with a date.
+One of the extremely important properties of the `rethinkdb-job-queue` Job objects is the `dateEnable` property. Every job in the queue will have a `dateEnable` property and it will be populated with a date time value.
 
 When the Queue object is processing jobs in the queue backing Table it runs an internal function called `getNextJob()`. This function queries the RethinkDB database for jobs that need processing. If the `dateEnable` property of a job in the queue has a date that is set to some time in the future, the job will not be retrieved.
 
@@ -59,4 +59,62 @@ Here is the job data that is stored in the queue database.
 
 ```
 
-With the above job you will notice the job has a `dateEnable` property that is set to the same value as the `dateCreated` property. This is due to the Job object constructor that sets 
+With the above job you will notice the job has a `dateEnable` property that is set to the same value as the `dateCreated` property. This is due to the Job object constructor that sets both properties to the current date time.
+
+The above job will be processed immediately.
+
+### Delaying a job with a custom `dateEnable` value
+
+This example changes the `dateEnable` property value after the Job object is created to delay the job start by three days. Note the extra function called `addDays`. If you are going to do lots of date manipulation consider the [moment.js](http://momentjs.com/) library.
+
+```js
+
+function addDays (days) {
+    var result = new Date();
+    result.setDate(result.getDate() + days);
+    return result;
+}
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+let job = q.createJob()
+job.data = 'foo'
+job.dateEnable = addDays(3)
+q.addJob(job).catch((err) => {
+  console.error(err)
+})
+
+```
+
+The above code will create a Job object, set the job custom data to "foo", and set the `dateEnable` property to three days from now.
+
+Here is what the job data will look like.
+
+```js
+
+{
+  "dateCreated": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
+  "dateEnable": Sat Aug 23 2016 21:26:32 GMT+00:00 ,
+  "data": "foo",
+  "id":  "2250b4fc-5167-49ae-a139-eff48b7b1580" ,
+  "log": [{
+    "date": Sat Aug 20 2016 21:27:03 GMT+00:00 ,
+    "message":  "Job added to the queue" ,
+    "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+    "retryCount": 0 ,
+    "status":  "added" ,
+    "type":  "information"
+  }] ,
+  "priority": 40 ,
+  "progress": 0 ,
+  "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+  "retryCount": 0 ,
+  "retryDelay": 600 ,
+  "retryMax": 3 ,
+  "status":  "added" ,
+  "timeout": 300
+}
+
+```
+
+You will notice in the above example job data that the `dateCreated` property is set to the 20th of August while the `dateEnable` property is set to the 23rd of August.
