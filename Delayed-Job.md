@@ -59,7 +59,7 @@ Here is the job data that is stored in the queue database.
 
 ```
 
-With the above job you will notice the job has a `dateEnable` property that is set to the same value as the `dateCreated` property. This is due to the Job object constructor that sets both properties to the current date time.
+With the above job you will notice the `dateEnable` property that is set to the same value as the `dateCreated` property. This is due to the Job object constructor that sets both properties to the current date time.
 
 The above job will be processed immediately.
 
@@ -118,3 +118,5 @@ Here is what the job data will look like.
 ```
 
 You will notice in the above example job data that the `dateCreated` property is set to the 20th of August while the `dateEnable` property is set to the 23rd of August.
+
+This job example will not be processed until after the 23rd of August 21:26:32. This does not mean the job will be processed immediately. If the queue is very busy, then the job will be started very close to the `dateEnable` date time. If the queue is not busy, the job will be processed on the next [[Queue Master]] review interval.
