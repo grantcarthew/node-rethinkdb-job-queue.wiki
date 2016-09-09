@@ -29,3 +29,34 @@ q.addJob(job).catch((err) => {
 ```
 
 The above code will add a job to the queue without changing any of the jobs properties.
+
+Here is the job data that is stored in the queue database.
+
+```js
+
+{
+  "dateCreated": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
+  "dateEnable": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
+  "data": "foo",
+  "id":  "2250b4fc-5167-49ae-a139-eff48b7b1580" ,
+  "log": [{
+    "date": Sat Aug 20 2016 21:27:03 GMT+00:00 ,
+    "message":  "Job added to the queue" ,
+    "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+    "retryCount": 0 ,
+    "status":  "added" ,
+    "type":  "information"
+  }] ,
+  "priority": 40 ,
+  "progress": 0 ,
+  "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+  "retryCount": 0 ,
+  "retryDelay": 600 ,
+  "retryMax": 3 ,
+  "status":  "added" ,
+  "timeout": 300
+}
+
+```
+
+With the above job you will notice the job has a `dateEnable` property that is set to the same value as the `dateCreated` property. This is due to the Job object constructor that sets 
