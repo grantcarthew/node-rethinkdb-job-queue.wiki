@@ -28,7 +28,7 @@ q.addJob(job).catch((err) => {
 
 ```
 
-The above code will add a job to the queue without changing any of the jobs properties.
+The above code will add a job to the queue without changing any of the jobs properties. Notice the job has a custom data property set to "foo".
 
 Here is the job data that is stored in the queue database.
 
