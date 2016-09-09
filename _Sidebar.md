@@ -9,7 +9,7 @@
 *   [[Job Options]]
 *   [[Job Status]]
 *   [[Job Retry]]
-*   [[Delayed Jobs]]
+*   [[Delayed Job]]
 
 ## Contributing
 
