@@ -21,19 +21,19 @@ const q = new Queue({ name: 'EmailJobs' })
 
 ```
 
-You will notice in the example above that the name of the Queue object is being set to 'EmailJobs' by changing the [[Queue Options]]. This code is also connecting to the named the queue.
+You will notice in the example above that the name of the Queue object is being set to 'EmailJobs' by changing the [[Queue Options]]. This code is also connecting to the queue of jobs in a table named 'EmailJobs'.
 
 If this is the first time you have created a Queue object called 'EmailJobs' then the following will take place as part of the instantiation of the Queue object.
 
 *   Does the [[database|Queue-Options#queue-db-option]] exist? No, create it.
-*   Does the [[table in the database|Queue-Options#queue-name-option]] exist? No, create it.
+*   Does the [[table in the database|Queue-Options#queue-name-option]] called 'EmailJobs' exist? No, create it.
 
 What we just created is a queue by using a Queue object.
 
 Alternatively, if the queue already exists the following will take place.
 
 *   Does the database exist? Yes.
-*   Does the table in the database exist? Yes.
+*   Does the 'EmailJobs' table in the database exist? Yes.
 
 In this case, the `new Queue()` instantiation call is not creating the queue but connecting to it.
 
