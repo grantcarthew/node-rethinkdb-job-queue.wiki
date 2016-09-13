@@ -1,6 +1,8 @@
 ## Description
 
-When creating the Queue object you can supply options to define location of the RethinkDB database.
+When creating the Queue object you can supply options to define location of the RethinkDB database. See the [[Queue Constructor]] document for more detail.
+
+<script src="https://gist.github.com/grantcarthew/545c51cd01017fafd2bc.js"></script>
 
 | Option                                                 | Type       | Default       |
 |--------------------------------------------------------|------------|---------------|
