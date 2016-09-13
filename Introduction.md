@@ -17,7 +17,15 @@ As you can see above, it is easy to create a Queue object. Here is a more comple
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ name: 'EmailJobs' })
+const qOptions = {
+  name: 'EmailJobs'
+}
+const cxnOptions = {
+  host: 'localhost',
+  port: 28015,
+  db: 'JobQueue'
+}
+const q = new Queue(qOptions, cxnOptions)
 
 ```
 
