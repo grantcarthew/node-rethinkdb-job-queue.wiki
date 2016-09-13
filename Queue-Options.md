@@ -1,6 +1,6 @@
 ## Description
 
-When creating the Queue object you can supply options to customize the way the queue works. Each one of the Queue object options is discussed below.
+When creating the Queue object you can supply options to customize the way the queue works. Each one of the Queue object options is discussed below. See the [[Queue Constructor]] document for more detail.
 
 | Option                                                 | Type       | Default       |
 |--------------------------------------------------------|------------|---------------|
@@ -17,11 +17,13 @@ This example is to show all the options being customized:
 ```js
 
 const Queue = require('rethinkdb-job-queue')
+
 const cxnOptions = {
   host: 'proddb.domain.com',
   port: 10000,
   db: 'JobQueue'
 }
+
 const qOptions = {
   name: 'VideoProcess',
   masterInterval: 1000,
@@ -29,6 +31,7 @@ const qOptions = {
   concurrency: 50,
   removeFinishedJobs: false
 }
+
 const q = new Queue(cxnOptions, qOptions)
 
 ```
@@ -49,9 +52,10 @@ This example creates two queues using the default options except for the `name`.
 
 ```js
 
+// The null below will cause the connection options to use the defaults
 const Queue = require('rethinkdb-job-queue')
-const regoQ = new Queue({ name: 'registration' })
-const videoProcessQ = new Queue({ name: 'video' })
+const regoQ = new Queue(null, { name: 'registration' })
+const videoProcessQ = new Queue(null, { name: 'video' })
 
 ```
 
@@ -75,7 +79,7 @@ This example shows setting the `masterInterval` to one minute to ensure the queu
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ masterInterval: 60 })
+const q = new Queue(null, { masterInterval: 60 })
 
 ```
 
@@ -98,7 +102,7 @@ This example simply disables the `changeFeed` option.
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ changeFeed: false })
+const q = new Queue(null, { changeFeed: false })
 
 ```
 
@@ -117,7 +121,7 @@ This example sets the `concurrency` option to 100. If more than 100 jobs are ava
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ concurrency: 100 })
+const q = new Queue(null, { concurrency: 100 })
 
 ```
 
@@ -155,7 +159,7 @@ This example shows setting `removeFinishedJobs` option to `false` causing the qu
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ removeFinishedJobs: false })
+const q = new Queue(null, { removeFinishedJobs: false })
 
 ```
 
@@ -164,7 +168,7 @@ This example shows setting the `removeFinishedJobs` option to `30` days. The [[Q
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ removeFinishedJobs: 30 })
+const q = new Queue(null, { removeFinishedJobs: 30 })
 
 ```
 
