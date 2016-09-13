@@ -17,19 +17,19 @@ As you can see above, it is easy to create a Queue object. Here is a more comple
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const qOptions = {
-  name: 'EmailJobs'
-}
 const cxnOptions = {
   host: 'localhost',
   port: 28015,
   db: 'JobQueue'
 }
-const q = new Queue(qOptions, cxnOptions)
+const qOptions = {
+  name: 'EmailJobs'
+}
+const q = new Queue(cxnOptions, qOptions)
 
 ```
 
-You will notice in the example above that the name of the Queue object is being set to 'EmailJobs' by changing the [[Queue Options]]. This code is also connecting to the queue of jobs in a table named 'EmailJobs'.
+The above example is connecting to a RethinkDB database named `JobQueue` hosted on the `localhost` at port `28015`. The name of the Queue object is being set to 'EmailJobs' by changing the [[Queue Options]]. This code is also connecting to the queue of jobs in a table named 'EmailJobs'.
 
 If this is the first time you have created a Queue object called 'EmailJobs' then the following will take place as part of the instantiation of the Queue object.
 
