@@ -4,6 +4,7 @@
 
 *   [[Introduction]]
 *   [[Tutorial]]
+*   [[Connection Options]]
 *   [[Queue Options]]
 *   [[Queue Master]]
 *   [[Job Options]]
