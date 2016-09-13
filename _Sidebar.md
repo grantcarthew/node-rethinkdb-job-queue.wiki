@@ -8,6 +8,7 @@
 *   [[Connection Options]]
 *   [[Queue Options]]
 *   [[Queue Master]]
+*   [[Queue Events]]
 *   [[Job Options]]
 *   [[Job Status]]
 *   [[Job Retry]]
