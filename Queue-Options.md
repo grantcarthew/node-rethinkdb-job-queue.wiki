@@ -52,7 +52,6 @@ This example creates two queues using the default options except for the `name`.
 
 ```js
 
-// The null below will cause the connection options to use the defaults
 const Queue = require('rethinkdb-job-queue')
 const regoQ = new Queue(null, { name: 'registration' })
 const videoProcessQ = new Queue(null, { name: 'video' })
