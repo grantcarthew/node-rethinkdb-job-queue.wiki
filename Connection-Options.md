@@ -15,17 +15,19 @@ This example is to show all the options being customized:
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const options = {
+const cxnOptions = {
   host: 'proddb.domain.com',
   port: 10000,
-  db: 'JobQueue',
+  db: 'JobQueue'
+}
+const qOptions = {
   name: 'VideoProcess',
   masterInterval: 1000,
   changeFeed: true,
   concurrency: 50,
   removeFinishedJobs: false
 }
-const q = new Queue(options)
+const q = new Queue(cxnOptions, qOptions)
 
 ```
 
