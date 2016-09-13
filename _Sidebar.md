@@ -4,6 +4,7 @@
 
 *   [[Introduction]]
 *   [[Tutorial]]
+*   [[Queue Constructor]]
 *   [[Connection Options]]
 *   [[Queue Options]]
 *   [[Queue Master]]
