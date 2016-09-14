@@ -11,7 +11,7 @@ __Example:__
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue({ name: 'Email' })
+const q = new Queue(null, { name: 'Email' })
 let currentName = q.name
 // currentName === 'Email'
 
