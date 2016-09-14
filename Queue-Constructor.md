@@ -73,17 +73,59 @@ This example only changes the queue `name` and `changeFeed` options. It will cre
 
 ```js
 
-const rethinkdbdash = require('rethinkdbdash')
+const Queue = require('rethinkdb-job-queue')
 
 const qOptions = {
   name: 'RegistrationJobs',
   changeFeed: false
 }
 
+const q = new Queue(null, qOptions)
+
 ``` 
 
+## Connection and Queue Options
 
+By supplying a [[Connection Options]] object and a [[Queue Options]] object you can control both the connection to RethinkDB and the operation of the queue. This is the most common way to create a Queue object.
 
+This example will connect to a RethinkDB instance on host 'db01.domain.com' at port '12345' and database 'JobQueue'. The Queue object and table (or queue) name is set to 'RegistrationJobs' and the 'changeFeed' is disabled.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+
+const cxnOptions = {
+  host: 'db01.domain.com',
+  port: 12345,
+  db: 'JobQueue'
+}
+
+const qOptions = {
+  name: 'RegistrationJobs',
+  changeFeed: false
+}
+
+const q = new Queue(cxnOptions, qOptions)
+
+```
+
+This example is the same as above however we are supplying a [rethinkdbdash](https://www.npmjs.com/package/rethinkdbdash) driver object rather than Connection options.
+
+```js
+
+const rethinkdbdash = require('rethinkdbdash')
+const Queue = require('rethinkdb-job-queue')
+
+const db01driver = rethinkdbdash({ host: 'db01.domain.com', db: 'JobQueue' })
+
+const qOptions = {
+  name: 'RegistrationJobs',
+  changeFeed: false
+}
+
+const q = new Queue(db01driver, qOptions)
+
+```
 
 
 
