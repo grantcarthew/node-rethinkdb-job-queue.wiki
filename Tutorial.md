@@ -107,12 +107,14 @@ Next we are going to use the `rethinkdb-job-queue` to create the Queue object an
 
 ```js
 
-const options = {
+const cOptions = {
   db: 'JobQueue', // The name of the database in RethinkDB
+}
+const qOptions = {
   name: 'RegistrationEmail' // The name of the table in the database
 }
 
-const emailQueue = new Queue(options)
+const emailQueue = new Queue(cOptions, qOptions)
 
 ```
 
