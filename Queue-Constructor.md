@@ -8,9 +8,10 @@ See the [[Connection Options]] and [[Queue Options]] documents for more detail a
 
 | Constructor Options                                           |
 |---------------------------------------------------------------|
-| [Default Options](#default-options)                       |
-| [Connection Options](#connection-options)            |
-| [Queue Options Only](#queue-options-only)                     |
+| [Default Options](#default-options)                           |
+| [Connection Options](#connection-options)                     |
+| [Connection Driver](#connection-driver)                       |
+| [Queue Options](#queue-options)                               |
 | [Connection and Queue Options](#connection-and-queue-options) |
 
 
@@ -51,7 +52,7 @@ const q = new Queue(cxnOptions)
 
 If you would prefer to manage the [rethinkdbdash](https://www.npmjs.com/package/rethinkdbdash) driver object yourself you can pass it as the first argument.
 
-The example will connect to a RethinkDB instance running on host 'db01.domain.com' at the default port. It will create a database called 'JobQueue' if it does not exist.
+This example will connect to a RethinkDB instance running on host 'db01.domain.com' at the default port. It will create a database called 'JobQueue' if it does not exist.
 
 ```js
 
@@ -64,6 +65,22 @@ const q = new Queue(db01driver)
 
 ```
 
+## Queue Options
+
+If you are happy to connect to the default database name 'rjqJobQueue' on the 'localhost' at port 28015 but would like to change the Queue options, use the following instantiation code.
+
+This example only changes the queue `name` and `changeFeed` options. It will create a table in the default database called 'RegistrationJobs' and disable global events.
+
+```js
+
+const rethinkdbdash = require('rethinkdbdash')
+
+const qOptions = {
+  name: 'RegistrationJobs',
+  changeFeed: false
+}
+
+``` 
 
 
 
