@@ -8,8 +8,8 @@ See the [[Connection Options]] and [[Queue Options]] documents for more detail a
 
 | Constructor Options                                           |
 |---------------------------------------------------------------|
-| [Default Options](#use-default-options)                       |
-| [Connection Options](#use-connection-options-only)       |
+| [Default Options](#default-options)                       |
+| [Connection Options](#connection-options)            |
 | [Queue Options Only](#queue-options-only)                     |
 | [Connection and Queue Options](#connection-and-queue-options) |
 
@@ -18,13 +18,56 @@ See the [[Connection Options]] and [[Queue Options]] documents for more detail a
 
 To use all the default options when creating the Queue object use the following instantiation code.
 
-See the [[Connection Options]] and [[Queue Options]] documents for more detail.
-
 ```js
 
+const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
 ```
+
+See the [[Connection Options]] and [[Queue Options]] documents for information about what the default values are.
+
+## Connection Options
+
+To allow the Queue object to manage the RethinDB driver called [rethinkdbdash](https://www.npmjs.com/package/rethinkdbdash) simply pass the connection options to the Queue constructor as the first argument.
+
+This example will connect to a RethinkDB instance running on host 'db01.domain.com' at port '12345'. If the database called 'JobQueue' does not exist it will create it.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+
+const cxnOptions = {
+  host: 'db01.domain.com',
+  port: 12345,
+  db: 'JobQueue'
+}
+
+const q = new Queue(cxnOptions)
+
+```
+
+## Connection Driver
+
+If you would prefer to manage the [rethinkdbdash](https://www.npmjs.com/package/rethinkdbdash) driver object yourself you can pass it as the first argument.
+
+The example will connect to a RethinkDB instance running on host 'db01.domain.com' at the default port. It will create a database called 'JobQueue' if it does not exist.
+
+```js
+
+const rethinkdbdash = require('rethinkdbdash')
+const Queue = require('rethinkdb-job-queue')
+
+const db01driver = rethinkdbdash({ host: 'db01.domain.com', db: 'JobQueue' })
+
+const q = new Queue(db01driver)
+
+```
+
+
+
+
+
 
 
 
