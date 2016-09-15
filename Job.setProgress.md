@@ -40,7 +40,7 @@ The other major function of calling `Job.setProgress` is resetting the job timeo
 
 #### Why should I care about resetting the job timeout?
 
-When you create jobs in `rethinkdb-job-queue` you can configure a [[job timeout option|Job Options]]. This value is set to 300 seconds by default which is five minutes.
+When you create jobs in `rethinkdb-job-queue` you can configure a [[job timeout option|Job Options]]. This value is set to 300000 milliseconds by default which is 5 minutes.
 
 If you are processing lots of long running jobs that have a varying degree of time to complete, it is possible for a job to be processed past its configured `timeout` value.
 
@@ -135,7 +135,3 @@ return q.addJob(job).catch((err) => {
 })
 
 ```
-
-
-
-

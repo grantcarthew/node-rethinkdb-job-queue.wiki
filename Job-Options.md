@@ -2,12 +2,12 @@
 
 To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are four options available for you to customize how the job is processed within the queue.
 
-| Option                               | Type      | Default       |
-|--------------------------------------|-----------|---------------|
-| [priority](#job-priority-option)     | String    | `normal`      |
-| [timeout](#job-timeout-option)       | Integer   | `300` seconds |
-| [retryMax](#job-retrymax-option)     | Integer   | `3`           |
-| [retryDelay](#job-retrydelay-option) | Integer   | `600` seconds |
+| Option                               | Type      | Default              |
+|--------------------------------------|-----------|----------------------|
+| [priority](#job-priority-option)     | String    | `normal`             |
+| [timeout](#job-timeout-option)       | Integer   | `300000` ms (5 min)  |
+| [retryMax](#job-retrymax-option)     | Integer   | `3`                  |
+| [retryDelay](#job-retrydelay-option) | Integer   | `600000` ms (10 min) |
 
 You can change the job option default values for the Queue object meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
@@ -51,7 +51,7 @@ There are seven `priority` values as follows:
 | high    | 20     | Need to be processed first                     |
 | highest | 10     | These jobs will be processed before all others |
 
-The `Number` column in the table above is showing the value that gets stored in the database for a specific priority. Jobs within your code have the `Name` values above. These names get converted to numbers on adding the job to the queue. Names are used within your code purely for readability. 
+The `Number` column in the table above is showing the value that gets stored in the database for a specific priority. Jobs within your code have the `Name` values above. These names get converted to numbers on adding the job to the queue. Names are used within your code purely for readability.
 
 A higher priority job will always get processed by the queue before the lower priority jobs. As an example, if you have 100 'normal' priority jobs, and you add a 'medium' priority job to the queue, the 'medium' priority job will be the next job to get processed.
 
@@ -75,7 +75,7 @@ let job = q.createJob(options)
 
 ## Job `timeout` Option
 
-### Default: `300` seconds (five minutes)
+### Default: `300000` milliseconds (5 minutes)
 
 ### Valid: Any positive integer. Make it as high as possible.
 
@@ -89,14 +89,14 @@ See [[Job.progress]] for details on how you can control this timeout whilst a jo
 
 ### `timeout` Example
 
-The below example sets the `timeout` value to __600__ seconds (ten minutes).
+The below example sets the `timeout` value to __600000__ milliseconds (10 minutes).
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 const options = {
-  timeout: 600
+  timeout: 600000
 }
 
 let job = q.createJob(options)
@@ -141,7 +141,7 @@ let job = q.createJob(options)
 
 ## Job `retryDelay` Option
 
-### Default: `600` seconds (ten minutes)
+### Default: `600000` milliseconds (10 minutes)
 
 ### Valid: 0 to disable. Any positive integer.
 
@@ -151,14 +151,14 @@ See the [[Job Retry]] document for more detail.
 
 ### `retryDelay` Example
 
-The below example sets the `retryDelay` value to 1000 seconds:
+The below example sets the `retryDelay` value to 1000000 milliseconds (~17 min):
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 const options = {
-  retryDelay: 1000
+  retryDelay: 1000000
 }
 
 let job = q.createJob(options)

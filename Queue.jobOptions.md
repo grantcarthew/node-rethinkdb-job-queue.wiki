@@ -19,13 +19,13 @@ const q = new Queue()
 
 let originalOptions = q.jobOptions
 // originalOptions will be as follows
-// { priority: 'normal', timeout: 300, retryMax: 3, retryDelay: 600 }
+// { priority: 'normal', timeout: 300000, retryMax: 3, retryDelay: 600000 }
 
-q.jobOptions = { timeout: 400 }
+q.jobOptions = { timeout: 400000 }
 let newOptions = q.jobOptions
 
 // newOptions will be as follows
-// { priority: 'normal', timeout: 400, retryMax: 3, retryDelay: 600 }
+// { priority: 'normal', timeout: 400000, retryMax: 3, retryDelay: 600000 }
 
 ```
 
@@ -45,14 +45,14 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 const options = {
   priority: 'low',
-  timeout: 200,
+  timeout: 200000,
   retryMax: 2,
   retryDelay: 0
 }
 
 let originalOptions = q.jobOptions
 // originalOptions will be as follows
-// { priority: 'normal', timeout: 300, retryMax: 3, retryDelay: 600 }
+// { priority: 'normal', timeout: 300000, retryMax: 3, retryDelay: 600000 }
 
 // Setting the new job default options
 q.jobOptions = options
@@ -60,8 +60,8 @@ q.jobOptions = options
 let job1 = q.createJob()
 // This job1 object will have the new default options above
 
-let job2 = q.createJob({ timeout: 400 })
-// This job2 object will have the new defaults except for the timeout value of 400
+let job2 = q.createJob({ timeout: 400000 })
+// This job2 object will have the new defaults except for the timeout value of 400000
 
 // Now add the jobs to the Queue
 q.addJob([job1, job2]).catch((err) => {

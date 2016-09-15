@@ -13,7 +13,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 let rfj = q.removeFinishedJobs
-// rfj === 180
+// rfj === 15552000000
 
 ```
 

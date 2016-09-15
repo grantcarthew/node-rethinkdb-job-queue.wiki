@@ -2,13 +2,13 @@
 
 When creating the Queue object you can supply options to customize the way the queue works. Each one of the Queue object options is discussed below. See the [[Queue Constructor]] document for more detail.
 
-| Option                                                 | Type       | Default       |
-|--------------------------------------------------------|------------|---------------|
-| [name](#queue-name-option)                             | String     | `rjqJobList`  |
-| [masterInterval](#queue-masterinterval-option)         | Integer    | `310` seconds |
-| [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`        |
-| [concurrency](#queue-concurrency-option)               | Integer    | `1`           |
-| [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `180` days    | 
+| Option                                                 | Type       | Default                     |
+|--------------------------------------------------------|------------|-----------------------------|
+| [name](#queue-name-option)                             | String     | `rjqJobList`                |
+| [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
+| [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
+| [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
+| [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |
 
 ## Options Example
 
@@ -26,7 +26,7 @@ const cxnOptions = {
 
 const qOptions = {
   name: 'VideoProcess',
-  masterInterval: 1000,
+  masterInterval: 1000000,
   changeFeed: true,
   concurrency: 50,
   removeFinishedJobs: false
@@ -60,25 +60,25 @@ const videoProcessQ = new Queue(null, { name: 'video' })
 
 ## Queue `masterInterval` Option
 
-### Default: `310` seconds
+### Default: `310000` milliseconds (5 min 10 sec)
 
 ### Valid: Enable with a positive Integer. Disable with `false` or `0`.
 
 The `masterInterval` option determines how often the [[Queue Master]] review process is carried out against the queue.
 Please refer to the [[Queue Master]] document for more detail.
 
-The default value of `310` seconds was chosen because it is 10 seconds past the job `timeout` default value of `300` seconds. This is to improve detection of failed nodejs processes on queue startup.
+The default value of `310000` milliseconds was chosen because it is 10 seconds past the job `timeout` default value of `300000` milliseconds. This is to improve detection of failed nodejs processes on queue startup.
 
 __Warning:__ Setting the `masterInterval` value too low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
 
 ### `masterInterval` Example
 
-This example shows setting the `masterInterval` to one minute to ensure the queue is kept clean and failed jobs get processed.
- 
+This example shows setting the `masterInterval` to 1 minute to ensure the queue is kept clean and failed jobs get processed.
+
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue(null, { masterInterval: 60 })
+const q = new Queue(null, { masterInterval: 600000 })
 
 ```
 
@@ -127,7 +127,7 @@ const q = new Queue(null, { concurrency: 100 })
 
 ## Queue `removeFinishedJobs` Option
 
-### Default: `180` days
+### Default: `15552000000` milliseconds (180 days)
 
 ### Valid: `true`, `false` or a positive Integer.
 
@@ -147,9 +147,9 @@ Setting the `removeFinishedJobs` option to `true` will cause jobs to be removed 
 
 Setting the `removeFinishedJobs` option to `false` or `0` will prevent the queue from ever removing jobs from the database.
 
-#### Value 3: Integer as number of days
+#### Value 3: Integer as number of milliseconds
 
-By setting the `removeFinishedJobs` option to a number such as `180`, the [[Queue Master]] review process will permanently remove jobs that were finished `180` days ago.
+By setting the `removeFinishedJobs` option to a number such as `15552000000`, the [[Queue Master]] review process will permanently remove jobs that were finished `180` days ago.
 
 ### `removeFinishedJobs` Example
 
@@ -167,9 +167,6 @@ This example shows setting the `removeFinishedJobs` option to `30` days. The [[Q
 ```js
 
 const Queue = require('rethinkdb-job-queue')
-const q = new Queue(null, { removeFinishedJobs: 30 })
+const q = new Queue(null, { removeFinishedJobs: 2592000000 })
 
 ```
-
-
- 

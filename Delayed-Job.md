@@ -51,10 +51,10 @@ Here is the job data that is stored in the queue database.
   "progress": 0 ,
   "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
   "retryCount": 0 ,
-  "retryDelay": 600 ,
+  "retryDelay": 600000 ,
   "retryMax": 3 ,
   "status":  "added" ,
-  "timeout": 300
+  "timeout": 300000
 }
 
 ```
@@ -109,10 +109,10 @@ Here is what the job data will look like.
   "progress": 0 ,
   "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
   "retryCount": 0 ,
-  "retryDelay": 600 ,
+  "retryDelay": 600000 ,
   "retryMax": 3 ,
   "status":  "added" ,
-  "timeout": 300
+  "timeout": 300000
 }
 
 ```

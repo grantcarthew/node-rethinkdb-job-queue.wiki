@@ -14,80 +14,80 @@ As you can see, to disable the retry process and make jobs retry as soon as poss
 
 __Note:__ In the below step through I am stating that the queue review process is re-activating the jobs after failure. This may not be the case with an active queue. If the Queue object is constantly working on jobs then the jobs will be activated as soon as the time is right.
 
-If we take the job default properties and the [[Queue Master]] default [['masterInterval'|Queue Options]] value, which is __310__ seconds, then the following sequence of events will occur:
+If we take the job default properties and the [[Queue Master]] default [['masterInterval'|Queue Options]] value, which is __310000__ milliseconds, then the following sequence of events will occur:
 
 1.  The job has never been processed and has default properties. It has been added to the queue.
 
     -   `status = 'added'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 0`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
 
 2.   The job is retrieved from the database setting the `dateEnable` value.
 
     -   `status = 'active'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 0`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout`
 
 3.   The job fails for some reason.
 
     -   `status = 'failed'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 1`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
 
-4.   The job remains inactive within the database until after `dateEnable` or approximately __300__ seconds.
+4.   The job remains inactive within the database until after `dateEnable` or approximately __300000__ milliseconds.
 
 5.   The Queue Master database review is initiated and the job is retrieved from the database for the first retry.
 
     -   `status = 'active'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 1`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
     -   `dateEnable = now + timeout + (retryDelay * retryCount)`
 
 6.   The job fails again for some reason.
 
     -   `status = 'failed'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 2`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
 
-7.   The job remains inactive within the database until after `dateEnable` or approximately __900__ seconds.
+7.   The job remains inactive within the database until after `dateEnable` or approximately __900000__ milliseconds.
 
 8.   The Queue Master database review is initiated and the job is retrieved from the database for the second retry.
 
     -   `status = 'active'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 2`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
     -   `dateEnable = now + timeout + (retryDelay * retryCount)`
 
 9.   The job fails again. What is wrong with this job?
 
     -   `status = 'failed'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 3`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
 
-10.   The job remains inactive within the database until after `dateEnable` or approximately __1500__ seconds.
+10.   The job remains inactive within the database until after `dateEnable` or approximately __1500000__ milliseconds.
 
 11.   The Queue Master database review is initiated and the job is retrieved from the database for the third and final retry.
 
     -   `status = 'active'`
-    -   `timeout = 300`
+    -   `timeout = 300000`
     -   `retryCount = 3`
     -   `retryMax = 3`
-    -   `retryDelay = 600`
+    -   `retryDelay = 600000`
     -   `dateEnable = now + timeout + (retryDelay * retryCount)` _this is redundant however still set_
 
 12.   The job fails for the last time.

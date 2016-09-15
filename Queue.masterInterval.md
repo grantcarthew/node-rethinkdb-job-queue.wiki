@@ -13,7 +13,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 let masterInterval = q.masterInterval
-// masterInterval === 180
+// masterInterval === 15552000000
 
 ```
 

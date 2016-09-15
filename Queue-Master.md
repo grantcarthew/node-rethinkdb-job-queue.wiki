@@ -4,7 +4,7 @@ The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure fai
 
 When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Queue Master. If the `masterInterval` option is set to a positive Integer then you will have a Queue Master. See the [[Queue Options]] document for more detail.
 
-The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310 seconds or five minutes and ten seconds. This is ten seconds past the default job `timeout` value of 300 seconds. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
+The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310000 milliseconds or 5 minutes and 10 seconds. This is 10 seconds past the default job `timeout` value of 300000 milliseconds or 5 minutes. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
 
 When the time period elapses, the Queue Master will review the database Table backing the queue. This is called the Queue Review process.
 
@@ -63,12 +63,12 @@ Two of the values you can set the `removeFinishedJobs` Queue option to will be i
 
 *   If you set the `removeFinishedJobs` option to `false`, jobs will never be removed from the database no matter what their status is.
 
-The third value you can assign to the `removeFinishedJobs` Queue option is a positive Integer. This number represents a time period in days.
+The third value you can assign to the `removeFinishedJobs` Queue option is a positive Integer. This number represents a time period in milliseconds.
 
 When the Queue Master review process queries the database it will find finished jobs that have their `dateFinished` property older than `dateFinished` plus `removeFinishedJobs`. These jobs will be permanently removed from the queue.
 
-Setting the `removeFinishedJobs` value to a low number such as 7 days would give you enough time to use the job logs to help you debug issues while still keeping your queue database clean.
+Setting the `removeFinishedJobs` value to a low number such as 7 days (in milliseconds) would give you enough time to use the job logs to help you debug issues while still keeping your queue database clean.
 
-Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days would give you plenty of data for analysis.
+Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days (in milliseconds) would give you plenty of data for analysis.
 
 Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.

@@ -34,8 +34,6 @@ The `Job.dateFinished` value can be updated when one of the following occurs.
 
 Once a job is done and dusted its [[status|Job Status]] in the queue database table will be either `completed`, `cancelled`, or `terminated`. A job in this state is considered to be finished.
 
-Depending on the `removeFinishedJobs` [[Queue Master]] option, the `Job.dateFinished` value is used to determine if the job should be removed from the database. Specifically if `removeFinishedJobs` is set to a `Number` of days.
+Depending on the `removeFinishedJobs` [[Queue Master]] option, the `Job.dateFinished` value is used to determine if the job should be removed from the database. Specifically if `removeFinishedJobs` is set to a `Number` and not disabled.
 
 See the [[Queue Options]] and [[Queue Master]] documents for more detail.
-
- 

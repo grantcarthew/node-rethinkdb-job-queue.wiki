@@ -92,8 +92,8 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
   q: [object Object], // This is a reference to the Queue that created the job
   id: '07290a09-269b-4211-9698-ea40f69962b2', // This will be the jobs id in the database
   priority: 'normal',
-  timeout: 300,
-  retryDelay: 600,
+  timeout: 300000,
+  retryDelay: 600000,
   retryMax: 3,
   retryCount: 0,
   progress: 0,
