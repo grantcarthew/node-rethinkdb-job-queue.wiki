@@ -13,6 +13,7 @@
 *   [[Job Status]]
 *   [[Job Retry]]
 *   [[Delayed Job]]
+*   [[Error Handling]]
 
 ## Contributing
 
