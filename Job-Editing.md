@@ -163,6 +163,8 @@ q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
 
 The example above is setting the [[Job.status]] property to `disabled` which is an invalid status. See the [[Job Status]] document for a list of the status values that are valid. By setting the status to an invalid value, the internal `getNextJob()` method will not retrieve the job; hence it is disabled.
 
-_Note: The `getNextJob() internal method uses an index which returns only jobs with a `waiting` or `failed` status._
+It may be interesting to note that the [[Queue.summary]] method will return a list of status values now including `disabled`.
 
+_Note: The `getNextJob()` internal method uses an index which returns only jobs with a `waiting` or `failed` status._
 
+Other ways you could disable a job would be to set the `dateEnable` property to some ridiculous time in the future, say 200 years.
