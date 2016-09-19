@@ -89,6 +89,7 @@
 ## Job Methods
 
 *   [[Job.setProgress]]
+*   [[Job.update]]
 *   [[Job.getCleanCopy]]
 *   [[Job.createLog]]
 *   [[Job.addLog]]
