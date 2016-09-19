@@ -96,6 +96,7 @@ Assumptions:
 *   The job is in the queue.
 *   The job has not been processed.
 *   The `job.data` property is set to `foo`.
+*   We have the job id.
 
 
 ```js
@@ -120,6 +121,7 @@ Assumptions:
 
 *   The job is in the queue.
 *   The `job.secret` property is set.
+*   We have the job id.
 
 ```js
 
@@ -134,4 +136,33 @@ q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
 })
 
 ```
+
+## Disable Job
+
+If you had a job waiting for processing and you need to disable the job until further notice, here is one way you could achieve this.
+
+Assumptions:
+
+*   The job is in the queue.
+*   The job has not been processed.
+*   We have the job id.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
+  delete savedJobs[0].status = 'disabled'
+  return savedJobs[0].update('Job disabled')
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+The example above is setting the [[Job.status]] property to `disabled` which is an invalid status. See the [[Job Status]] document for a list of the status values that are valid. By setting the status to an invalid value, the internal `getNextJob()` method will not retrieve the job; hence it is disabled.
+
+_Note: The `getNextJob() internal method uses an index which returns only jobs with a `waiting` or `failed` status._
+
 
