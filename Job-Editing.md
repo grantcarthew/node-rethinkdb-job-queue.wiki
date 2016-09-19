@@ -11,14 +11,15 @@ This document will give you some examples of how you may use the [[Job.update]] 
 
 ## Job Reanimation
 
-This example will show how to reanimate or re-run a job that has finished. I job is considered finished if it has either a `completed`, `cancelled`, or `terminated` status. See the [[Job Status]] document for more detail.
+This example will show how to reanimate or re-run a job that has finished. A job is considered finished if it has either a `completed`, `cancelled`, or `terminated` status. See the [[Job Status]] document for more detail.
 
-To start with, here is a JSON object representing a completed job.
+To start with, here is a JSON object representing a cancelled job.
 
 ```js
 
 {
   q: [Object],
+  data: 'foo',
   dateCreated: 2016-09-19T03:07:44.394Z,
   dateEnable: 2016-09-19T03:12:44.451Z,
   dateFinished: 2016-09-19T03:07:44.469Z,
@@ -54,5 +55,30 @@ To start with, here is a JSON object representing a completed job.
 }
 
 ```
+
+To re-run this job you will need to change three properties as follows.
+
+*   Status: Change the status from `cancelled` to `waiting`.
+*   retryCount: Set the `retryCount` to zero if it is not alreay zero.
+*   dateEnable: Set the `dateEnable` to now or a future date.
+
+Here is the code to make these changes. The assumption is that the job is already in the database with the properties above. All we need to do it get the job and update its properties.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
+  savedJobs[0].status = 'waiting'
+  savedJobs[0].retryCount = 0
+  savedJobs[0].dateEnable = new Date()
+  return savedJobs[0].update('Job reanimated')
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
 
 
