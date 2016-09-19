@@ -62,7 +62,14 @@ To re-run this job you will need to change three properties as follows.
 *   retryCount: Set the `retryCount` to zero if it is not alreay zero.
 *   dateEnable: Set the `dateEnable` to now or a future date.
 
-Here is the code to make these changes. The assumption is that the job is already in the database with the properties above. All we need to do it get the job and update its properties.
+Here is the code to make these changes.
+
+Assumptions:
+
+*   The job is already in the database with the properties above.
+*   We have the job id.
+
+All we need to do it get the job and update its properties.
 
 ```js
 
@@ -80,5 +87,51 @@ q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
 
 ```
 
+## Job Data Changes
 
+If for some reason you need to change the data associated with a job you can do so with the following code. For this example we need to change the `job.data` property from `foo` to `bar`.
+
+Assumptions:
+
+*   The job is in the queue.
+*   The job has not been processed.
+*   The `job.data` property is set to `foo`.
+
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
+  savedJobs[0].data = 'bar'
+  return savedJobs[0].update('Job data updated')
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+## Removing Job Data
+
+If for some reason you had extra data saved with a job and you need it removed for some security reason. You could do so easily enough as this example shows.
+
+Assumptions:
+
+*   The job is in the queue.
+*   The `job.secret` property is set.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
+  delete savedJobs[0].secret
+  return savedJobs[0].update('Job secret removed')
+}).catch((err) => {
+  console.error(err)
+})
+
+```
 
