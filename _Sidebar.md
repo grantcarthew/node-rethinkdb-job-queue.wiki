@@ -7,6 +7,7 @@
 *   [[Queue Constructor]]
 *   [[Connection Options]]
 *   [[Queue Options]]
+*   [[Queue PubSub]]
 *   [[Queue Master]]
 *   [[Queue Events]]
 *   [[Job Options]]
