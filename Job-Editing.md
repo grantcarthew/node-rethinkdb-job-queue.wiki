@@ -59,7 +59,7 @@ To start with, here is a JSON object representing a cancelled job.
 To re-run this job you will need to change three properties as follows.
 
 *   Status: Change the status from `cancelled` to `waiting`.
-*   retryCount: Set the `retryCount` to zero if it is not alreay zero.
+*   retryCount: Set the `retryCount` to zero if it is not already zero.
 *   dateEnable: Set the `dateEnable` to now or a future date.
 
 Here is the code to make these changes.
