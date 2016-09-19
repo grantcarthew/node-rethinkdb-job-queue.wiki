@@ -66,6 +66,7 @@
 
 *   [[Event.ready]]
 *   [[Event.added]]
+*   [[Event.updated]]
 *   [[Event.active]]
 *   [[Event.processing]]
 *   [[Event.progress]]
