@@ -1,11 +1,47 @@
+## Method Signature
+
+### `Job.update(message)`
+
+__Parameter:__ `message` _String_
+
+*   A message added to the job log entry or a reason for the update.
+
+__Returns:__ `Promise` => `true`
+
+__Example:__
+
+```js
+
+job.update('Job data changed').catch((err) => {
+  console.error(err)
+})
+
+```
+
 ## Description
 
-This method is one of the most powerful methods within `rethinkdb-job-queue`. It enables you to customize an existing job in the queue any way you like.
+The `Job.update` method enables you to customise a job any way you like. See the [[Job Editing]] document for more detail.
 
-Here is a short list of possible uses for `Job.update`.
+## Example
 
-*   Re-running a `completed`, `cancelled`, or `terminated` job. See [[Job Editing]].
-*   Adding more data or detail to a job.
-*   Removing data or properties from a job.
-*   Fixing job processing.
-*   Disable a job. See [[Disable Job]].
+This example changes the data of the job.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+const job = q.createJob()
+job.data = 'foo'
+
+
+return q.addJob(job).then(() => {
+  return q.getJob(job)
+}).then((jobs) => {
+  jobs[0].data = 'bar'
+  return jobs[0].update('Changed foo to bar')
+}).catch((err) => {
+  console.error(err)
+})
+
+```
