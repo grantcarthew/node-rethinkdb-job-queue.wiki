@@ -44,7 +44,7 @@ Here is the job data that is stored in the queue database.
     "message":  "Job added to the queue" ,
     "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
     "retryCount": 0 ,
-    "status":  "added" ,
+    "status":  "waiting" ,
     "type":  "information"
   }] ,
   "priority": 40 ,
@@ -53,7 +53,7 @@ Here is the job data that is stored in the queue database.
   "retryCount": 0 ,
   "retryDelay": 600000 ,
   "retryMax": 3 ,
-  "status":  "added" ,
+  "status":  "waiting" ,
   "timeout": 300000
 }
 
@@ -102,7 +102,7 @@ Here is what the job data will look like.
     "message":  "Job added to the queue" ,
     "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
     "retryCount": 0 ,
-    "status":  "added" ,
+    "status":  "waiting" ,
     "type":  "information"
   }] ,
   "priority": 40 ,
@@ -111,7 +111,7 @@ Here is what the job data will look like.
   "retryCount": 0 ,
   "retryDelay": 600000 ,
   "retryMax": 3 ,
-  "status":  "added" ,
+  "status":  "waiting" ,
   "timeout": 300000
 }
 

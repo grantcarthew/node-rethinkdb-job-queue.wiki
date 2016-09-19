@@ -18,7 +18,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
 
 1.  The job has never been processed and has default properties. It has been added to the queue.
 
-    -   `status = 'added'`
+    -   `status = 'waiting'`
     -   `timeout = 300000`
     -   `retryCount = 0`
     -   `retryMax = 3`

@@ -41,7 +41,7 @@ The following is an example of what will be returned by `Job.getCleanCopy` when 
        message: 'Job added to the queue',
        queueId: 'WebDev:rjqJobQueue:rjqJobList:7210:01139a04-7c54-4e09-8a66-54fde8c5a059',
        retryCount: 0,
-       status: 'added',
+       status: 'waiting',
        type: 'information' } ],
   payload: 'job data goes here',
   priority: 'normal',
@@ -50,7 +50,7 @@ The following is an example of what will be returned by `Job.getCleanCopy` when 
   retryCount: 0,
   retryDelay: 600000,
   retryMax: 3,
-  status: 'added',
+  status: 'waiting',
   timeout: 300000 }
 
 ```

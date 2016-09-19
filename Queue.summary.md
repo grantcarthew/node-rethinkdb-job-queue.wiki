@@ -25,7 +25,7 @@ The resulting object will look like this:
 
 ```js
 
-{ added: 11,
+{ waiting: 11,
   active: 30,
   completed: 9721,
   cancelled: 4,

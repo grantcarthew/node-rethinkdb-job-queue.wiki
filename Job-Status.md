@@ -5,7 +5,7 @@ During the life cycle of a job it can have its status changed a number of times.
 | Status                               | Description                                     |
 |--------------------------------------|-------------------------------------------------|
 | [created](#job-created-status)       | After creating the job                          |
-| [added](#job-added-status)           | After being added to the queue                  |
+| [waiting](#job-waiting-status)       | After being added to the queue                  |
 | [active](#job-active-status)         | Whilst the job is being processed               |
 | [completed](#job-completed-status)   | When the job has been processed successfully    |
 | [cancelled](#job-cancelled-status)   | If you cancel a job                             |
@@ -18,11 +18,11 @@ Before you can process jobs with the Queue object you need to create jobs. Jobs 
 
 Once you have added data to your new job, add it to the queue using [[Queue.addJob]]. After the job is added to the queue the `created` job status will no longer be assigned to this job.
 
-## Job `added` Status
+## Job `waiting` Status
 
-After calling [[Queue.addJob]] the job status in the database will be set to `added`. A job should not stay at this status for long because it is ready for processing. As soon as a Queue object with a [[Queue.process]] handler function is available to process the job it will get assigned the `active` status.
+After calling [[Queue.addJob]] the job status in the database will be set to `waiting`. A job should not stay at this status for long because it is ready for processing. As soon as a Queue object with a [[Queue.process]] handler function is available to process the job it will get assigned the `active` status.
 
-Once a job gets picked up for processing the `added` status will no longer be assigned to this job.
+Once a job gets picked up for processing the `waiting` status will no longer be assigned to this job.
 
 ## Job `active` Status
 
@@ -51,7 +51,7 @@ For whatever reason you want to cancel the job, using one of the above methods w
 
 Depending on the `retryMax` [[Job option|Job Options]], a job may get assigned the `failed` status. This is not all that bad, it means the job still has a life left. See the [[Job Retry]] document for more detail.
 
-A `failed` job can be made [active](#job-active-status) again up to the `retryMax` number of times. Once this happens it only has two places to go; `completed` (yay!), or `terminated` (it will not be back). 
+A `failed` job can be made [active](#job-active-status) again up to the `retryMax` number of times. Once this happens it only has two places to go; `completed` (yay!), or `terminated` (it will not be back).
 
 ## Job `terminated` Status
 
@@ -60,4 +60,3 @@ A job is set to a status of `terminated` if it fails processing for some reason 
 This is a bad status for a job to get. It was never successfully processed and is no longer going to get processed.
 
 The `terminated` status for a job indicates the job has chosen the wrong path in its life and it has come to the ultimate end.
-

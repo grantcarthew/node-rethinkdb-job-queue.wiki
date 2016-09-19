@@ -42,7 +42,7 @@ Below is an example of a job in the queue database table. Note the `Job.id` on t
       message: 'Job added to the queue',
       queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
       retryCount: 0,
-      status: 'added',
+      status: 'waiting',
       type: 'information' },
     { date: 2016-08-17T03:44:30.672Z,
       message: 'Job retrieved and active',
