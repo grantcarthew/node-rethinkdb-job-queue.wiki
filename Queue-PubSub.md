@@ -6,6 +6,8 @@ The configuration for a Publisher or Subscriber Queue object is very similar. Th
 
 This document describes the configuration for both a Publisher and Subscriber Queue object.
 
+_Note: It is important to be aware that there is nothing wrong with using the same Queue object for both Publisher and Subscriber. This document is purely to highlight the configuration options for each._
+
 ## Publisher Queue Object
 
 To create a Publisher you need to create the Queue object using the [[Queue Constructor]]. Two things define the Queue object as a Publisher; It [[adds jobs|Queue.addJob]] to the queue, and does not have a [[process handler|Queue.process]].
@@ -50,5 +52,44 @@ Here are some points of interest in the example above.
 *   Jobs are being added to the queue.
 
 ## Subscriber Queue Object
+
+As with a Publisher, you need to create the Queue object using the [[Queue Constructor]] to create a Subscriber. Two things define the Queue object as a Subscriber; It does not add jobs to the queue, and it has a [[process handler|Queue.process]].
+
+This example creates a Queue object named `sub` used for processing jobs in the queue. It will not add jobs to the queue.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+
+const cxnOptions = {
+  host: 'db02.domain.com',
+  port: 12345,
+  db: 'JobQueue'
+}
+
+const qOptions = {
+  name: 'Registration',
+  changeFeed: true
+}
+
+const sub = new Queue(cxnOptions, qOptions)
+
+sub.process((job, next) => {
+  // Process your jobs here
+  // Use the job.registrationData for job details
+  console.dir(job.registrationData)
+}).catch((err) => {
+  console.error(err)
+})
+
+```
+
+Here are some points of interest for the Subscriber example above.
+
+*   The RethinkDB instance is located on a server called `db02.domain.com` at port `12345`. For this example RethinkDB is configured in a cluster. It does not need to point to a different host.
+*   The database name is `JobQueue` the same as the Publisher. This is important.
+*   The queue name is `Registration` the same as the Publisher. This is important.
+*   Change feeds are enabled for the Subscriber. This is important.
+*   Jobs use the `registrationData` property.
 
 
