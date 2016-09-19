@@ -1,9 +1,10 @@
 ## Description
 
-Here is a short list of possible uses for `Job.update`.
+One of the most powerful and flexible methods within `rethinkdb-job-queue` is the [[Job.update]] method. It allows you, without restriction, to change any value of a job and save those changes back to the queue database.
 
-*   Re-running a `completed`, `cancelled`, or `terminated` job. See [[Job Editing]].
-*   Adding more data or detail to a job.
-*   Removing data or properties from a job.
-*   Fixing job processing.
-*   Disable a job. See [[Disable Job]].
+This document will give you some examples of how you may use the [[Job.update]] method to perform advanced changes to jobs in the queue.
+
+*   [Job Reanimation](#job-reanimation)
+*   [Job Data Changes](#job-data-changes)
+*   [Removing Job Data](#removing-job-data)
+*   [Disable Job](#disable-job)
