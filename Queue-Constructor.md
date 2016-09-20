@@ -2,9 +2,9 @@
 
 The primary JavaScript object you use with `rethinkdb-job-queue` is the Queue object. The Queue object connects to the RethinkDB database. If the database does not exist it will be created. Within the database there will be a table with the same name as the Queue name. Again, if the table does not exist it will be created.
 
-The constructor for the Queue object takes two arguments being the [[Connection Options]] object and the [[Queue Options]] object. The Connection and Queue options are not required and if not supplied the default values will apply.
+The constructor for the Queue object takes two arguments being the [[Queue Connection Options]] object and the [[Queue Options]] object. The Connection and Queue options are not required and if not supplied the default values will apply.
 
-See the [[Connection Options]] and [[Queue Options]] documents for more detail about what the options are. This document is to show you how to create the Queue object with these options.
+See the [[Queue Connection Options]] and [[Queue Options]] documents for more detail about what the options are. This document is to show you how to create the Queue object with these options.
 
 | Constructor Options                                           |
 |---------------------------------------------------------------|
@@ -26,7 +26,7 @@ const q = new Queue()
 
 ```
 
-See the [[Connection Options]] and [[Queue Options]] documents for information about what the default values are.
+See the [[Queue Connection Options]] and [[Queue Options]] documents for information about what the default values are.
 
 ## Connection Options
 
@@ -86,7 +86,7 @@ const q = new Queue(null, qOptions)
 
 ## Connection and Queue Options
 
-By supplying a [[Connection Options]] object and a [[Queue Options]] object you can control both the connection to RethinkDB and the operation of the queue. This is the most common way to create a Queue object.
+By supplying a [[Queue Connection Options]] object and a [[Queue Options]] object you can control both the connection to RethinkDB and the operation of the queue. This is the most common way to create a Queue object.
 
 This example will connect to a RethinkDB instance on host 'db01.domain.com' at port '12345' and database 'JobQueue'. The Queue object and table (or queue) name is set to 'RegistrationJobs' and the 'changeFeed' is disabled.
 
