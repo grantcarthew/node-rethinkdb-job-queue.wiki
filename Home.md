@@ -24,6 +24,10 @@ Imagine you have built the next big thing on the internet, however there are not
 
 This is where a job queue comes into the picture. By using a job queue that saves the jobs to persistent storage and manages the state of the job until it is completed, your jobs will be resilient to interruptions.
 
+Another very important feature of a job queue is offloading job processing from your web server. You don't want your web server becoming unresponsive when a user initiates some sort of job in the browser and the web server bogs down whilst working on the job.
+
+Using a [[distributed|Queue PubSub]] processing model you can offload job processing to a host machine designated for processing the jobs as quickly as possible.
+
 With `rethinkdb-job-queue` the queue jobs are saved to an instance of a [RethinkDB](https://www.rethinkdb.com/) database. There are other job queues around that use a [Redis](http://redis.io/) database and they extremely good.
 
 ## Why use `rethinkdb-job-queue`?
