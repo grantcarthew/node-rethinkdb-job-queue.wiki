@@ -5,7 +5,7 @@
 *   [[Introduction]]
 *   [[Tutorial]]
 *   [[Queue Constructor]]
-*   [[Queue Connection Options]]
+*   [[Queue Connection]]
 *   [[Queue Options]]
 *   [[Queue PubSub]]
 *   [[Queue Master]]
