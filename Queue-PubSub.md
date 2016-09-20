@@ -42,7 +42,7 @@ pub.addJob(job).catch((err) => {
 
 ```
 
-Here are some points of interest in the example above.
+Here are some points of interest for the Publisher example above.
 
 *   The RethinkDB instance is located on a server called `db01.domain.com` at port `12345`.
 *   The database name is `JobQueue`.
