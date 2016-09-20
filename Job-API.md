@@ -11,6 +11,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
 | [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
+| [[Job.update]]               | Method   | Updates the jobs properties                            |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
 | [[Job.createLog]]            | Method   | Creates a log object                                   |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
