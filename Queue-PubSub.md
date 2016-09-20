@@ -1,6 +1,6 @@
 ## Description
 
-Thanks to the [change feed](https://www.rethinkdb.com/api/javascript/changes/) technology build into RethinkDB, `rethinkdb-job-queue` can be a distributed system. Depending on how you configure the Queue object you can have [Publisher nodes or Subscriber nodes](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) running on the same host or spread across multiple hosts.
+Thanks to the [change feed](https://www.rethinkdb.com/api/javascript/changes/) technology build into RethinkDB, `rethinkdb-job-queue` can be a distributed system. Depending on how you configure the Queue object you can have either [Publisher nodes or Subscriber nodes](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) running on the same host or spread across multiple hosts.
 
 The configuration for a Publisher or Subscriber Queue object is very similar. The only difference is the Subscriber has the [[Queue.process]] method call passing your handler function.
 
