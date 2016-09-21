@@ -2,7 +2,7 @@
 
 For reference purposes this document shows the schema of a job as it is saved in the RethinkDB database.
 
-Below is a JSON representation of a job in the queue. This job contains valid data although it does not have any log entries.
+Below is a JSON representation of a job in the queue. This job contains valid data although it does not have any log entries. You will not find any information on this job related to processing. That information is up to you.
 
 ```js
 
