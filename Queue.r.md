@@ -21,4 +21,6 @@ console.log('RethinkDB connection count: ' + noOfConnections)
 
 The `Queue.r` property returns the reference to the RethinkDB driver. For details about what you can do with the driver, see the [RethinkDBDash](https://www.npmjs.com/package/rethinkdbdash) package documentation.
 
-You should never really need to use this property. It is just there for convenience.
+You will typically not need to use this property. It is just there for convenience. With that said, you can use it to perform searches for jobs or custom changes to the jobs in the queue.
+
+As above, see the [RethinkDBDash](https://www.npmjs.com/package/rethinkdbdash) package for detail on how to access and change values in the RethinkDB database.
