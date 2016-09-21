@@ -4,7 +4,7 @@ For reference purposes this document shows the schema of a job as it is saved in
 
 Below is a JSON representation of a job in the queue. This job contains valid data although it does not have any log entries.
 
-_Note: The example here is describing the job schema only, not your own data for job processing. You can populate your jobs with any properties you like._
+_Note: The example here is describing the job schema only, not your own data for job processing. You can populate your jobs with any properties you like. See the [[Tutorial]] document for more detail._
 
 ```js
 
@@ -27,19 +27,19 @@ _Note: The example here is describing the job schema only, not your own data for
 
 ```
 
-Following is a breakdown of all of the job properties and a brief description of what they are used for.
+Following is a breakdown of all of the job properties and a brief description of what they are used for. Click on the document links inline for more detail.
 
 *   `dateCreated`: The date is added when the [[job is created|Queue.createJob]] and should never change.
-*   `dateEnable`: Jobs will not be processed until the current date is past this date.
-*   `dateFinished`: Records the date when a job completes, fails, gets cancelled, or is terminated.
-*   `dateStarted`: The date the job processing was last started. It may be a retry start date.
+*   `dateEnable`: Jobs [[will not be processed|Delayed Job]] until the current date is past this date.
+*   `dateFinished`: Records the date when a job [[completes, fails, gets cancelled, or is terminated|Job Status]].
+*   `dateStarted`: The date the [[job processing|Queue.process]] was last started. It may be a retry start date.
 *   `id`: The document id within the RethinkDB database.
 *   `log`: An array of log entries created from within the Queue object or by using [[Job.createLog]] and [[Job.addLog]].
-*   `priority`: A number representing the processing order of the jobs.
+*   `priority`: A [[number|Job Options#priority]] representing the processing order of the jobs.
 *   `progress`: The user reported progress for the job. Updated with [[Job.setProgress]].
-*   `queueId`: A string representing the Queue object that last updated the job in the database.
-*   `retryCount`: A record of the number of retry attempts the job has had.
+*   `queueId`: A [[string representing the Queue object|Queue.id]] that last updated the job in the database.
+*   `retryCount`: A record of the number of [[retry attempts|Job Retry]] the job has had.
 *   `retryDelay`: The time delay in milliseconds before failed jobs will be [[retried|Job Retry]].
 *   `retryMax`: The maximum number of [[retries|Job Retry]] before the job is terminated.
 *   `status`: The current [[status|Job Status]] of the job.
-*   `timeout`: How long the job can be processed for before it is considered failed.
+*   `timeout`: How [[long the job can be processed|Job Retry]] for before it is considered failed.
