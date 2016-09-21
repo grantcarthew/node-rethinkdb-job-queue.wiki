@@ -14,6 +14,7 @@
 *   [[Job Status]]
 *   [[Job Retry]]
 *   [[Job Editing]]
+*   [[Job Schema]]
 *   [[Delayed Job]]
 *   [[Error Handling]]
 
