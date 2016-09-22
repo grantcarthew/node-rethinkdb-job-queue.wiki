@@ -110,6 +110,7 @@
 *   [[Job.status]]
 *   [[Job.log]]
 *   [[Job.dateCreated]]
+*   [[Job.dateEnable]]
 *   [[Job.dateStarted]]
 *   [[Job.dateFinished]]
 *   [[Job.queueId]]
