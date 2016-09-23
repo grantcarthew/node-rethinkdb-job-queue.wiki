@@ -6,7 +6,7 @@ When the Queue object is processing jobs in the queue backing Table it runs an i
 
 This gives us the flexibility to be able to set the date and time we want the job to be processed prior to adding the job to the queue.
 
-__Warning:__ Jobs that are delayed in a relative inactive queue will only be processed at the [[Queue Master]] review time interval. Because of this your delayed jobs will only run after the `dateEnable` date and on the next [[Queue Master]] review process. This will not be an issue if the queue is very busy. Please read the [[Queue Master]] document for a better understanding of this process.
+__Warning:__ Jobs that are delayed in a relatively inactive queue will only be processed at the [[Queue Master]] review time interval. Because of this your delayed jobs will only run after the `dateEnable` date and on the next [[Queue Master]] review process. This will not be an issue if the queue is very busy. Please read the [[Queue Master]] document for a better understanding of this process.
 
 ## Examples
 
