@@ -43,3 +43,15 @@ Following is a breakdown of all of the job properties and a brief description of
 *   `retryMax`: The maximum number of [[retries|Job Retry]] before the job is terminated.
 *   `status`: The current [[status|Job Status]] of the job.
 *   `timeout`: How [[long the job can be processed|Job Retry]] for before it is considered failed.
+
+## Why is this Important?
+
+One of the features that `rethinkdb-job-queue` does not support is a search feature. At the moment there is no API to query the queue and find a specific job or collection of jobs.
+
+If you use the job schema above and the RethinkDB driver, you can build your own search functionality.
+
+The RethinkDB driver is available to you by calling [[Queue.r]]. Once you have that you can use the [RethinkDB API](https://www.rethinkdb.com/api/javascript/) and the [rethinkdbdash API](https://github.com/neumino/rethinkdbdash) to interact with the job documents in the database.
+
+As an example of how flexible this can be, you could search the database for jobs that have been completed and change the properties of the jobs to rerun them.
+
+Please refer to the [RethinkDB](https://www.rethinkdb.com/) and [rethinkdbdash](https://github.com/neumino/rethinkdbdash) documentation for more detail.
