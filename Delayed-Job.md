@@ -71,7 +71,7 @@ This example changes the `dateEnable` property value after the Job object is cre
 
 function addDays (days) {
     var result = new Date();
-    result.setDate(result.getDate() + days);
+    result.setDate(result.getDate() + days * 86400000);
     return result;
 }
 
