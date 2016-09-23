@@ -32,6 +32,6 @@ By default, if you do not change the `dateEnable` value it is set to the same va
 
 If you change the `dateEnable` value on a job that has not been processed yet, or is queued for a retry, it will be delayed until the current time has moved past the value you assigned.
 
-__Important:__ On a queue that is not busy it is possible for a custom `dateEnable` value to cause the job to be processed after the custom date and on the next [[master review process|Queue Master]].
+__Important:__ On a queue that is not busy it is possible for a custom `dateEnable` value to cause the job to be processed after the custom date and on the next [[master review process|Queue Master]]. Do not consider the date you assign to be the exact date and time the job will be processed.
 
 For more detail and examples about the `dateEnable` property, see the [[Delayed Job]] document.
