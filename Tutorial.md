@@ -1,6 +1,6 @@
 ## How do I process jobs?
 
-To really understand how to use `rethinkdb-job-queue` we need to go through a real example. In this document we will see how to send emails using the [Nodemailer](https://nodemailer.com/) SMTP client.
+To understand how to use `rethinkdb-job-queue` we need to go through a real example. In this document we will see how to send emails using the [Nodemailer](https://nodemailer.com/) SMTP client.
 
 The example we are going through will be very similar to the one on the [README](https://github.com/grantcarthew/node-rethinkdb-job-queue) document with a little more detail.
 
