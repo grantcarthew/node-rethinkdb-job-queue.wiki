@@ -96,7 +96,7 @@ Below is an example of a job in the queue database table. Note the `Job.id` on t
       retryCount: 3,
       status: 'terminated',
       type: 'error' } ],
-  payload: 'The quick brown fox jumped over the lazy dog',
+  data: 'The quick brown fox jumped over the lazy dog',
   priority: 'normal',
   progress: 0,
   queueId: 'WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:7615:baad3b28-80c9-48ba-a800-73a2ae3a89a2',
