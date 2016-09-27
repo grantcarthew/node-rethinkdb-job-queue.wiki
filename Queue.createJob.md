@@ -106,7 +106,7 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
 
 ```
 
-You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like. There is a [[Job.setPayload]] method you can call to add a `Job.payload` property, however there is no difference to calling that method or simply doing `Job.payload = <some data>`.
+You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like.
 
 After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. __Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing__.
 
