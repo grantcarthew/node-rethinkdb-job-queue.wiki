@@ -16,6 +16,7 @@
 *   [[Job Editing]]
 *   [[Job Schema]]
 *   [[Delayed Job]]
+*   [[Cancel Job]]
 *   [[Error Handling]]
 
 ## Contributing
