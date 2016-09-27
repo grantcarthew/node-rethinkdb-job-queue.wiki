@@ -34,6 +34,7 @@
 *   [[Queue.createJob]]
 *   [[Queue.addJob]]
 *   [[Queue.getJob]]
+*   [[Queue.findJob]]
 *   [[Queue.cancelJob]]
 *   [[Queue.removeJob]]
 *   [[Queue.process]]
