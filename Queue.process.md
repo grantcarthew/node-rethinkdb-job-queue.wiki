@@ -4,9 +4,10 @@
 
 __Parameter:__ `Handler` _Function_
 
-*   A job processing Function supporting two parameters, `job` and `next`.
-
-*   The Handler signature is `function (job, next) { }`
+*   A job processing Function supporting three parameters, `job`, `next`, and `onCancel`.
+*   The Handler signature is `function (job, next, onCancel) { }`
+*   The `onCancel` argument is a function with this signature `function (job, CancelHandler) { }`
+*   The `CancelHandler` is a user callback that will gracefully stop job processing.
 
 __Returns:__ `Promise` => `true`
 
@@ -16,8 +17,13 @@ __Example:__
 
 ```js
 
-q.process((job, next) => {
+// The onCancel argument is optional
+q.process((job, next, onCancel) => {
   // Process the job here, call next when done
+  // Initialize onCancel as follows
+  onCancel(job, () => {
+    // Gracefully cancel your job processing here
+  } 
 }).catch((err) => {
   console.error(err)
 })
@@ -32,7 +38,7 @@ The function you pass into `Queue.process()` will carry out your job processing.
 
 Whilst processing your job you can call the [[Job.setProgress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.setProgress]] because each call will touch the database. Another major feature of [[Job.setProgress]] is that it will reset the job timeout process and the `dateEnable` property for the job in the database. This prevents a long running job from timing out and being classified as 'failed' by the [[Queue Master]] database review process.
 
-On completion of your processing call the `next(err, data)` function to let the Queue know you have completed the job or it has failed.
+On completion of your processing call the `next(jobResult)` function to let the Queue know you have completed the job or it has failed.
 
 ### `next(jobResult)`
 
