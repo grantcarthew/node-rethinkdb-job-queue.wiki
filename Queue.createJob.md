@@ -137,25 +137,6 @@ q.addJob(job).then((savedJobs) => {
 
 ```
 
-### Single Job with Payload Property
-
-Here is another example using the [[Job.setPayload]] method. This will create a `Job.payload` property containing the custom job data:
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-const job = q.createJob().setPayload({ path: '\mnt\Videos\xyz.vid' })
-
-q.addJob(job).then((savedJobs) => {
-  // savedJobs is an array of one item which is a valid job object
-  console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
-}).catch((err) => {
-  console.error(err)
-})
-
-```
-
 ### Single Job with Custom Options
 
 This example will customize the created job with different options than the default:
@@ -168,11 +149,12 @@ const options = {
   priority: 'highest',
   retryMax: 2
 }
-const job = q.createJob(options).setPayload({ path: '\mnt\Videos\xyz.vid' })
+const job = q.createJob(options)
+job.path = '\mnt\Videos\xyz.vid'
 
 q.addJob(job).then((savedJobs) => {
   // savedJobs is an array of valid job objects
-  console.dir(savedJobs[0].payload) // Logs { path: '\mnt\Videos\xyz.vid' }
+  console.dir(savedJobs[0].path) // Logs '\mnt\Videos\xyz.vid'
 }).catch((err) => {
   console.error(err)
 })
@@ -190,7 +172,7 @@ const q = new Queue()
 const jobs = q.createJob(100)
 
 for (let j of jobs) {
-  j.data = 'information' // Any job data or payload
+  j.data = 'information' // Any job data
 }
 
 q.addJob(jobs).then((savedJobs) => {
