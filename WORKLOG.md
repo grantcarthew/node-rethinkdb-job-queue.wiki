@@ -9,3 +9,4 @@
 *   [[Queue.pause]] is now global `Queue.pause(true)`.
 *   [[Event.updated]] need more?
 *   [[Queue.process]] `next(err)` now logs stack.
+*   Example document showing how to query the tables using the RethinkDB explorer.
