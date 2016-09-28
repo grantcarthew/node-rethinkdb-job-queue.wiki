@@ -1,7 +1,7 @@
 ## Documentation Needing Updates
 
 *   [[Queue.process]] needs `onCancel` details.
-*   [[Cancel Jog]] needs completing.
+*   [[Cancel Job]] needs completing.
 *   [[Queue.findJob]] not started.
 *   [[Queue.findJob]] needs a unique test example (find job then add to queue if it doesn't exist).
 *   [[Queue.findJob]] predicate as object and function.
