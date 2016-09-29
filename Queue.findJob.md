@@ -5,6 +5,7 @@
 __Parameter:__ `predicate` _Object or Function_
 
 *   `predicate` can be a simple object or a complex function.
+*   If a function is passed you are restricted to using [RethinkDBs ReQL expressions](https://www.rethinkdb.com/api/javascript/filter/).
 
 __Returns:__ `Array`
 
@@ -24,7 +25,7 @@ q.findJob({ email: 'batman@batcave.org' }).then((jobs) => {
 
 ## Description
 
-One of the most flexible methods on the Queue objects is the `Queue.findJob`. This method exposes the full and rich [filter](https://www.rethinkdb.com/api/javascript/filter/) functionality of the RethinkDB database.
+One of the most flexible methods on the Queue objects is the `Queue.findJob`. This method exposes the full and rich [filter](https://www.rethinkdb.com/api/javascript/filter/) functionality of the RethinkDB ReQL (RethinkDB Query Language).
 
 Using the `Queue.findJob` method you can extract information about the jobs in the queue. Here is a quick list of information you could obtain using `Queue.findJob`.
 
@@ -32,4 +33,43 @@ Using the `Queue.findJob` method you can extract information about the jobs in t
 *   Get all jobs related to a common task.
 *   Get all `failed` or `terminated` jobs.
 *   Produce reports on any job data.
+
+## Examples
+
+This example shows how to ensure a job has not already been added to the queue before adding it. You will need some unique identification value assigned to the jobs to be able to find them. In this example there is a `Job.hash` property however you can use any key/value you like. If it is not a unique property then multiple results will be returned.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+let job = q.createJob()
+job.hash = '12345678' // Some know hash value
+
+q.findJob({ hash: '12345678' }).then((exists) => {
+  if (exists.length < 1) {
+    return q.addJob(job)
+  }
+  return
+}).catch(err => console.error(err))
+
+```
+
+This example shows how to use a function as the predicate. The function will return all jobs that completed between January 1st, 2012 (included) and January 1st, 2013 (excluded).
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+const predicate = function (job) {
+  return job('dateCompleted').during(
+    r.time(2012, 1, 1, 'Z'), r.time(2013, 1, 1, 'Z'))
+}
+
+q.findJob(predicate).then((jobs) => {
+  // Zero or more jobs in an array.
+}).catch(err => console.error(err))
+
+```
 
