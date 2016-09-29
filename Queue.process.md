@@ -34,6 +34,10 @@ q.process((job, next, onCancel) => {
 
 This is the business end of `rethinkdb-job-queue` where your jobs get processed. Any type of job can be used with the Queue. From sending e-mails to processing files to training machine learning models.
 
+You do not need to call the `Queue.process` method to use the Queue object. By not calling `Queue.process` you are leaving the Queue object as a publisher for the queue. It will not be a subscriber or process jobs. See the [[Queue PubSub]] document for more detail.
+
+## Handler Function
+
 The function you pass into `Queue.process()` will carry out your job processing. The details required for your job can be obtained from the Job object that is passed into your process handler. If you populated your jobs with a `Job.recipient` property, then you use the `job.recipient` property in your handling function.
 
 Whilst processing your job you can call the [[Job.setProgress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.setProgress]] because each call will touch the database. Another major feature of [[Job.setProgress]] is that it will reset the job timeout process and the `dateEnable` property for the job in the database. This prevents a long running job from timing out and being classified as 'failed' by the [[Queue Master]] database review process.
