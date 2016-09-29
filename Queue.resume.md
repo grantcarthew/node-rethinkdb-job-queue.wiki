@@ -4,7 +4,7 @@
 
 __Parameter:__ `global` _Boolean_
 
-*   `true` for a global queue resume, `false` to only resume the local Queue object.
+*   `true` for a global queue resume, `false` or `undefined` to only resume the local Queue object.
 
 __Returns:__ `Promise` => `true`
 
