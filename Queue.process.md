@@ -7,7 +7,7 @@ __Parameter:__ `Handler` _Function_
 *   A job processing Function supporting three parameters, `job`, `next`, and `onCancel`.
 *   The Handler signature is `function (job, next, onCancel) { }`
 *   The `onCancel` argument is a function with this signature `function (job, callback) { }`
-*   The `CancelHandler` is a user callback that will gracefully stop job processing.
+*   The `callback` is a user function that will gracefully stop job processing.
 
 __Returns:__ `Promise` => `true`
 
