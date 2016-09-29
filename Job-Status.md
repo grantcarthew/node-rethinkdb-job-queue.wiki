@@ -47,6 +47,8 @@ A job can get cancelled by one of two processes;
 
 For whatever reason you want to cancel the job, using one of the above methods will set the job status to cancelled. The job will no longer get processed by the queue and is now dead.
 
+See the [[Cancel Job]] document for more detail.
+
 ## Job `failed` Status
 
 Depending on the `retryMax` [[Job option|Job Options]], a job may get assigned the `failed` status. This is not all that bad, it means the job still has a life left. See the [[Job Retry]] document for more detail.
