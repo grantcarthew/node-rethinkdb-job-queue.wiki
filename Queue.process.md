@@ -25,9 +25,7 @@ q.process((job, next, onCancel) => {
   onCancel(job, () => {
     // Gracefully cancel your job processing here
   } 
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
