@@ -115,7 +115,7 @@ The `Error.cancelJob` property is detected by the Queue and will change the jobs
 
 ### `onCancel`
 
-#### Signature `onCancel(job, function () { // Code to gracefully stop your job })`
+#### Signature: `onCancel(job, function () { // Code to gracefully stop your job })`
 
 If a job is currently being processed and the [[Queue.cancelJob]] method is invoked, the job will be globally cancelled. When this occurs the callback you pass to `onCancel` will be invoked. You need to pass the `onCancel` function both the job so the Queue knows which job to invoke the callback for, and the callback function.
 
