@@ -64,7 +64,7 @@ const q = new Queue()
 
 const predicate = function (job) {
   return job('dateCompleted').during(
-    r.time(2012, 1, 1, 'Z'), r.time(2013, 1, 1, 'Z'))
+    q.r.time(2012, 1, 1, 'Z'), q.r.time(2013, 1, 1, 'Z'))
 }
 
 q.findJob(predicate).then((jobs) => {
@@ -72,4 +72,7 @@ q.findJob(predicate).then((jobs) => {
 }).catch(err => console.error(err))
 
 ```
+
+To really understand how powerful this functionality is please read more on the [ReQL filter page](https://www.rethinkdb.com/api/javascript/filter/).
+
 
