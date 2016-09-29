@@ -149,17 +149,20 @@ q.addJob(job).catch((err) => {
 })
 
 // Queue.process can be placed before or after adding jobs
-q.process((job, next) => {
+q.process((job, next, onCancel) => {
+  onCancel(job, () => {
+    // mailgun doesn't seem to have a graceful way
+    // to stop sending mail. This is where you could if
+    // the job was cancelled elsewhere
+  })
   mailgun.messages().send(job.data, function (err, body) {
     if (err && err.message === 'something really bad') {
-    err.cancelJob = 'something really bad happened'
+      err.cancelJob = 'something really bad happened'
     }
     if (err) { return next(err) }
     console.log(body)
     return next('email sent successfully')
   })
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ``` 
