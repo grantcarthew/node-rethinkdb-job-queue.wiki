@@ -8,11 +8,11 @@ This document explains the differences and when to use them.
 
 ### When to use?
 
-When a job is no longer valid and has not been `completed` or `terminated`. See the [[Job Status]] for more detail on these status values.
+When a job is no longer valid and has not been `completed`, `cancelled`, or `terminated`. See the [[Job Status]] for more detail on these status values.
 
 ### Scope
 
-In a distributed processing environment this will cancel the job for all Queue objects connected to the queue. If another Queue object is currently processing this job, depending on the user defined `onCancel(callback)` function, will gracefully stop the job processing.
+In a distributed processing environment this will cancel the job for all Queue objects connected to the queue. If another Queue object is currently processing this job, depending on the user defined `onCancel(callback)` function, it will gracefully stop the job processing.
 
 ### What does it do?
 
@@ -43,12 +43,14 @@ Here is how you would construct the Error object.
 ```js
 
 let err = new Error('Something went wrong')
-err.cancelJob = 'Processing error ocured'
+err.cancelJob = 'Processing error occurred'
 next(err)
 
 ```
 
 The `next()` function checks for the `Error.cancelJob` property and if it exists will cancel the job in the queue. You would place this code within your jobs processing error handling function.
+
+For documentation purposes, the value of the `Error.cancelJob` property being a string, number, or object, will be logged against the job in the database. See [[Job.log]] for more detail.
 
 _Note: The `onCancel` function does not get invoked if you cancel a job from within the processing code._
 
@@ -65,6 +67,7 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
 let job = q.createJob()
+job.warpEngineParameters = [254,387,984]
 
 q.addJob(job).catch((err) => {
   console.error(err)
@@ -72,7 +75,7 @@ q.addJob(job).catch((err) => {
 
 q.process((job, next, onCancel) => {
   // Process your job here
-  warpEngine.engage().then(() => {
+  warpEngine.engage(job.warpEngineParameters).then(() => {
     // Call next() when done
     next('Warp factor 9')
   }).catch(err => {
@@ -80,6 +83,8 @@ q.process((job, next, onCancel) => {
     err.cancelJob = 'Warp engine failure'
     return next(err)
   })
+  // The following callback will only be invoked
+  // if the job is cancelled from outside this function
   onCancel(job, () => {
     // Gracefully stop your job here
     warpEngine.shutdown()
