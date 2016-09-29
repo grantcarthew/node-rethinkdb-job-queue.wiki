@@ -25,6 +25,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.status]]               | Property | Current status for the job                             |
 | [[Job.log]]                  | Property | Array of log entries                                   |
 | [[Job.dateCreated]]          | Property | Date the job was created                               |
+| [[Job.dateEnable]]           | Property | Date the job will be enabled                           |
 | [[Job.dateStarted]]          | Property | Date the job processing started                        |
 | [[Job.dateFinished]]         | Property | Date the job processing finished                       |
 | [[Job.queueId]]              | Property | Queue id that last updated the job                     |
