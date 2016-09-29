@@ -12,9 +12,9 @@ _Note: You can reanimate jobs. See the [[Job Editing]] document for more detail.
 
 If you are using `rethinkdb-job-queue` in a distributed environment and you have the [change feed](https://github.com/grantcarthew/node-rethinkdb-job-queue/wiki/Queue-Options#queue-changefeed-option) option enabled for your worker Queue objects, calling `Queue.cancelJob` will be received by all Queue objects. If you cancel the job from a Queue object that is not processing the job, and the job is being processed by another Queue object, a [[Queue.process]] callback called `onCancel` will be invoked. This will allow the Queue object processing the job to gracefully stop the processing of the job.
 
-### `Queue.cancelJob` Example
+## Examples
 
-This example shows cancelling a job in the queue.
+This example shows cancelling a job in the queue using `Queue.cancelJob`.
 
 ```js
 
