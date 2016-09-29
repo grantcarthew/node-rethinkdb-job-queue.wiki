@@ -88,7 +88,7 @@ next('Radiation levels are nominal')
 
 #### Failed Job
 
-If the job processing has failed, create a new error object and pass it in as the only argument. The `error.message` property will be [[logged|Job.log]] against the job.
+If the job processing has failed, create a new error object and pass it in as the only argument. The `error.message` and `error.stack` values will be [[logged|Job.log]] against the job.
 
 ```js
 
