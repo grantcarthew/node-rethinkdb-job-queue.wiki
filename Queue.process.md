@@ -20,6 +20,7 @@ __Example:__
 // The onCancel argument is optional
 q.process((job, next, onCancel) => {
   // Process the job here, call next when done
+  next('Job finished successfully')
   // Initialize onCancel as follows
   onCancel(job, () => {
     // Gracefully cancel your job processing here
