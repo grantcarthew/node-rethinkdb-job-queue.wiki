@@ -1,3 +1,4 @@
 ## Documentation Needing Updates
 
 *   Example document showing how to query the tables using the RethinkDB explorer.
+*   dateEnable needs adding to Job Options
