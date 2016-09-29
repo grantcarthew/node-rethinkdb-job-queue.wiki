@@ -36,7 +36,13 @@ This is the business end of `rethinkdb-job-queue` where your jobs get processed.
 
 You do not need to call the `Queue.process` method to use the Queue object. By not calling `Queue.process` you are leaving the Queue object as a publisher for the queue. It will not be a subscriber or process jobs. See the [[Queue PubSub]] document for more detail.
 
-## Handler Function
+## Handler Callback Function
+
+### Signature: `function (job, next, onCancel) { }`
+
+The handler callback arguments `job`, `next`, and `onCancel` are described below.
+
+### `job`
 
 The function you pass into `Queue.process()` will carry out your job processing. The details required for your job can be obtained from the Job object that is passed into your process handler. If you populated your jobs with a `Job.recipient` property, then you use the `job.recipient` property in your handling function.
 
@@ -50,11 +56,11 @@ __Returns:__ `Promise` => `Number`
 
 *   The number of running jobs for the Queue object.
 
-When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. There is no need to catch errors returned by the `next()` Promise. They will be raised as [[error events|Event.error]].
+When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. You can catch errors returned by the `next()` Promise. They will also be raised as [[error events|Event.error]].
 
 Within the Queue object the argument you pass to the `next()` function is parsed by a Promise. This means the argument can be one of the following.
 
-*   Promise that resolves to your job results or error.
+*   Promise that resolves to your job results or error. The job will not be completed until the Promise resolves.
    *   `next(Promise)`
 *   Any object or value to indicate job success.
    *   `next('Success Message')`
@@ -62,6 +68,8 @@ Within the Queue object the argument you pass to the `next()` function is parsed
    *   `next()`
 *   An `Error` object to indicate job failure.
    *   `next(new Error('Something went wrong'))`
+*   An `Error` object to indicate job failure containing a custom property `cancelJob` that will cause the Queue object to cancel the job preventing further retries.
+   *   `next(err)` <= _err object must have an `err.cancelJob` property that is not null._
 
 Just for information purposes the `next()` Promise resolves to the total number of currently running jobs in the Queue object.
 
