@@ -113,13 +113,13 @@ next(err)
 
 The `Error.cancelJob` property is detected by the Queue and will change the jobs status from 'failed' to 'terminated' preventing retries.
 
-### `onChange`
+### `onCancel`
 
-#### Signature `onChange(job, function () { // Code to gracefully stop your job })`
+#### Signature `onCancel(job, function () { // Code to gracefully stop your job })`
 
-If a job is currently being processed and the [[Queue.cancelJob]] method is invoked, the job will be globally cancelled. When this occurs the callback you pass to `onChange` will be invoked. You need to pass the `onChange` function both the job so the Queue knows which job to invoke the callback for, and the callback function.
+If a job is currently being processed and the [[Queue.cancelJob]] method is invoked, the job will be globally cancelled. When this occurs the callback you pass to `onCancel` will be invoked. You need to pass the `onCancel` function both the job so the Queue knows which job to invoke the callback for, and the callback function.
 
-The callback function you pass to `onChange` should gracefully stop your job processing. Do not call `next()` from the within the `onChange` callback function.
+The callback function you pass to `onCancel` should gracefully stop your job processing. Do not call `next()` from the within the `onCancel` callback function.
 
 ## Examples
 
