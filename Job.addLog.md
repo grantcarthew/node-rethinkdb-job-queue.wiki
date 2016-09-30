@@ -129,7 +129,7 @@ job.addLog(log).catch(err => console.log(err))
 
 #### `String` Message
 
-If you only need to add a quick message to the job, simply call `Job.addLog` passing in a message string. The message will be attached to the `log.message` property of the log entry.
+If you only need to log a quick message against the job, simply call `Job.addLog` passing in a message string. The message will be attached to the `log.message` property of the log entry.
 
 ```js
 
