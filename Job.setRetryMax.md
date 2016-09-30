@@ -4,7 +4,7 @@
 
 __Parameter:__ `retryMax` _Number_
 
-*   The `retryMax` value for the job representing how many times the job will be retried.
+*   The new `retryMax` value for the job representing how many times the job will be retried.
 
 __Returns:__ `Job Object`
 
