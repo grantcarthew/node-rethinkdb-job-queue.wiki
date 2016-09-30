@@ -26,9 +26,9 @@ There are four ways to set or change the job options.
    *   [[Job.dateEnable]]
 *   Set the property directly on the job
 
-See the linked documents above for more detail. The examples below show how to use each option.
+See the linked documents above for more detail. The example below show how to use each option.
 
-## Options Example
+## Changing Job Options Example
 
 This example shows all the options being customized using three different methods; job data, fluent API, property setting.
 
@@ -36,7 +36,9 @@ This example shows all the options being customized using three different method
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
+
+// Change the default options for every new job.
+q.jobOptions = {
   priority: 'low',
   timeout: 200,
   retryMax: 2,
