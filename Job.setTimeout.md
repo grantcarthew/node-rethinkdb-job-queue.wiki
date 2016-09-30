@@ -1,0 +1,28 @@
+## Method Signature
+
+### `Job.setTimeout(timeout)`
+
+__Parameter:__ `timeout` _Number_
+
+*   A timeout value for the job in milliseconds.
+
+__Returns:__ `Job Object`
+
+__Example:__
+
+```js
+
+job.setTimeout(10000)
+
+// or
+
+q.createJob().setTimeout(10000)
+
+```
+
+## Description
+
+The `Job.setTimeout` changes the current `timeout` value assigned to the job.
+
+See the [[Job Options]] document for more detail.
+
