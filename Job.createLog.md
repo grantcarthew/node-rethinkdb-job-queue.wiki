@@ -37,9 +37,11 @@ let log4 = job.createLog('That is not supposed to happen', 'error', 'failed')
 
 During the life cycle of a Job object, log entries are added to the job by the Queue object. These log entries are useful for seeing the history of a job.
 
-As a convenience you can use `Job.createLog` to get a basic log schema object. The returned `log` object will not be saved into the database until [[Job.addLog]] is called passing in the `log` object.
+You can use `Job.createLog` to get a basic log schema object. The returned `log` object will not be saved into the database until [[Job.addLog]] is called passing in the `log` object.
 
 Once you have the `log` object, populate it with any values you would like to record for future reference prior to calling [[Job.addLog]].
+
+If you prefer you can simply add a log entry directly to the database in one method call. See the [[Job.addLog]] document for more detail.
 
 ## Examples
 
