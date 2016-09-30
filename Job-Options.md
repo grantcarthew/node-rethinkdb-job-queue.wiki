@@ -42,7 +42,8 @@ q.jobOptions = {
   priority: 'low',
   timeout: 200,
   retryMax: 2,
-  retryDelay: 0
+  retryDelay: 0,
+  dateEnable: new Date + 1000000
 }
 
 // Create the job and set the 'priority' to 'low' in the job data options.
@@ -51,6 +52,13 @@ let job = q.createJob({ priority: 'low' }).setTimeout(10000)
 
 // Here we change the 'retryMax' to 4.
 job.retryMax = 4
+
+// The job object will have these options values.
+// priority = 'low'
+// timeout = 10000
+// retryMax = 4
+// retryDelay = 0
+// dateEnable = new Date() + 1000000
 
 // Now add the job to the Queue
 
