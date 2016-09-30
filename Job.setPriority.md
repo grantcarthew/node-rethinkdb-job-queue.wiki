@@ -23,7 +23,7 @@ q.createJob().setPriority('high')
 
 ## Description
 
-The `Job.setPriority` changes the current `priority` value assigned to the job.
+The `Job.setPriority` method changes the current `priority` value assigned to the job.
 
 See the [[Job Options]] document for more detail.
 
