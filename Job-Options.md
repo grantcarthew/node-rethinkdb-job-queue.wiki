@@ -26,7 +26,7 @@ There are four ways to set or change the job options.
    *   [[Job.setDateEnable]]
 *   Set the property directly on the job
 
-See the linked documents above for more detail. The example below show how to use each option.
+See the linked documents above for more detail. The example below shows how to use each option.
 
 ## Changing Job Options Example
 
