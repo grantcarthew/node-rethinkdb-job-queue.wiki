@@ -62,9 +62,9 @@ You use the `Queue.createJob()` method to produce a job object that looks like t
 
 ```
 
-You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like.
+You will notice there are no properties to hold your job data. You can decorate the job object with any properties you like by passing in a data value or object, or adding properties.
 
-After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. __Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing__.
+After populating the job object with your job details you will be required to call [[Queue.addJob]] to add the job to the queue. __Until you call [[Queue.addJob]] the job does not exist in the database and will not be queued for processing.__
 
 ## Examples
 
