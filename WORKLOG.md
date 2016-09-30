@@ -6,3 +6,13 @@
 *   Job now has setTimeout, setPriority, setRetryMax, setRetryDelay, setDateEnable
 *   [[Job.createLog]] needs to explain adding properties.
 *   [[Queue.createLog]] api change. Need string, object, options overwrite.
+
+These documents need q.createJob updated to the new API;
+
+*   [[Queue.addJob]]
+*   [[Queue.cancelJob]]
+*   [[Queue.getJob]]
+*   [[Queue.removeJob]]
+*   [[Tutorial]]
+
+Also, check all '.createJob(' calls.
