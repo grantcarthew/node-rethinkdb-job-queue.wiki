@@ -4,7 +4,7 @@
 
 __Parameter:__ `prioirty` _String_
 
-*   A valid string priority value being.
+*   A valid string priority value.
 *   Supported priorities: 'lowest', 'low', 'normal', 'medium', 'high', 'highest'
 
 __Returns:__ `Job Object`
