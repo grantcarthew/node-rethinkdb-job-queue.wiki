@@ -116,12 +116,11 @@ So you can appreciate what a job log looks like, here is the result of calling `
 
 The preferred method for adding a complex log entry to a job would be to first call [[Job.createLog]] to obtain a `Log` object, populate the object with extra information, then commit the log to the database by calling `Job.addLog`.
 
-For example:
-
 ```js
 
-let log = job.createLog() // createLog has some parameters not shown here.
+let log = job.createLog() // createLog has some parameters not shown here
 log.message = 'This is your log message'
+// Add any other properties you want to the log
 log.jobState = { // Some complex object }
 
 job.addLog(log).catch(err => console.log(err))
