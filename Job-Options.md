@@ -23,7 +23,7 @@ There are four ways to set or change the job options.
    *   [[Job.setTimeout]]
    *   [[Job.setRetryMax]]
    *   [[Job.setRetryDelay]]
-   *   [[Job.dateEnable]]
+   *   [[Job.setDateEnable]]
 *   Set the property directly on the job
 
 See the linked documents above for more detail. The example below show how to use each option.
