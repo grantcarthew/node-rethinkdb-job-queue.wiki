@@ -24,9 +24,12 @@ __Example:__
 
 ```js
 
-let log1 = job.createLog('Job priority change')
-let log2 = job.createLog('Job priority change', 'warning')
-let log3 = job.createLog('That is not supposed to happen', 'error', 'failed')
+let log1 = job.createLog()
+let log2 = job.createLog('Job priority change')
+let log3 = job.createLog('Job priority change', 'warning')
+let log4 = job.createLog('That is not supposed to happen', 'error', 'failed')
+// None of the above logs have been committed to the database yet
+// They are not saved on the local Job object either
 
 ```
 
