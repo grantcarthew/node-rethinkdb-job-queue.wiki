@@ -5,3 +5,4 @@
 *   [[Job.addLog]] now supports log, string, or object.
 *   Job now has setTimeout, setPriority, setRetryMax, setRetryDelay, setDateEnable
 *   [[Job.createLog]] needs to explain adding properties.
+*   [[Queue.createLog]] api change. Need string, object, options overwrite.
