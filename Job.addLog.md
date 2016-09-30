@@ -6,7 +6,7 @@ __Parameter:__ `log` _Object_
 
 *   A `log` object created by calling [[Job.createLog]].
 
-__Returns:__ `true`
+__Returns:__ `Promise` => `true`
 
 ### `Job.addLog(message)`
 
@@ -14,7 +14,7 @@ __Parameter:__ `message` _String_
 
 *   A `message` string to log against the job.
 
-__Returns:__ `true`
+__Returns:__ `Promise` => `true`
 
 ### `Job.addLog(data)`
 
@@ -22,7 +22,7 @@ __Parameter:__ `data` _Object_
 
 *   A `data` object to log against the job.
 
-__Returns:__ `true`
+__Returns:__ `Promise` => `true`
 
 ## Description
 
