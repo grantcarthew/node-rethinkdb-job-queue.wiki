@@ -155,8 +155,7 @@ The following is a complete example of creating a job, adding it to the queue, c
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-let job = q.createJob()
-job.data = 'some job data'
+let job = q.createJob({ content: 'some job data' })
 
 q.addJob(job).then((savedJobs) => {
   sJob = savedJobs[0]
@@ -165,9 +164,9 @@ q.addJob(job).then((savedJobs) => {
   newLog.extraInformation = 'Something you want to add'
 
   return sJob.addLog(newLog)
-}).then((result) => {
-  // result === 1
-
+}).then(() => {
+  // The in memory job will have the new log
+  // No need to call getJob
   return q.getJob(job)
 }).then((ourJobs) => {
   oJob = ourJobs[0]
