@@ -30,7 +30,7 @@ See the linked documents above for more detail. The example below show how to us
 
 ## Changing Job Options Example
 
-This example shows all the options being customized using three different methods; job data, fluent API, property setting.
+This example shows all the options being customized using the four methods described above.
 
 ```js
 
@@ -87,11 +87,8 @@ The below example simply creates a `high` priority job:
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
-  priority: 'high'
-}
 
-let job = q.createJob(options)
+let job = q.createJob().setPriority('high')
 
 // Now add the job to the Queue
 
@@ -119,11 +116,8 @@ The below example sets the `timeout` value to __600000__ milliseconds (10 minute
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
-  timeout: 600000
-}
 
-let job = q.createJob(options)
+let job = q.createJob().setTimeout(600000)
 
 // Now add the job to the Queue
 
@@ -153,11 +147,8 @@ The below example sets the `retryMax` to only one retry:
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
-  retryMax: 1
-}
 
-let job = q.createJob(options)
+let job = q.createJob().setRetryMax(1)
 
 // Now add the job to the Queue
 
@@ -181,12 +172,36 @@ The below example sets the `retryDelay` value to 1000000 milliseconds (~17 min):
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
-  retryDelay: 1000000
-}
 
-let job = q.createJob(options)
+let job = q.createJob().setRetryDelay(1000000)
 
 // Now add the job to the Queue
 
 ```
+
+## Job `dateEnable` Option
+
+### Default: new Date() _Current date and time_
+
+### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
+
+You don't need to change this option if you are happy for the job to be processed as soon as possible. If you with to delay the job processing until a future date, change this option.
+
+See the [[Delayed Job]] document for more detail.
+
+### `dateEnable` Example
+
+The below example sets the `dateEnable` value to now plus 1000000 milliseconds:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+
+let job = q.createJob().setDateEnable(new Date() + 1000000)
+
+// Now add the job to the Queue
+
+```
+
