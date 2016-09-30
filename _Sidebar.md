@@ -94,6 +94,11 @@
 
 ## Job Methods
 
+*   [[Job.setPriority]]
+*   [[Job.setTimeout]]
+*   [[Job.setRetryMax]]
+*   [[Job.setRetryDelay]]
+*   [[Job.dateEnable]]
 *   [[Job.setProgress]]
 *   [[Job.update]]
 *   [[Job.getCleanCopy]]
