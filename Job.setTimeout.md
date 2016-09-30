@@ -4,7 +4,7 @@
 
 __Parameter:__ `timeout` _Number_
 
-*   A timeout value for the job in milliseconds.
+*   A `timeout` value for the job in milliseconds.
 
 __Returns:__ `Job Object`
 
