@@ -30,7 +30,7 @@ Another very important feature of a job queue is offloading job processing from 
 
 Using a [[distributed|Queue PubSub]] processing model you can offload job processing to a host machine designated for processing the jobs as quickly as possible.
 
-With `rethinkdb-job-queue` the queue jobs are saved to an instance of a [RethinkDB](https://www.rethinkdb.com/) database. There are other job queues around that use a [Redis](http://redis.io/) database and they extremely good.
+With `rethinkdb-job-queue` the queue jobs are saved to an instance of a [RethinkDB](https://www.rethinkdb.com/) database. There are other job queues around that use a [Redis](http://redis.io/) database and they are extremely good.
 
 ## Why use `rethinkdb-job-queue`?
 
@@ -38,7 +38,7 @@ If you decided to build your application using [RethinkDB](https://www.rethinkdb
 
 By using `rethinkdb-job-queue` you are removing the need to add other data stores to your application. If you are already using Redis as well for some other data store solution, then your choice of job queue comes down to simply performance and API.
 
-I would urge you to try out the different job queues available on [NPM](https://npms.io/search?term=job+queue) and make an informed decision. Keeping in mine the activity of the packages and the number or open issues.
+I would urge you to try out the different job queues available on [NPM](https://npms.io/search?term=job+queue) and make an informed decision. Keep in mind the activity of the packages and the number of open issues.
 
 ## Help
 
