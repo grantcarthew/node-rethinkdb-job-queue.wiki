@@ -22,7 +22,7 @@ When building an application you will typically need to process many tasks or jo
 
 If the data you need for your jobs is supplied by users of your application, you need to ensure that the jobs can be processed even in the event of an application failure or loss of power to the server. The best example of this is the typical user registration process.
 
-Imagine you have built the next big thing on the internet, however there are not many users yet. If a user decided to register for your application, and you lost there details due to a bug or power outage, that is one user you will possibly never get back.
+Imagine you have built the next big thing on the internet, however there are not many users yet. If a user decided to register for your application, and you lost their details due to a bug or power outage, that is one user you will possibly never get back.
 
 This is where a job queue comes into the picture. By using a job queue that saves the jobs to persistent storage and manages the state of the job until it is completed, your jobs will be resilient to interruptions.
 
