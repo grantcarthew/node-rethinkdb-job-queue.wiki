@@ -25,7 +25,7 @@ A Queue Master will perform three tasks within the job queue during the Queue Re
 
 During normal queue operation, Queue objects processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail.
 
-However, if a Node.js process fails for any reason whilst working on a job, the job will not complete and will remain in the database with an `active` status causing an orphaned job.
+However, if a Node.js process fails for any reason whilst working on a job, the job will not be completed and will remain in the database with an `active` status causing an orphaned job.
 
 To ensure the job is not forgotten, a Queue Master will repeatedly review the queue database backing table based on the `masterInterval`. When the Queue Master reviews the queue backing table, it looks for jobs that have a status of `active` and are past their `dateEnable` value. The `dateEnable` value is set when the job is created or when it is retrieved from the database for processing. Again, for more detail on the `dateEnable` value see the [[Job Retry]] document.
 
@@ -39,7 +39,7 @@ It is possible for the job being processed to extend past its initial `timeout` 
 
 ### Delayed Job Processing
 
-In a busy queue the database will be queried often on completion of jobs to find more jobs to process. This includes finding jobs with a status of `waiting`, `timeout`, or `retry`.
+In a busy queue the database will be often be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting`, `timeout`, or `retry`.
 
 If the last job in the queue fails and the `retryDelay` value is not 0, the jobs status will be set to 'retry' and the queue will enter an idle state.
 
@@ -65,7 +65,9 @@ Two of the values you can set the `removeFinishedJobs` Queue option to will be i
 
 The third value you can assign to the `removeFinishedJobs` Queue option is a positive Integer. This number represents a time period in milliseconds.
 
-When the Queue Master review process queries the database it will find finished jobs that have their `dateFinished` property older than `dateFinished` plus `removeFinishedJobs`. These jobs will be permanently removed from the queue.
+Jobs will be considered eligible to be removed when their `dateFinished` property is older than the `dateFinished` plus `removeFinishedJobs` resultant date.
+
+The Queue Master review process will permanently remove these jobs from the queue.
 
 Setting the `removeFinishedJobs` value to a low number such as 7 days (in milliseconds) would give you enough time to use the job logs to help you debug issues while still keeping your queue database clean.
 
