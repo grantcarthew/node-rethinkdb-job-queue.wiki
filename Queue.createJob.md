@@ -16,7 +16,7 @@ let job = q.createJob()
 
 ### `Queue.createJob(data)`
 
-__Parameter:__ Job data or [[Job Options]] _Object_
+__Parameter:__ Job data AND/OR [[Job Options]] _Object_
 
 *   A JavaScript object to populate the job data, customize the options for the job, or both.
 
