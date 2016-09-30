@@ -14,7 +14,7 @@ let job = q.createJob()
 
 ```
 
-### `Queue.createJob(Data)`
+### `Queue.createJob(data)`
 
 __Parameter:__ Job data or [[Job Options]] _Object_
 
