@@ -189,7 +189,7 @@ let job = q.createJob().setRetryDelay(1000000)
 
 ## Job `dateEnable` Option
 
-### Default: new Date() _Current date and time_
+### Default: `new Date()` _Current date and time_
 
 ### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
 
