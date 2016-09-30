@@ -39,7 +39,7 @@ npm install rethinkdb-job-queue --save
 
 ### Install Nodemailer
 
-Seeing as this example it using the [Nodemailer](https://nodemailer.com/) package you will also need to install Nodemailer as follows.
+Seeing as this example is using the [Nodemailer](https://nodemailer.com/) package you will also need to install Nodemailer as follows:
 
 ```js
 
@@ -176,7 +176,7 @@ As you can see, the function takes two parameters being the `recipient` and the 
 
 ## Create `index.js` File
 
-Finally we need to test out our `send-email.js` module. To do this create a file called `indes.js` and place the following at the top of the file.
+Now it is time to test out our `send-email.js` module. To do this create a file called `indes.js` and place the following at the top of the file.
 
 ```js
 
