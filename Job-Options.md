@@ -1,6 +1,6 @@
 ## Description
 
-To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are four options available for you to customize how the job is processed within the queue.
+To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are five options available for you to customize how the job is processed within the queue.
 
 | Option                               | Type      | Default              |
 |--------------------------------------|-----------|----------------------|
@@ -8,12 +8,29 @@ To process anything using `rethinkdb-job-queue` you need to create Job objects. 
 | [timeout](#job-timeout-option)       | Integer   | `300000` ms (5 min)  |
 | [retryMax](#job-retrymax-option)     | Integer   | `3`                  |
 | [retryDelay](#job-retrydelay-option) | Integer   | `600000` ms (10 min) |
+| [dateEnable](#job-dateenable-option) | Date      | `new Date()`         |
 
 You can change the job option default values for the Queue object meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
+## How to change Job options?
+
+There are four ways to set or change the job options.
+
+*   Set the default options using the [[Queue.jobOptions]] property.
+*   Supply options with the data when calling the [[Queue.createJob]] method.
+*   Use the fluent API on a Job object. Fluent APIs are;
+   *   [[Job.setPriority]]
+   *   [[Job.setTimeout]]
+   *   [[Job.setRetryMax]]
+   *   [[Job.setRetryDelay]]
+   *   [[Job.dateEnable]]
+*   Set the property directly on the job
+
+See the linked documents above for more detail. The examples below show how to use each option.
+
 ## Options Example
 
-This example is to show all the options being customized:
+This example shows all the options being customized using three different methods; job data, fluent API, property setting.
 
 ```js
 
@@ -26,7 +43,12 @@ const options = {
   retryDelay: 0
 }
 
-let job = q.createJob(options)
+// Create the job and set the 'priority' to 'low' in the job data options.
+// We also set the 'timeout' option to 10 seconds using the fluent API.
+let job = q.createJob({ priority: 'low' }).setTimeout(10000)
+
+// Here we change the 'retryMax' to 4.
+job.retryMax = 4
 
 // Now add the job to the Queue
 
