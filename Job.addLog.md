@@ -110,7 +110,9 @@ So you can appreciate what a job log looks like, here is the result of calling `
 
 ```
 
-## Should I add a `Log` object, `string` message, or `data` object?
+## Should I add a `Log`, `string`, or `data`?
+
+#### `Log` Object
 
 The preferred method for adding a complex log entry to a job would be to first call [[Job.createLog]] to obtain a `Log` object, populate the object with extra information, then commit the log to the database by calling `Job.addLog`.
 
@@ -126,7 +128,9 @@ job.addLog(log).catch(err => console.log(err))
 
 ```
 
-If you only need to add a quick message to the job, simply call `Job.addLog` passing in a message string.
+#### `String` Message
+
+If you only need to add a quick message to the job, simply call `Job.addLog` passing in a message string. The message will be attached to the `log.message` property of the log entry.
 
 ```js
 
@@ -134,7 +138,9 @@ job.addLog('This is your log message').catch(err => console.log(err))
 
 ```
 
-Finally, you can add a complex object by passing it to the `addLog` method.
+#### `Data` Object
+
+Finally, you can add a complex object by passing it to the `addLog` method. The object will be attached to the `log.data` property of the log entry.
 
 ```js
 
@@ -142,7 +148,7 @@ job.addLog({ // Some complex object }).catch(err => console.log(err))
 
 ```
 
-## Examples
+## Example
 
 The following is a complete example of creating a job, adding it to the queue, creating a log, adding the log to the job, and getting the job from the database. This example does not include processing jobs with [[Queue.process]].
 
