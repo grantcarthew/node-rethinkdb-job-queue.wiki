@@ -70,7 +70,7 @@ After populating the job object with your job details you will be required to ca
 
 Note: The examples below do not include [[Queue.process]] so the jobs will be committed to the database successfully however they will never be processed.
 
-### Single Job with Custom Properties
+### Create Job with Custom Data and Properties
 
 Here is an example of creating a single job and adding it to the Queue using custom job properties:
 
@@ -78,91 +78,59 @@ Here is an example of creating a single job and adding it to the Queue using cus
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const job = q.createJob()
 
-job.recipient = 'flash@fast.net'
+// job.recipient will be set to 'flash@fast.net'
+const job = q.createJob({ recipient: 'flash@fast.net' })
+
+// You can also add properties directly.
 job.subject = 'Registration for superheros.com'
 job.body = 'Click this link to activate your account on superheros.com'
 
 q.addJob(job).then((savedJobs) => {
   // savedJobs is an array of one item which is a valid job object
   console.log(savedJobs[0].recipient) // Logs 'flash@fast.net'
-}).catch((err) => {
-  console.error(err)
-})
+  console.log(savedJobs[0].subject) // Logs 'Registration for superheros.com'
+}).catch(err => console.error(err))
 
 ```
 
-### Single Job with Custom Options
+### Create Job with Custom Data and Options
 
-This example will customize the created job with different options than the default:
+This example will add data to the job and customize it with different options than the default. See the [[Queue.jobOptions]] property for how to set default options.
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const options = {
+const optAndData = {
   priority: 'highest',
-  retryMax: 2
+  path = '\mnt\Videos\xyz.vid'
 }
-const job = q.createJob(options)
-job.path = '\mnt\Videos\xyz.vid'
+const job = q.createJob(optAndData)
 
 q.addJob(job).then((savedJobs) => {
   // savedJobs is an array of valid job objects
   console.dir(savedJobs[0].path) // Logs '\mnt\Videos\xyz.vid'
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
-### Multiple Jobs with Default Options
+### Create Job with Custom Data as a Value
 
-Here we are using the `Number` parameter to create multiple jobs:
+Here is an example of creating a job by using a string. If you pass a value type to the `Queue.createJob` method, the value will be set against the `Job.data` property. By default the `Job.data` property does not exist. It is only created if you pass a value type to the `Queue.createJob` method.
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const jobs = q.createJob(100)
 
-for (let j of jobs) {
-  j.data = 'information' // Any job data
-}
+// job.data will be set to 'flash@fast.net'
+const job = q.createJob('flash@fast.net')
 
-q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of valid job objects
-  console.dir(savedJobs[0].data) // Logs 'information'
-}).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).then((savedJobs) => {
+  // savedJobs is an array of one item which is a valid job object
+  console.log(savedJobs[0].data) // Logs 'flash@fast.net'
+}).catch(err => console.error(err))
 
 ```
 
-### Multiple Jobs with Custom Options
-
-This example will create multiple jobs with different options than the default:
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-const options = {
-  priority: 'highest',
-  retryMax: 2
-}
-const jobs = q.createJob(options, 100)
-
-jobs.map((j, i) => {
-  j.path = '\mnt\Store\ProcessFile' + i
-})
-
-q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of valid job objects
-  console.dir(savedJobs[0].path) // Logs { path: '\mnt\Store\ProcessFile0' }
-}).catch((err) => {
-  console.error(err)
-})
-
-```
