@@ -20,8 +20,8 @@ Firstly we need to create a job and add it to the queue.
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-let job = q.createJob()
-job.data = 'foo'
+let job = q.createJob({ data: 'foo' })
+
 q.addJob(job).catch((err) => {
   console.error(err)
 })
@@ -77,8 +77,8 @@ function addDays (days) {
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-let job = q.createJob()
-job.data = 'foo'
+let job = q.createJob({ data: 'foo' })
+
 job.dateEnable = addDays(3)
 q.addJob(job).catch((err) => {
   console.error(err)

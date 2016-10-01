@@ -25,13 +25,12 @@ This example will catch errors that occur when adding a job to the queue.
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-let job = q.createJob()
-job.data = 'foo'
+let job = q.createJob({ data: 'foo' })
 
 q.addJob(job).catch((err) => {
   // Log your error here
   console.error(err)
-} 
+}
 
 ```
 

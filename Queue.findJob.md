@@ -45,9 +45,9 @@ __Warning:__ The `Queue.findJob` is not an atomic operation. It is possible for 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-let job = q.createJob()
-job.hash = '12345678' // Some know hash value
+let job = q.createJob({ hash: '12345678' }) // Some know hash value
 
+// findJob will return any job that has job.hash === '12345678'
 q.findJob({ hash: '12345678' }).then((exists) => {
   if (exists.length < 1) {
     return q.addJob(job)
@@ -76,5 +76,3 @@ q.findJob(predicate).then((jobs) => {
 ```
 
 To really understand how powerful this functionality is please read more on the [ReQL filter page](https://www.rethinkdb.com/api/javascript/filter/).
-
-

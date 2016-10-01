@@ -32,7 +32,7 @@ At this point in time, the Job is not in the Queue and will not be processed. Ca
 
 ### Why separate [[Queue.createJob]] and [[Queue.addJob]]?
 
-To reduce database touch points the `createJob` Queue method only creates Job objects locally in the node the Queue process is on. If you do not add the Job objects to the Queue by calling `addJob` they will never be saved into the backing database and will never be processed.
+To reduce database touch points the `createJob` Queue method only creates Job objects locally. If you do not add the Job objects to the Queue by calling `addJob` they will never be saved into the backing database and will never be processed.
 
 This allows you to create multiple jobs, many millions of Job object, without causing inserts into the database. Once you have configured the multiple jobs with the job data, simply add all the jobs to the Queue at once. By passing an array of jobs to `Queue.addJob(jobs)` they will all be saved to the database with one insert.
 
@@ -52,14 +52,17 @@ const options = {
   priority: 'highest',
   retryMax: 2
 }
-const jobs = q.createJob(options, 100)
+
+const root = '\mnt\Store\ProcessFile'
+const jobs = []
+
+for (let i = 0; i < 100; i++) {
+  jobs.push(q.createJob({ path: root + i })
+             .setPriority('highest')
+             .setRetryMax(2))
+}
 
 // jobs is an array of 100 Job objects
-jobs.map((j, i) => {
-  // Populating custom data properties for job processing
-  j.path = '\mnt\Store\ProcessFile' + i
-})
-
 // This is the only time the database is touched inserting 100 jobs
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of valid Job objects

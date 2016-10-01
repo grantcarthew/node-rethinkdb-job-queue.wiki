@@ -33,8 +33,8 @@ const pub = new Queue(cxnOptions, qOptions)
 
 // Elsewhere in your code
 
-const job = pub.createJob({ timeout: 10000 })
-job.registrationData = 'Important Job Info'
+const job = pub.createJob({ registrationData: 'Important Job Info' })
+  .setTimeout(10000)
 
 pub.addJob(job).catch((err) => {
   console.error(err)
@@ -93,5 +93,3 @@ Here are some points of interest for the Subscriber example above.
 *   The queue name is `Registration`. This must be the same as the Publisher queue name.
 *   Change feed is enabled for the Subscriber. If the change feed is not enabled the Subscriber will not process jobs added to the queue by other Queue objects unless a job is added locally.
 *   Jobs use the `registrationData` property to carry out the work of the job.
-
-

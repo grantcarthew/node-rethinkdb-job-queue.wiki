@@ -76,8 +76,7 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 const foo = require('some-strange-task-module')
 
-const job = q.createJob()
-job.data = 'something important'
+const job = q.createJob({ data: 'Something Important' })
 
 q.process((job, next) => {
     try {
@@ -109,8 +108,7 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 const bar = require('some-strange-task-module')
 
-const job = q.createJob()
-job.data = 'something important'
+const job = q.createJob({ data: 'Something Important' })
 
 q.process((job, next) => {
     try {

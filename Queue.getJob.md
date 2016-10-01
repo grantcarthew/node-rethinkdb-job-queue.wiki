@@ -59,12 +59,12 @@ This example shows how to get the details for more than one job.
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-const jobs = q.createJob(10)
-// The jobs array will contain 10 jobs
-// Decorate your jobs with job data for processing here
+const jobs = [q.createJob(), q.createJob()]
+// The jobs array will contain 2 jobs
+// Don't forget to decorate your jobs with job data
 
 q.addJob(jobs).then((savedJobs) => {
-  // savedJobs is an array of a 10 job objects
+  // savedJobs is an array of a 2 job objects
   return q.getJob(savedJobs)
 }).then((retrievedJobs) => {
   // Use the retrievedJobs array to get what you need.

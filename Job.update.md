@@ -31,8 +31,7 @@ This example changes the data of the job.
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-const job = q.createJob()
-job.data = 'foo'
+const job = q.createJob({ data: 'foo' })
 
 
 return q.addJob(job).then(() => {
