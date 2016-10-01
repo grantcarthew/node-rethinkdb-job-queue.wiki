@@ -10,7 +10,7 @@ To process anything using `rethinkdb-job-queue` you need to create Job objects. 
 | [retryDelay](#job-retrydelay-option) | Integer   | `600000` ms (10 min) |
 | [dateEnable](#job-dateenable-option) | Date      | `new Date()`         |
 
-You can change the job option default values for the Queue object meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
+You can change the job option default values for the Queue object, meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
 ## How to change Job options?
 
@@ -193,7 +193,7 @@ let job = q.createJob().setRetryDelay(1000000)
 
 ### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
 
-You don't need to change this option if you are happy for the job to be processed as soon as possible. If you with to delay the job processing until a future date, change this option.
+You don't need to change this option if you are happy for the job to be processed as soon as possible. If you wish to delay the job processing until a future date, change this option.
 
 See the [[Delayed Job]] document for more detail.
 
