@@ -18,9 +18,7 @@ q.addJob(job).then(() => {
   return q.getJob(job.id)
 }).then((savedJobs) => {
   // savedJobs[0].log.length === 1
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

@@ -12,9 +12,7 @@ __Example:__
 
 ```js
 
-job.update('Job data changed').catch((err) => {
-  console.error(err)
-})
+job.update('Job data changed').catch(err => console.error(err))
 
 ```
 
@@ -39,8 +37,6 @@ return q.addJob(job).then(() => {
 }).then((jobs) => {
   jobs[0].data = 'bar'
   return jobs[0].update('Changed foo to bar')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

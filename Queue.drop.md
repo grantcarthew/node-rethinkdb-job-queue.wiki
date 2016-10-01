@@ -12,9 +12,7 @@ __Example:__
 
 q.drop().then(() => {
   // The Queue object has dropped the backing table
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

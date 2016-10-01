@@ -24,7 +24,7 @@ q.process((job, next, onCancel) => {
   // Initialize onCancel as follows
   onCancel(job, () => {
     // Gracefully cancel your job processing here
-  } 
+  }
 }).catch(err => console.error(err))
 
 ```
@@ -142,9 +142,7 @@ job.data = {
   text: 'Click this link to activate your account on superheros.com'
 }
 
-q.addJob(job).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).catch(err => console.error(err))
 
 // Queue.process can be placed before or after adding jobs
 q.process((job, next, onCancel) => {
@@ -163,4 +161,4 @@ q.process((job, next, onCancel) => {
   })
 }).catch(err => console.error(err))
 
-``` 
+```

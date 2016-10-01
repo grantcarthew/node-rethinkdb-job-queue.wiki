@@ -16,10 +16,7 @@ __Example:__
 
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of one or more Jobs
-}).catch((err) => {
-  console.error(err)
-})
-
+}).catch(err => console.error(err))
 ```
 
 ## Description
@@ -67,8 +64,6 @@ for (let i = 0; i < 100; i++) {
 q.addJob(jobs).then((savedJobs) => {
   // savedJobs is an array of valid Job objects
   console.dir(savedJobs[0].path) // Logs { path: '\mnt\Store\ProcessFile0' }
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

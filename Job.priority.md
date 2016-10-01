@@ -19,9 +19,7 @@ q.addJob(job).then(() => {
 }).then((savedJobs) => {
   let priority = savedJobs[0].priority
   // priority === 'normal'
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

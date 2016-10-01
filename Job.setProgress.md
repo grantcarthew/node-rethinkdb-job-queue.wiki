@@ -12,9 +12,7 @@ __Example:__
 
 ```js
 
-job.setProgress(30).catch((err) => {
-  console.error(err)
-})
+job.setProgress(30).catch(err => console.error(err))
 
 ```
 
@@ -94,9 +92,7 @@ q.process((job, next) => {
     }
 })
 
-return q.addJob(job).catch((err) => {
-  console.error(err)
-})
+return q.addJob(job).catch(err => console.error(err))
 
 ```
 
@@ -128,8 +124,6 @@ q.process((job, next) => {
     }
 })
 
-return q.addJob(job).catch((err) => {
-  console.error(err)
-})
+return q.addJob(job).catch(err => console.error(err))
 
 ```

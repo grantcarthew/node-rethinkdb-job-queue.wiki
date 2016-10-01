@@ -19,9 +19,7 @@ q.addJob(job).then(() => {
 }).then((savedJobs) => {
   let status = savedJobs[0].status
   // status === 'waiting'
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

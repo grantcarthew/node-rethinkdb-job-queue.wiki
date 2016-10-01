@@ -12,9 +12,7 @@ __Example:__
 
 q.stop().then(() => {
   // The Queue object is now stopped
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

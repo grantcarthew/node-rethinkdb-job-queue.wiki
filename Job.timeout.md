@@ -19,9 +19,7 @@ q.addJob(job).then(() => {
 }).then((savedJobs) => {
   let timeout = savedJobs[0].timeout
   // timeout === 300000
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

@@ -19,9 +19,7 @@ q.addJob(job).then(() => {
 }).then((savedJobs) => {
   let pc = savedJobs[0].progress
   // pc === 0
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

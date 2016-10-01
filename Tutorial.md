@@ -165,9 +165,7 @@ module.exports = function sendMail (recipient, confirmUrl) {
 
   emailQueue.addJob(job).then((savedJobs) => {
     console.log('Job Added: ' + savedJobs[0].id)
-  }).catch((err) => {
-    console.error(err)
-  })
+  }).catch(err => console.error(err))
 }
 
 ```
@@ -272,9 +270,7 @@ module.exports = function sendMail (recipient, confirmUrl) {
 
   emailQueue.addJob(job).then((savedJobs) => {
     console.log('Job Added: ' + savedJobs[0].id)
-  }).catch((err) => {
-    console.error(err)
-  })
+  }).catch(err => console.error(err))
 }
 
 ```
@@ -295,8 +291,3 @@ That's it. We have created a module file that will send emails using Nodemailer 
 There are a few things missing from this tutorial. For example the recipient email address is hard coded in the `index.js` file. You need to get these from your application users. You will also need to generate the confirmation urls.
 
 This is a very simple tutorial to get you started. It is not a best practice or recommendation in any way. You will need to come up with your own modules and functions for your application.
-
-
-
-
-

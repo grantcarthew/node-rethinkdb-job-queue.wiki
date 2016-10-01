@@ -18,9 +18,7 @@ q.addJob(job).then(() => {
   return q.getJob(job.id)
 }).then((savedJobs) => {
   // savedJobs[0].dateStarted === The date the job processing started
-}).catch((err) => {
-  console.log(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

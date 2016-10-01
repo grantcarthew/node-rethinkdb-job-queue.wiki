@@ -81,9 +81,7 @@ q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   savedJobs[0].retryCount = 0
   savedJobs[0].dateEnable = new Date()
   return savedJobs[0].update('Job reanimated')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -107,9 +105,7 @@ const q = new Queue()
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   savedJobs[0].data = 'bar'
   return savedJobs[0].update('Job data updated')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -131,9 +127,7 @@ const q = new Queue()
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   delete savedJobs[0].secret
   return savedJobs[0].update('Job secret removed')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -155,9 +149,7 @@ const q = new Queue()
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   delete savedJobs[0].status = 'disabled'
   return savedJobs[0].update('Job disabled')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

@@ -15,9 +15,7 @@ __Example:__
 q.review().then((result) => {
   // result.reviewed === Integer
   // result.removed === Integer
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -27,7 +25,7 @@ For detail on what `Queue.review` does please see the [[Queue Master]] document.
 
 Note that calling `Queue.review` does not change or interfere with the normal database review schedule.
 
-Consider calling [[Queue.summary]] and inspecting the results before calling `Queue.review`. 
+Consider calling [[Queue.summary]] and inspecting the results before calling `Queue.review`.
 
 ## Example
 
@@ -42,8 +40,6 @@ q.review().then((result) => {
   console.log('The queue review process has been run.')
   console.log(`Reviewed ${result.reviewed} jobs.`)
   console.log(`Removed ${result.removed} jobs.`)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

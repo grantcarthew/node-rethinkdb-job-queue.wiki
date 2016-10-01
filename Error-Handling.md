@@ -27,11 +27,7 @@ const q = new Queue()
 
 let job = q.createJob({ data: 'foo' })
 
-q.addJob(job).catch((err) => {
-  // Log your error here
-  console.error(err)
-}
-
+q.addJob(job).catch(err => console.error(err))
 ```
 
 ## Error Event
@@ -45,9 +41,6 @@ This example will log all errors that occur within the Queue object.
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('error', (err) => {
-  // Log your errors here
-  console.error(err)
-}
+q.on('error', err => console.error(err))
 
 ```

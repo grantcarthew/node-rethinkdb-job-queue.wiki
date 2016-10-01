@@ -18,9 +18,7 @@ let paused = q.paused()
 q.pause().then(() => {
   paused = q.paused
   // paused === true
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

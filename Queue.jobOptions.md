@@ -64,8 +64,6 @@ let job2 = q.createJob({ timeout: 400000 })
 // This job2 object will have the new defaults except for the timeout value of 400000
 
 // Now add the jobs to the Queue
-q.addJob([job1, job2]).catch((err) => {
-  console.error(err)
-})
+q.addJob([job1, job2]).catch(err => console.error(err))
 
 ```

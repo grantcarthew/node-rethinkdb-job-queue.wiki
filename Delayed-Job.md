@@ -22,9 +22,7 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 let job = q.createJob({ data: 'foo' })
 
-q.addJob(job).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).catch(err => console.error(err))
 
 ```
 
@@ -80,9 +78,7 @@ const q = new Queue()
 let job = q.createJob({ data: 'foo' })
 
 job.dateEnable = addDays(3)
-q.addJob(job).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).catch(err => console.error(err))
 
 ```
 

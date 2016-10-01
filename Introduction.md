@@ -64,9 +64,7 @@ Using this code:
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 let job = q.createJob()
-q.addJob(job).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).catch(err => console.error(err))
 
 ```
 

@@ -15,13 +15,10 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('error', (err) => {
-  console.error(err)
-})
+q.on('error', err => console.error(err))
 
 ```
 
 ## Description
 
 The `error` event is raised whenever an error is detected within the `rethinkdb-job-queue` module. This is a local Queue object event.
-

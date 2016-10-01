@@ -16,9 +16,7 @@ __Example:__
 
 q.removeJob(jobs).then((removedJobIds) => {
   // removedJobIds is an array of one or more ids of the removed jobs
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -53,9 +51,7 @@ q.addJob(job).then((savedJobs) => {
 }).then((removedJobIds) => {
   // If you need the removed job id for any reason, here it is
   console.dir(removedJobIds)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -75,8 +71,6 @@ q.addJob(jobs).then((savedJobs) => {
 }).then((removedJobIds) => {
   // If you need the removed job ids for any reason, here they are
   console.dir(removedJobIds)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

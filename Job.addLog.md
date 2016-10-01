@@ -177,8 +177,6 @@ q.addJob(job).then((savedJobs) => {
 
   // oJob.log[1].extraInformation === 'Something you want to add'
 
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

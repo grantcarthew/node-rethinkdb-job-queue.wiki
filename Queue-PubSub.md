@@ -36,9 +36,7 @@ const pub = new Queue(cxnOptions, qOptions)
 const job = pub.createJob({ registrationData: 'Important Job Info' })
   .setTimeout(10000)
 
-pub.addJob(job).catch((err) => {
-  console.error(err)
-})
+pub.addJob(job).catch(err => console.error(err))
 
 ```
 
@@ -80,9 +78,7 @@ sub.process((job, next) => {
   console.dir(job.registrationData)
   // Call next() when complete.
   return next('Registration Completed')
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

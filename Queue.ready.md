@@ -12,9 +12,7 @@ __Example:__
 
 q.ready().then((isReady) => {
   // isReady === true
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

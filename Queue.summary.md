@@ -12,9 +12,7 @@ __Example:__
 
 q.summary().then((summary) => {
   console.dir(summary)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -47,8 +45,6 @@ As above, this is a simple summary example.
 
 q.summary().then((summary) => {
   console.dir(summary)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

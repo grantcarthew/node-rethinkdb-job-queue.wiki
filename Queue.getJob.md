@@ -16,9 +16,7 @@ __Example:__
 
 q.getJob(jobs).then((savedJobs) => {
   // savedJobs is an array of one or more Jobs
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -47,9 +45,7 @@ q.addJob(job).then((savedJobs) => {
 }).then((retrievedJobs) => {
   // Use the retrievedJobs array to get what you need.
   console.dir(retrievedJobs[0].log)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 
@@ -71,8 +67,6 @@ q.addJob(jobs).then((savedJobs) => {
   retrievedJobs.map((singleJob) => {
     console.dir(singleJob.log)
   })
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```

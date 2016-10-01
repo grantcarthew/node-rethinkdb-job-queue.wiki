@@ -12,9 +12,7 @@ __Example:__
 
 q.reset().then((total) => {
   console.log('Total jobs reset: ' + total)
-}).catch((err) => {
-  console.error(err)
-})
+}).catch(err => console.error(err))
 
 ```
 

@@ -69,9 +69,7 @@ const q = new Queue()
 let job = q.createJob()
 job.warpEngineParameters = [254,387,984]
 
-q.addJob(job).catch((err) => {
-  console.error(err)
-})
+q.addJob(job).catch(err => console.error(err))
 
 q.process((job, next, onCancel) => {
   // Process your job here
@@ -97,8 +95,3 @@ q.process((job, next, onCancel) => {
 q.cancelJob(job).catch(err => console.error(err))
 
 ```
-
-
-
-
-
