@@ -78,7 +78,7 @@ sub.process((job, next) => {
   console.dir(job.registrationData)
   // Call next() when complete.
   return next('Registration Completed')
-}).catch(err => console.error(err))
+})
 
 ```
 

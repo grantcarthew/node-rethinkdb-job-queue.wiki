@@ -12,6 +12,7 @@ __Parameter:__ `Handler` _Function_
 __Returns:__ `Promise` => `true`
 
 *   This `Promise` is from `Queue.ready()` ensuring the Queue is in a ready state.
+*   Feel free to ignore this `Promise`, it is only initiating a [[Queue Master]] review.
 
 __Example:__
 
@@ -25,7 +26,7 @@ q.process((job, next, onCancel) => {
   onCancel(job, () => {
     // Gracefully cancel your job processing here
   }
-}).catch(err => console.error(err))
+})
 
 ```
 
@@ -159,6 +160,6 @@ q.process((job, next, onCancel) => {
     console.log(body)
     return next('email sent successfully')
   })
-}).catch(err => console.error(err))
+})
 
 ```
