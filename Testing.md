@@ -4,7 +4,7 @@ There are over 1100 tests available to run against `rethinkdb-job-queue`. Due to
 
 ## Running the Tests
 
-To run the tests you will need a `RethinkDB` database installed. Ideally having the database on the same machine you are running the tests on will make it easy for you.
+To run the tests you will need a `RethinkDB` database installed. Ideally you will have the database on the same machine you are running the tests on to make it easy for you.
 
 If `RethinkDB` is installed on the same machine you are running the tests on, simply do the following:
 
