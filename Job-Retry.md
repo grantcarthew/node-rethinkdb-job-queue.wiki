@@ -8,7 +8,7 @@ Currently the formula used to set the `dateEnable` value during the job retrieva
 now() + job.timeout + ( job.retryDelay * job.retryCount )
 ```
 
-The plan in the future is to move this to an exponential formula once `RethinDB` has a `power` function.
+The plan in the future is to move this to an exponential formula once `RethinkDB` has a `power` function.
 
 As you can see, to disable the retry process and make jobs retry as soon as possible, simply set the `retryDelay` to zero.
 
