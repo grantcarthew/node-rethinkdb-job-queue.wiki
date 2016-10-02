@@ -10,7 +10,7 @@ Throughout `rethinkdb-job-queue` there are `logger(message)` statements which wr
 
 If you haven't used it before, the [debug](https://www.npmjs.com/package/debug) module only produces console output if you set the `DEBUG` environment variable.
 
-I don't recommend producing a full debug output as the output will be extreme, however if you wish to, you would do it in the following way.
+I don't recommend producing a full debug output as the result will be extreme, however if you wish to, you would do it in the following way.
 
 ```sh
 
