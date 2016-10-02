@@ -4,7 +4,7 @@ Whilst using `rethinkdb-job-queue` errors may occur. There are two ways you can 
 
 ## Promise `catch` method
 
-If you are calling a method on either a Queue object or a Job object that returns a Promise, you can and should add a `catch()` method onto the Promise chain to you can log errors that occur.
+If you are calling a method on either a Queue object or a Job object that returns a Promise, you can and should add a `catch()` method onto the Promise chain so you can log errors that occur.
 
 Rather than list the Queue or Job objects methods that return a Promise, it is easier to list the methods that do not return a Promise.
 
