@@ -1,6 +1,6 @@
 ## What is `dateEnable`?
 
-One of the extremely important properties of the `rethinkdb-job-queue` Job objects is the `dateEnable` property. Every job in the queue will have a `dateEnable` property and it will be populated with a date time value.
+One of the extremely important properties of the `rethinkdb-job-queue` Job objects is the `dateEnable` property. Every job in the queue will have a `dateEnable` property and be populated with a date time value.
 
 When the Queue object is processing jobs in the queue backing Table it runs an internal function called `getNextJob()`. This function queries the RethinkDB database for jobs that need processing. If the `dateEnable` property of a job in the queue has a date that is set to some time in the future, the job will not be retrieved.
 
