@@ -1,12 +1,16 @@
 ## Description
 
-There are over 1100 tests available to run against `rethinkdb-job-queue`. Due to the reliance on the `RethinkDB` database, they are integration tests rather than unit tests.
+There are over 1300 tests available to run against `rethinkdb-job-queue`. Due to the reliance on the `RethinkDB` database, they are integration tests rather than unit tests.
+
+## Prerequisites
+
+*   [Node.js](https://nodejs.org/en/)
+*   [RethinkDB](https://www.rethinkdb.com/)
+*   Command line ninja skills (well, maybe not)
 
 ## Running the Tests
 
-To run the tests you will need a `RethinkDB` database installed. Ideally you will have the database on the same machine you are running the tests on to make it easy for you.
-
-If `RethinkDB` is installed on the same machine you are running the tests on, simply do the following:
+If you installed RethinkDB on your laptop and you are testing on your laptop you can simply do the following from a command line:
 
 ```sh
 
@@ -17,7 +21,8 @@ npm test
 
 ```
 
-Note that some of the tests are time sensitive and I have seen the odd error in the tests if the order of events does not occur perfectly.
+_Note that some of the tests are time sensitive and I have seen the odd error in the tests if the order of events does not occur perfectly. The [[Event.idle]] is the biggest culprit, I think I have gotten rid of most of the occurrences._
+
 
 ## Customize Tests
 
@@ -46,4 +51,4 @@ Have you read the [[Debugging]] document yet?
 
 ## Test Cleanup
 
-The integration tests for `rethinkdb-job-queue` will leave an empty database on your `RethinkDB` server. Please connect to the web interface and delete the database.
+The integration tests for `rethinkdb-job-queue` will leave an empty database on your `RethinkDB` server. Please connect to the [RethinkDB web interface](https://www.rethinkdb.com/docs/administration-tools/) and delete the database.
