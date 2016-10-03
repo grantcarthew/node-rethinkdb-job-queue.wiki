@@ -9,7 +9,7 @@ __Parameter:__ `predicate` _Object or Function_
 
 __Returns:__ `Array`
 
-*   If your `predicate` is successful, an `Array` of Job objects will be returned. If not and empty `Array` is returned.
+*   If your `predicate` is successful, an `Array` of Job objects will be returned. If not an empty `Array` is returned.
 
 __Example:__
 
