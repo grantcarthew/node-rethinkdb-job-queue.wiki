@@ -14,7 +14,7 @@ __Parameter:__ `raw` _Boolean_
 __Returns:__ `Array`
 
 *   An `Array` of Job objects or an empty `Array`.
-*   If you set `raw` an `Array` of generic JavaScript objects.
+*   If you set `raw`, an `Array` of generic JavaScript objects.
 
 __Example:__
 
