@@ -22,7 +22,7 @@ q.removeJob(jobs).then((removedJobIds) => {
 
 ## Description
 
-If you are trying to cleanup your queue backing table you have two options. You can call [[Queue.reset]] to remove all the jobs or `Queue.removeJob` to remove just a specified list of jobs. Be warned though, [[Queue.reset]] will remove all the jobs including jobs that have not been processed.
+If you are trying to clean up your queue backing table you have two options. You can call [[Queue.reset]] to remove all the jobs or `Queue.removeJob` to remove just a specified list of jobs. Be warned though, [[Queue.reset]] will remove all the jobs including jobs that have not been processed.
 
 If you like the idea of [[Queue.reset]], consider looking at [[Queue.summary]] first.
 
