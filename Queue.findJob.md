@@ -1,15 +1,20 @@
 ## Method Signature
 
-### `Queue.findJob(predicate)`
+### `Queue.findJob(predicate, raw)`
 
 __Parameter:__ `predicate` _Object or Function_
 
 *   `predicate` can be a simple object or a complex function.
 *   If a function is passed you are restricted to using [RethinkDBs ReQL expressions](https://www.rethinkdb.com/api/javascript/filter/).
 
+__Parameter:__ `raw` _Boolean_
+
+*   True to return raw database data rather than a Job object
+
 __Returns:__ `Array`
 
-*   If your `predicate` is successful, an `Array` of Job objects will be returned. If not an empty `Array` is returned.
+*   An `Array` of Job objects or an empty `Array`.
+*   If you set `raw` an `Array` of generic JavaScript objects.
 
 __Example:__
 
