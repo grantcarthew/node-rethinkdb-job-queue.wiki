@@ -4,7 +4,7 @@ The Queue Master role in `rethinkdb-job-queue` is an integral role to ensure fai
 
 When creating a Queue object within `rethinkdb-job-queue` you can customize its operation with configuration options. One of the options is called the `masterInterval`. If this option is set to `false`, the Queue object will not be a Queue Master. If the `masterInterval` option is set to a positive Integer then you will have a Queue Master. See the [[Queue Options]] document for more detail.
 
-The value of the `masterInterval` represents a repeat time period in seconds. The default value for the `masterInterval` is 310000 milliseconds or 5 minutes and 10 seconds. This is 10 seconds past the default job `timeout` value of 300000 milliseconds or 5 minutes. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
+The value of the `masterInterval` represents a repeat time period in milliseconds. The default value for the `masterInterval` is 310000 milliseconds or 5 minutes and 10 seconds. This is 10 seconds past the default job `timeout` value of 300000 milliseconds or 5 minutes. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
 
 When the time period elapses, the Queue Master will review the database Table backing the queue. This is called the Queue Review process.
 
