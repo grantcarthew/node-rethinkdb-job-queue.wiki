@@ -13,11 +13,13 @@ When the time period elapses, the Queue Master will review the database Table ba
 A Queue Master will perform three tasks within the job queue during the Queue Review process:
 
 1.   [Failed Node.js Process](#failed-nodejs-process)
-   *   Discover and retry jobs that have failed due to the Node.js process crashing or hanging.
+   *   Discover and enable jobs that have failed due to the Node.js process crashing or hanging.
 2.   [Delayed Job Processing](#delayed-job-processing)
-   *   Process failed jobs delayed for retry if the Queue object is idle.
+   *   Enable processing of failed jobs delayed for retry.
 3.   [Remove Finished Jobs](#remove-finished-jobs)
    *   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
+4.   [Update Queue State](#update-queue-state)
+   *   At the completion of the review process the queue [[State Document]] will be updated.
 
 > If you do not enable a Queue Master against a queue, these tasks will still be performed during Node.js process start as long as a handler function has been added to a Queue object. See the [[Queue.process]] document for more detail.
 
@@ -74,3 +76,17 @@ Setting the `removeFinishedJobs` value to a low number such as 7 days (in millis
 Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days (in milliseconds) would give you plenty of data for analysis.
 
 Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.
+
+### Update Queue State
+
+Finally, at the completion of the review process the Queue Master will update the [[State Document]] to a state of `reviewed`. This is an important change in a distributed processing queue environment.
+
+If the queue is currently quiet, no jobs being processed by any Queue object, there is nothing to prompt the worker Queue objects to go to work.
+
+Jobs being added to the queue will prompt worker nodes to start processing, but not delayed jobs.
+
+To remedy this situation and to initiate processing of delayed jobs, the Queue Master review process completes by changing the [[State Document]]. This change is detected by all Queue objects connected to the same queue. If a Queue object detects a state update defined as `reviewed`, it will initiate a process restart function to query the database for more work.
+
+See the [[State Document]] and [[Delayed Job]] documents for more detail.
+
+
