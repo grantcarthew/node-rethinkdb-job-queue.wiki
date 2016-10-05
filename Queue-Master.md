@@ -41,13 +41,15 @@ It is possible for the job being processed to extend past its initial `timeout` 
 
 ### Delayed Job Processing
 
-In a busy queue the database will be often be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting`, `timeout`, or `retry`.
+In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting`, `timeout`, or `failed`.
 
-If the last job in the queue fails and the `retryDelay` value is not 0, the jobs status will be set to 'retry' and the queue will enter an idle state.
+If the last job in the queue fails and the `retryDelay` value is not 0, the job will be delayed for retry and the queue will enter an idle state.
 
 Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
 
 To prevent this situation from delaying the last job well beyond its `dateEnable` value, the Queue Master database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
+
+__Important:__ This process restart process is only relevant if the Queue Master Queue object has a process handler assigned. If the Queue Master Queue object is only used for adding jobs to the queue [[(publishing)|Queue PubSub]], then it will not process delayed jobs. See [Update Queue State](#update-queue-state) for more detail.
 
 ### Remove Finished Jobs
 
