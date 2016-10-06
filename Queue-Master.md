@@ -8,8 +8,6 @@ The value of the `masterInterval` represents a repeat time period in millisecond
 
 When the time period elapses, the Queue Master will review the database table backing the queue. This is called the Queue Review process.
 
-> It is worth noting that only one Queue Master can be enabled per Node.js process. If the Node.js process already has a Queue object that is a master, then creating more Queue Master objects will not enable multiple database reviews.
-
 A Queue Master will perform four tasks within the job queue during the Queue Review process:
 
 1.   [Failed Node.js Process](#failed-nodejs-process)
