@@ -29,7 +29,6 @@ If a Queue object receives a `paused` global state update, it will change its ow
 
 If a Queue object receives an `active` global state update, it will resume processing if paused. This enables any Queue object to globally resume the queue processing. See [[Queue.resume]] for more detail.
 
-When a Queue Master completes the queue review process it updates the State Document to a state of `reviewed`. All Queue objects connected to the queue will restart processing if their `running` job count is less than their `concurrency` value.
-
+When a Queue Master completes the queue review process it updates the State Document to a state of `reviewed`. All Queue objects connected to the queue will restart processing if their `running` job count is less than their `concurrency` value. See the [[Queue Master]] document for more detail.
 
 
