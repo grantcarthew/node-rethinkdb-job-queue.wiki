@@ -5,9 +5,9 @@ When creating the Queue object you can supply options to customize the way the q
 | Option                                                 | Type       | Default                     |
 |--------------------------------------------------------|------------|-----------------------------|
 | [name](#queue-name-option)                             | String     | `rjqJobList`                |
-| [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
 | [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
+| [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
 | [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |
 
 ## Options Example
@@ -58,30 +58,6 @@ const videoProcessQ = new Queue(null, { name: 'video' })
 
 ```
 
-## Queue `masterInterval` Option
-
-### Default: `310000` milliseconds (5 min 10 sec)
-
-### Valid: Enable with a positive Integer. Disable with `false` or `0`.
-
-The `masterInterval` option determines how often the [[Queue Master]] review process is carried out against the queue.
-Please refer to the [[Queue Master]] document for more detail.
-
-The default value of `310000` milliseconds was chosen because it is 10 seconds past the job `timeout` default value of `300000` milliseconds. This is to improve detection of failed nodejs processes on queue startup.
-
-__Warning:__ Setting the `masterInterval` value too low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
-
-### `masterInterval` Example
-
-This example shows setting the `masterInterval` to 1 minute to ensure the queue is kept clean and failed jobs get processed.
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue(null, { masterInterval: 600000 })
-
-```
-
 ## Queue `changeFeed` Option
 
 ### Default: `true`
@@ -124,6 +100,29 @@ const q = new Queue(null, { concurrency: 100 })
 
 ```
 
+## Queue `masterInterval` Option
+
+### Default: `310000` milliseconds (5 min 10 sec)
+
+### Valid: Enable with a positive Integer. Disable with `false` or `0`.
+
+The `masterInterval` option determines how often the [[Queue Master]] review process is carried out against the queue.
+Please refer to the [[Queue Master]] document for more detail.
+
+The default value of `310000` milliseconds was chosen because it is 10 seconds past the job `timeout` default value of `300000` milliseconds. This is to improve detection of failed nodejs processes on queue startup.
+
+__Warning:__ Setting the `masterInterval` value too low will cause excessive database load. Every time this period lapses queries are run against the database. Keep this value as high as possible.
+
+### `masterInterval` Example
+
+This example shows setting the `masterInterval` to 1 minute to ensure the queue is kept clean and failed jobs get processed.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue(null, { masterInterval: 600000 })
+
+```
 
 ## Queue `removeFinishedJobs` Option
 
