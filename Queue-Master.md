@@ -41,7 +41,9 @@ It is possible for the job being processed to extend past its initial `timeout` 
 
 ### Delayed Job Processing
 
-In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting`, `timeout`, or `failed`.
+__Important: The following is only valid if the Queue Master Queue object has a [[process handler|Queue.process]] assigned. If it does not, the [Update Queue State](#update-queue-state) task below will enable delayed job processing.__
+
+In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting` or `failed`.
 
 If the last job in the queue fails and the `retryDelay` value is not 0, the job will be delayed for retry and the queue will enter an idle state.
 
