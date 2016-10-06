@@ -89,3 +89,7 @@ Here are some points of interest for the Subscriber example above.
 *   The queue name is `Registration`. This must be the same as the Publisher queue name.
 *   Change feed is enabled for the Subscriber. If the change feed is not enabled the Subscriber will not process jobs added to the queue by other Queue objects unless a job is added locally.
 *   Jobs use the `registrationData` property to carry out the work of the job.
+
+## State Document
+
+To enable global changes within `rethinkdb-job-queue` there is a [[State Document]] which gets updated with global state. This enables globally pausing, resuming, and restarting of Queue objects. See the [[State Document]] wiki page for more detail (I can't really call it a document here can I?).
