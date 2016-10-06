@@ -23,7 +23,7 @@ A Queue Master will perform four tasks within the job queue during the Queue Rev
 
 ### Failed Node.js Process
 
-During normal queue operation, Queue objects processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to 'failed' and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail.
+During normal queue operation, Queue objects processing jobs will detect when a job has taken too long and is operating past its `timeout` value. If this situation occurs the job status in the database is set to `failed` and the job will be delayed based on the `retryDelay`, `retryCount`, and `retryMax` values. See [[Job Retry]] for more detail.
 
 However, if a Node.js process fails for any reason whilst working on a job, the job will not be completed and will remain in the database with an `active` status causing an orphaned job.
 
@@ -35,7 +35,7 @@ The queue review process will update the job status based on the `retryCount` an
 
 *   If the jobs `retryCount` value is equal to the `retryMax` value then the job status will be set to `terminated` and the job is considered finished.
 
-It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateEnable` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review.
+It is possible for normal job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateEnable` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review.
 
 ### Remove Finished Jobs
 
@@ -69,7 +69,7 @@ Please consider disabling the `removeFinishedJobs` process if you can. It can al
 
 __Important: The following is only valid if the Queue Master Queue object has a [[process handler|Queue.process]] assigned. If it does not, the [Update Queue State](#update-queue-state) task below will enable delayed job processing.__
 
-In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting` or `failed` with `dateEnable` after the current date.
+In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting` or `failed` with the current date after the job `dateEnable` value.
 
 If the last job in the queue fails and the `retryDelay` value is not 0, the job will be delayed for retry and the queue will enter an idle state. There may be other jobs delayed in the queue also.
 
@@ -81,9 +81,7 @@ To prevent this situation from delaying the last job well beyond its `dateEnable
 
 Finally, at the completion of the review process the Queue Master will update the [[State Document]] to a state of `reviewed`. This is an important change in a distributed processing queue environment.
 
-If the queue is currently quiet, no jobs being processed by any Queue object, there is nothing to prompt the worker Queue objects to go to work.
-
-Jobs being added to the queue will prompt worker nodes to start processing, but not delayed jobs.
+If the queue is currently quiet with no jobs being processed, there is nothing to prompt the Queue objects to go to work. Whilst time is passing some jobs in the queue may become available for processing due to their `dateEnable` value. As soon as the current date has past the jobs `dateEnable` date, the job is ready for processing.
 
 To remedy this situation and to initiate processing of delayed jobs, the Queue Master review process completes by changing the [[State Document]]. This change is detected by all Queue objects connected to the same queue. If a Queue object detects a state update defined as `reviewed`, it will initiate a process restart function to query the database for more work.
 
