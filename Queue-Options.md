@@ -130,7 +130,7 @@ const q = new Queue(null, { masterInterval: 600000 })
 
 ### Valid: `true`, `false` or a positive Integer.
 
-__Important: The `removeFinishedJobs` option is only valid for a [[Queue Master]].__
+__Important: Setting the `removeFinishedJobs` option to a positive integer is only valid for a [[Queue Master]].__
 
 The `removeFinishedJobs` option is used to control how the queue removes jobs which are considered to be finished from the database.
 
@@ -144,13 +144,19 @@ This is one of the more flexible options available on Queue objects. You have th
 
 Setting the `removeFinishedJobs` option to `true` will cause jobs to be removed from the queue immediately when they are finished. They will no longer be in the database.
 
+This value is valid for all Queue objects.
+
 #### Value 2: `false` or `0`
 
 Setting the `removeFinishedJobs` option to `false` or `0` will prevent the queue from ever removing jobs from the database.
 
+This value is valid for all Queue objects.
+
 #### Value 3: Integer as number of milliseconds
 
 By setting the `removeFinishedJobs` option to a number such as `15552000000`, the [[Queue Master]] review process will permanently remove jobs that were finished `180` days ago.
+
+This value is only valid for [[Queue Master]] Queue objects. If you set this on a non-master Queue object it will operate the same as setting the value to `false`.
 
 ### `removeFinishedJobs` Example
 
@@ -163,7 +169,7 @@ const q = new Queue(null, { removeFinishedJobs: false })
 
 ```
 
-This example shows setting the `removeFinishedJobs` option to `30` days. The [[Queue Master]] review process will remove finished jobs when they are a month old.
+This example shows setting the `removeFinishedJobs` option to `30` days on the Queue Master. The [[Queue Master]] review process will remove finished jobs when they are a month old.
 
 ```js
 
