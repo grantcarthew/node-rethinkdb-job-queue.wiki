@@ -131,6 +131,8 @@ const q = new Queue(null, { concurrency: 100 })
 
 ### Valid: `true`, `false` or a positive Integer.
 
+__Important: The `removeFinishedJobs` option is only valid if the `masterInterval` is a positive integer which defines a [[Queue Master]].__
+
 The `removeFinishedJobs` option is used to control how the queue removes jobs which are considered to be finished from the database.
 
 A job is considered finished when it has a status of either `completed`, `cancelled`, or `terminated`. See the [[Job Status]] document for more detail.
