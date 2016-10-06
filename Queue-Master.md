@@ -6,7 +6,7 @@ When creating a Queue object within `rethinkdb-job-queue` you can customize its 
 
 The value of the `masterInterval` represents a repeat time period in milliseconds. The default value for the `masterInterval` is 310000 milliseconds or 5 minutes and 10 seconds. This is 10 seconds past the default job `timeout` value of 300000 milliseconds or 5 minutes. The extra 10 seconds is to assist in detecting failed jobs directly after queue startup. During long term operation the extra 10 seconds will make no difference.
 
-When the time period elapses, the Queue Master will review the database Table backing the queue. This is called the Queue Review process.
+When the time period elapses, the Queue Master will review the database table backing the queue. This is called the Queue Review process.
 
 > It is worth noting that only one Queue Master can be enabled per Node.js process. If the Node.js process already has a Queue object that is a master, then creating more Queue Master objects will not enable multiple database reviews.
 
