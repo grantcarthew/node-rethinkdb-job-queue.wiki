@@ -17,3 +17,19 @@ Here is an example of the State Document:
 
 To make it easy to use the State Document the `id` value is fixed and will never change. The State Document will always have an `id` of `86f6ff5b-0c4e-46ad-9a5f-e90eb19c9b00`.
 
+The Queue objects never read this document. It's purpose is to cause change feeds to be updated which in turn are converted to global state changes by each Queue object.
+
+There are three state changes that occur within the queue:
+
+*   `paused`
+*   `active`
+*   `reviewed`
+
+If a Queue object receives a `paused` global state update, it will change its own status to paused. This enables any Queue object to globally pause the queue. See [[Queue.pause]] for more detail.
+
+If a Queue object receives an `active` global state update, it will resume processing if paused. This enables any Queue object to globally resume the queue processing. See [[Queue.resume]] for more detail.
+
+When a Queue Master completes the queue review process it updates the State Document to a state of `reviewed`. All Queue objects connected to the queue will restart processing if their `running` job count is less than their `concurrency` value.
+
+
+
