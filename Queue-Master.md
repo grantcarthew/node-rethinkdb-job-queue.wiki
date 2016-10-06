@@ -14,10 +14,10 @@ A Queue Master will perform four tasks within the job queue during the Queue Rev
 
 1.   [Failed Node.js Process](#failed-nodejs-process)
    *   Discover and enable jobs that have failed due to the Node.js process crashing or hanging.
-2.   [Delayed Job Processing](#delayed-job-processing)
-   *   Enable processing of delayed jobs or failed jobs waiting for retry.
 3.   [Remove Finished Jobs](#remove-finished-jobs)
    *   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
+2.   [Delayed Job Processing](#delayed-job-processing)
+   *   Enable processing of delayed jobs or failed jobs waiting for retry.
 4.   [Update Queue State](#update-queue-state)
    *   At the completion of the review process the queue [[State Document]] will be updated.
 
@@ -38,20 +38,6 @@ The queue review process will update the job status based on the `retryCount` an
 *   If the jobs `retryCount` value is equal to the `retryMax` value then the job status will be set to `terminated` and the job is considered finished.
 
 It is possible for the job being processed to extend past its initial `timeout` value and be marked as `failed` by the Queue Master review process. To prevent this, call the [[Job.progress]] method on the Job object. When progress for a job is updated, the `dateEnable` value and the `timeout` process also get updated. Therefore calling [[Job.progress]] periodically within the job `timeout` period will prevent the job from erroneously being marked as `failed` on review.
-
-### Delayed Job Processing
-
-__Important: The following is only valid if the Queue Master Queue object has a [[process handler|Queue.process]] assigned. If it does not, the [Update Queue State](#update-queue-state) task below will enable delayed job processing.__
-
-In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting` or `failed`.
-
-If the last job in the queue fails and the `retryDelay` value is not 0, the job will be delayed for retry and the queue will enter an idle state.
-
-Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
-
-To prevent this situation from delaying the last job well beyond its `dateEnable` value, the Queue Master database review process completes by calling the queue process task. The queue process task will query the database discovering the delayed job and retrieve it for processing.
-
-__Important:__ This process restart process is only relevant if the Queue Master Queue object has a process handler assigned. If the Queue Master Queue object is only used for adding jobs to the queue [[(publishing)|Queue PubSub]], then it will not process delayed jobs. See [Update Queue State](#update-queue-state) for more detail.
 
 ### Remove Finished Jobs
 
@@ -80,6 +66,18 @@ Setting the `removeFinishedJobs` value to a low number such as 7 days (in millis
 Alternatively, setting `removeFinishedJobs` value to a high number such as 365 days (in milliseconds) would give you plenty of data for analysis.
 
 Please consider disabling the `removeFinishedJobs` process if you can. It can always be enabled at a later date.
+
+### Delayed Job Processing
+
+__Important: The following is only valid if the Queue Master Queue object has a [[process handler|Queue.process]] assigned. If it does not, the [Update Queue State](#update-queue-state) task below will enable delayed job processing.__
+
+In a busy queue the database will be queried upon completion of jobs in order to find more jobs that need processing. This includes finding jobs with a status of `waiting` or `failed` with `dateEnable` after the current date.
+
+If the last job in the queue fails and the `retryDelay` value is not 0, the job will be delayed for retry and the queue will enter an idle state. There may be other jobs delayed in the queue also.
+
+Without something initiating the queue to process jobs, the last job will remain in the database until more jobs are added to the queue.
+
+To prevent this situation from delaying the last job well beyond its `dateEnable` value, the Queue Master database review process calls the queue process task. The queue process task will query the database discovering the delayed jobs and retrieve them for processing. Again, this is only if the process handler is populated on the Queue Master.
 
 ### Update Queue State
 
