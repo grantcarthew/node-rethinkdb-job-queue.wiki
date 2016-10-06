@@ -92,4 +92,4 @@ Here are some points of interest for the Subscriber example above.
 
 ## State Document
 
-To enable global changes within `rethinkdb-job-queue` there is a [[State Document]] which gets updated with global state. This enables globally pausing, resuming, and restarting of Queue objects. See the [[State Document]] wiki page for more detail (I can't really call it a document here can I?).
+In a distributed queue processing environment with `rethinkdb-job-queue`, global state changes are achieved by using a [[State Document]]. This enables globally pausing, resuming, and restarting of Queue objects. See the [[State Document]] wiki page for more detail.
