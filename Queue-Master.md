@@ -15,7 +15,7 @@ A Queue Master will perform four tasks within the job queue during the Queue Rev
 1.   [Failed Node.js Process](#failed-nodejs-process)
    *   Discover and enable jobs that have failed due to the Node.js process crashing or hanging.
 2.   [Delayed Job Processing](#delayed-job-processing)
-   *   Enable processing of failed jobs delayed for retry.
+   *   Enable processing of delayed jobs or failed jobs waiting for retry.
 3.   [Remove Finished Jobs](#remove-finished-jobs)
    *   Remove `completed`, `cancelled`, or `terminated` jobs from the queue.
 4.   [Update Queue State](#update-queue-state)
