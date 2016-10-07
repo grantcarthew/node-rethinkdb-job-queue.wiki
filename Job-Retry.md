@@ -36,7 +36,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout`
 
-3.   The job fails for some reason. The `dateEnable` value is updated to now plus `retryDelay`.
+3.   The job fails for some reason.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
@@ -56,7 +56,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
-6.   The job fails again for some reason. The `dateEnable` value is updated to now plus `retryDelay` * 2.
+6.   The job fails again for some reason.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
@@ -76,7 +76,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
-9.   The job fails again. What is wrong with this job? The `dateEnable` value is updated to now plus `retryDelay` * 3.
+9.   The job fails again. What is wrong with this job?
 
     -   `status = 'failed'`
     -   `timeout = 300000`
