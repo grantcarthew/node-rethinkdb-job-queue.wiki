@@ -23,6 +23,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 0`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
+    -   `dateEnable = dateCreated`
 
 2.   The job is retrieved from the database setting the `dateEnable` value.
 
@@ -33,15 +34,16 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout`
 
-3.   The job fails for some reason.
+3.   The job fails for some reason. The `dateEnable` value is set to now plus `retryDelay`.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
     -   `retryCount = 1`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
+    -   `dateEnable = now() + 600000`
 
-4.   The job remains inactive within the database until after `dateEnable` or approximately __300000__ milliseconds.
+4.   The job remains inactive within the database until after `dateEnable` or approximately __600000__ milliseconds.
 
 5.   The Queue Master database review is initiated and the job is retrieved from the database for the first retry.
 
@@ -50,7 +52,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 1`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
-    -   `dateEnable = now + timeout + (retryDelay * retryCount)`
+    -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
 6.   The job fails again for some reason.
 
@@ -59,8 +61,9 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 2`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
+    -   `dateEnable = now() + 1200000
 
-7.   The job remains inactive within the database until after `dateEnable` or approximately __900000__ milliseconds.
+7.   The job remains inactive within the database until after `dateEnable` or approximately __1200000__ milliseconds.
 
 8.   The Queue Master database review is initiated and the job is retrieved from the database for the second retry.
 
@@ -69,7 +72,7 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 2`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
-    -   `dateEnable = now + timeout + (retryDelay * retryCount)`
+    -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
 9.   The job fails again. What is wrong with this job?
 
@@ -78,8 +81,9 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryCount = 3`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
+    -   `dateEnable = now() + 1800000`
 
-10.   The job remains inactive within the database until after `dateEnable` or approximately __1500000__ milliseconds.
+10.   The job remains inactive within the database until after `dateEnable` or approximately __1800000__ milliseconds.
 
 11.   The Queue Master database review is initiated and the job is retrieved from the database for the third and final retry.
 
