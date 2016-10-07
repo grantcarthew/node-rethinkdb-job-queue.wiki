@@ -5,7 +5,9 @@ Every job has a property called `dateEnable` which is used to determine if the j
 Currently the formula used to set the `dateEnable` value during the job retrieval process is:
 
 ```js
+
 now() + job.timeout + ( job.retryDelay * job.retryCount )
+
 ```
 
 The plan in the future is to move this to an exponential formula once `RethinkDB` has a `power` function.
@@ -34,14 +36,14 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout`
 
-3.   The job fails for some reason. The `dateEnable` value is set to now plus `retryDelay`.
+3.   The job fails for some reason. The `dateEnable` value is updated to now plus `retryDelay`.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
     -   `retryCount = 1`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
-    -   `dateEnable = now() + 600000`
+    -   `dateEnable = now() + (retryDelay * retryCount)`
 
 4.   The job remains inactive within the database until after `dateEnable` or approximately __600000__ milliseconds.
 
@@ -54,14 +56,14 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
-6.   The job fails again for some reason.
+6.   The job fails again for some reason. The `dateEnable` value is updated to now plus `retryDelay` * 2.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
     -   `retryCount = 2`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
-    -   `dateEnable = now() + 1200000
+    -   `dateEnable = now() + (retryDelay * retryCount)
 
 7.   The job remains inactive within the database until after `dateEnable` or approximately __1200000__ milliseconds.
 
@@ -74,14 +76,14 @@ If we take the job default properties and the [[Queue Master]] default [['master
     -   `retryDelay = 600000`
     -   `dateEnable = now() + timeout + (retryDelay * retryCount)`
 
-9.   The job fails again. What is wrong with this job?
+9.   The job fails again. What is wrong with this job? The `dateEnable` value is updated to now plus `retryDelay` * 3.
 
     -   `status = 'failed'`
     -   `timeout = 300000`
     -   `retryCount = 3`
     -   `retryMax = 3`
     -   `retryDelay = 600000`
-    -   `dateEnable = now() + 1800000`
+    -   `dateEnable = now() + (retryDelay * retryCount)`
 
 10.   The job remains inactive within the database until after `dateEnable` or approximately __1800000__ milliseconds.
 
