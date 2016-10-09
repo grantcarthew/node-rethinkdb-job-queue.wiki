@@ -1,4 +1,4 @@
 ## Documentation Needing Updates
 
-*   Example document showing how to query the tables using the RethinkDB explorer.
-*   [[Queue.createJob]] api change. Need string, object, options overwrite.
+*   [[Job.addLog]] and [[Job.update]] documents need reviewing due to 0.5.0 changes.
+*   [[Queue.process]] needs details about `next(error)` adding `log.data` property.
