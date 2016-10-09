@@ -1,10 +1,22 @@
 ## Method Signature
 
-### `Job.update(message)`
+### `Job.update(data, message, type, status)`
 
-__Parameter:__ `message` _String_
+__Parameter:__ `data` _Object Optional_
 
-*   A message added to the job log entry or a reason for the update.
+*   Data that will be added to the update `log.data` property.
+
+__Parameter:__ `message` _String Optional_
+
+*   String that will be added to the update `log.message` property.
+
+__Parameter:__ `type` _String Optional_
+
+*   String that will be added to the update `log.type` property. Typically `information`, `warning`, or `error`.
+
+__Parameter:__ `status` _String Optional_
+
+*   String that will be added to the update `log.status` property.
 
 __Returns:__ `Promise` => `true`
 
@@ -12,9 +24,13 @@ __Example:__
 
 ```js
 
-job.update('Job data changed').catch(err => console.error(err))
+job.update({ foo: 'bar'}, 'Job data changed', 'warning', 'active').catch(err => console.error(err))
 
 ```
+
+## Warning 
+
+The above signature is correct. The below text has not been update.
 
 ## Description
 
