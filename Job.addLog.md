@@ -1,28 +1,28 @@
 ## Method Signature
 
-### `Job.addLog(log)`
+### `Job.addLog(data, message, type, status)`
 
-__Parameter:__ `log` _Object_
+__Parameter:__ `data` _Object Optional_
 
-*   A `log` object created by calling [[Job.createLog]].
+*   Data that will be added to the `log.data` property.
 
-__Returns:__ `Promise` => `true`
+__Parameter:__ `message` _String Optional_
 
-### `Job.addLog(message)`
+*   String that will be added to the `log.message` property.
 
-__Parameter:__ `message` _String_
+__Parameter:__ `type` _String Optional_
 
-*   A `message` string to log against the job.
+*   String that will be added to the `log.type` property. Typically `information`, `warning`, or `error`.
 
-__Returns:__ `Promise` => `true`
+__Parameter:__ `status` _String Optional_
 
-### `Job.addLog(data)`
-
-__Parameter:__ `data` _Object_
-
-*   A `data` object to log against the job.
+*   String that will be added to the `log.status` property.
 
 __Returns:__ `Promise` => `true`
+
+## Warning 
+
+The above signature is correct. The below text has not been update.
 
 ## Description
 
