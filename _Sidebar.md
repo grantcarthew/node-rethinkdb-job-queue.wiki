@@ -103,7 +103,6 @@
 *   [[Job.setProgress]]
 *   [[Job.update]]
 *   [[Job.getCleanCopy]]
-*   [[Job.createLog]]
 *   [[Job.addLog]]
 
 ## Job Properties
