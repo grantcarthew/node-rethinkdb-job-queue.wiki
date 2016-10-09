@@ -24,7 +24,10 @@ __Example:__
 
 ```js
 
-job.update({ foo: 'bar'}, 'Job data changed', 'warning', 'active').catch(err => console.error(err))
+job.update({ foo: 'bar'},
+  'Job data changed',
+  'warning',
+  'active').catch(err => console.error(err))
 
 ```
 
