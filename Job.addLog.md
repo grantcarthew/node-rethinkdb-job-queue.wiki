@@ -5,30 +5,38 @@
 __Parameter:__ `data` _Object Optional_
 
 *   Data that will be added to the `log.data` property.
+*   __Default:__ An empty object.
 
 __Parameter:__ `message` _String Optional_
 
 *   String that will be added to the `log.message` property.
+*   __Default:__ 'See the data attached to this log entry'
 
 __Parameter:__ `type` _String Optional_
 
 *   String that will be added to the `log.type` property. Typically `information`, `warning`, or `error`.
+*   __Default:__ 'information'
 
 __Parameter:__ `status` _String Optional_
 
 *   String that will be added to the `log.status` property.
+*   __Default:__ The job current status.
 
 __Returns:__ `Promise` => `true`
 
-## Warning 
+__Example:__
 
-The above signature is correct. The below text has not been update.
+```js
+
+job.addLog({ foo: 'bar' }).catch(err => console.error(err))
+
+```
 
 ## Description
 
 During the life cycle of a job the Queue objects will populate job history as log entries. At anytime you can call [[Queue.getJob]] or [[Queue.findJob]] and examine the `Job.log` property.
 
-For any reason at all you may want to add your own log entry to a job in the queue. This is easy to do thanks to both the [[Job.createLog]] and the `Job.addLog` methods on a Job object. Once a log has been added to the job it will exist in the database on the `Job.log` property within an Array of log entries.
+For any reason at all you may want to add your own log entry to a job in the queue. This is easy to do thanks to the `Job.addLog` methods on a Job object. Once a log has been added to the job it will exist in the database on the `Job.log` property within an Array of log entries.
 
 So you can appreciate what a job log looks like, here is the result of calling `Job.getCleanCopy(true)` on a job with some history. This job was taken from the `rethinkdb-job-queue` process [[tests|Testing]].
 
