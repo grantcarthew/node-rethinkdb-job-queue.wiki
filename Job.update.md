@@ -10,7 +10,7 @@ __Parameter:__ `data` _Object Optional_
 __Parameter:__ `message` _String Optional_
 
 *   String that will be added to the update log entry `log.message` property.
-*   __Default:__ 'See the data attached to this log entry'
+*   __Default:__ 'Job updated'
 
 __Parameter:__ `type` _String Optional_
 
@@ -35,13 +35,11 @@ job.update({ foo: 'bar'},
 
 ```
 
-## Warning 
-
-The above signature is correct. The below text has not been update.
-
 ## Description
 
-The `Job.update` method enables you to customise a job any way you like. See the [[Job Editing]] document for more detail.
+The `Job.update` method enables you to customize a job any way you like. See the [[Job Editing]] document for more detail. 
+
+When the `Job.update` method is called a job log entry is added with the details you pass to the `data`, `message`, `type`, and `status` parameters. If you leave these arguments out the defaults will be applied. As a best practice, always add a log message by calling `job.update(null, 'update reason')`.
 
 ## Example
 
