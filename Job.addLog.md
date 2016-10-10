@@ -68,17 +68,17 @@ So you can appreciate what a job log looks like, here is the result of calling `
     } ,
     {
       "data": {
-        "message":  "Job timed out (run time > 1000 sec)" ,
+        "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
-        "stack":  "Error: Job timed out (run time > 1000 sec)
+        "stack":  "Error: Job timed out (run time > 1000 ms)
             at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
             at tryOnTimeout (timers.js:232:11)
             at Timer.listOnTimeout (timers.js:202:5)"
     } ,
       "date": Sun Oct 09 2016 22:57:19 GMT+00:00 ,
       "duration": 1027 ,
-      "errorMessage":  "Job timed out (run time > 1000 sec)" ,
-      "errorStack":  "Error: Job timed out (run time > 1000 sec)
+      "errorMessage":  "Job timed out (run time > 1000 ms)" ,
+      "errorStack":  "Error: Job timed out (run time > 1000 ms)
           at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
           at tryOnTimeout (timers.js:232:11)
           at Timer.listOnTimeout (timers.js:202:5)" ,
@@ -98,17 +98,17 @@ So you can appreciate what a job log looks like, here is the result of calling `
     } ,
     {
       "data": {
-        "message":  "Job timed out (run time > 1000 sec)" ,
+        "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
-        "stack":  "Error: Job timed out (run time > 1000 sec)
+        "stack":  "Error: Job timed out (run time > 1000 ms)
             at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
             at tryOnTimeout (timers.js:232:11)
             at Timer.listOnTimeout (timers.js:202:5)"
     } ,
       "date": Sun Oct 09 2016 22:57:21 GMT+00:00 ,
       "duration": 1036 ,
-      "errorMessage":  "Job timed out (run time > 1000 sec)" ,
-      "errorStack":  "Error: Job timed out (run time > 1000 sec)
+      "errorMessage":  "Job timed out (run time > 1000 ms)" ,
+      "errorStack":  "Error: Job timed out (run time > 1000 ms)
           at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
           at tryOnTimeout (timers.js:232:11)
           at Timer.listOnTimeout (timers.js:202:5)" ,
@@ -128,17 +128,17 @@ So you can appreciate what a job log looks like, here is the result of calling `
     } ,
     {
       "data": {
-        "message":  "Job timed out (run time > 1000 sec)" ,
+        "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
-        "stack":  "Error: Job timed out (run time > 1000 sec)
+        "stack":  "Error: Job timed out (run time > 1000 ms)
             at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
             at tryOnTimeout (timers.js:232:11)
             at Timer.listOnTimeout (timers.js:202:5)"
     } ,
       "date": Sun Oct 09 2016 22:57:25 GMT+00:00 ,
       "duration": 1074 ,
-      "errorMessage":  "Job timed out (run time > 1000 sec)" ,
-      "errorStack":  "Error: Job timed out (run time > 1000 sec)
+      "errorMessage":  "Job timed out (run time > 1000 ms)" ,
+      "errorStack":  "Error: Job timed out (run time > 1000 ms)
           at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
           at tryOnTimeout (timers.js:232:11)
           at Timer.listOnTimeout (timers.js:202:5)" ,
@@ -158,17 +158,17 @@ So you can appreciate what a job log looks like, here is the result of calling `
     } ,
     {
       "data": {
-        "message":  "Job timed out (run time > 1000 sec)" ,
+        "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
-        "stack":  "Error: Job timed out (run time > 1000 sec)
+        "stack":  "Error: Job timed out (run time > 1000 ms)
             at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
             at tryOnTimeout (timers.js:232:11)
             at Timer.listOnTimeout (timers.js:202:5)"
     } ,
       "date": Sun Oct 09 2016 22:57:30 GMT+00:00 ,
       "duration": 1030 ,
-      "errorMessage":  "Job timed out (run time > 1000 sec)" ,
-      "errorStack":  "Error: Job timed out (run time > 1000 sec)
+      "errorMessage":  "Job timed out (run time > 1000 ms)" ,
+      "errorStack":  "Error: Job timed out (run time > 1000 ms)
           at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
           at tryOnTimeout (timers.js:232:11)
           at Timer.listOnTimeout (timers.js:202:5)" ,
