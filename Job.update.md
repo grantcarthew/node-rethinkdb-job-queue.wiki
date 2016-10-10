@@ -4,19 +4,20 @@
 
 __Parameter:__ `data` _Object Optional_
 
-*   Data that will be added to the update `log.data` property.
+*   Data that will be added to the update log entry `log.data` property.
+*   __Default:__ An empty object.
 
 __Parameter:__ `message` _String Optional_
 
-*   String that will be added to the update `log.message` property.
+*   String that will be added to the update log entry `log.message` property.
 
 __Parameter:__ `type` _String Optional_
 
-*   String that will be added to the update `log.type` property. Typically `information`, `warning`, or `error`.
+*   String that will be added to the update log entry `log.type` property. Typically `information`, `warning`, or `error`.
 
 __Parameter:__ `status` _String Optional_
 
-*   String that will be added to the update `log.status` property.
+*   String that will be added to the update log entry `log.status` property.
 
 __Returns:__ `Promise` => `true`
 
