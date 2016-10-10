@@ -28,7 +28,7 @@ __Example:__
 
 ```js
 
-job.update({ foo: 'bar'},
+job.addLog({ foo: 'bar'},
   'Job data changed',
   'warning',
   'active').catch(err => console.error(err))
