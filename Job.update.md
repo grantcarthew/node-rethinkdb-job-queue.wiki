@@ -10,14 +10,17 @@ __Parameter:__ `data` _Object Optional_
 __Parameter:__ `message` _String Optional_
 
 *   String that will be added to the update log entry `log.message` property.
+*   __Default:__ 'See the data attached to this log entry'
 
 __Parameter:__ `type` _String Optional_
 
 *   String that will be added to the update log entry `log.type` property. Typically `information`, `warning`, or `error`.
+*   __Default:__ `information`
 
 __Parameter:__ `status` _String Optional_
 
 *   String that will be added to the update log entry `log.status` property.
+*   __Default:__ The job current status.
 
 __Returns:__ `Promise` => `true`
 
