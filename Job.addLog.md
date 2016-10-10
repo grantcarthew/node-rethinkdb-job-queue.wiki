@@ -195,7 +195,7 @@ So you can appreciate what a job log looks like, here is the result of calling `
 
 ## Example
 
-The following is a complete example of creating a job, adding it to the queue, creating a log, adding the log to the job, and getting the job from the database. This example does not include processing jobs with [[Queue.process]].
+The following is a complete example of creating a job, adding it to the queue, adding a custom log to the job, and getting the job from the database. This example does not include processing jobs with [[Queue.process]].
 
 ```js
 
