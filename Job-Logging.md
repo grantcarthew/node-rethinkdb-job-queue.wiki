@@ -12,6 +12,14 @@ The following is a list of job events that will cause `rethinkdb-job-queue` to a
 *   Job cancelled by user.
 *   Job completed processing.
 
+In the above list only Cancelled and Failed jobs give the user some control over the information that is added to the log entry.
+
+When you call `next(error)` in your [[Queue.process]] handler function the error details will be logged. Specifically the Error object will be serialized to the `log.data` property. Also the `error.message` and `error.stack` properties will be logged to the `log.errorMessage` and `log.errorStack` respectively.
+
+If you cancel a job calling `next(error)` and populate the `error.cancelJob` property, the value you assign to `error.cancelJob` will be logged under `log.message`.
+
+See the [[Queue.process]] document for more detail.
+
 ### Manual Logging
 
 If you wish to you may add a log entry against a job by using [[Job.addLog]].
