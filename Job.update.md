@@ -57,7 +57,7 @@ return q.addJob(job).then(() => {
   return q.getJob(job)
 }).then((jobs) => {
   jobs[0].data = 'bar'
-  return jobs[0].update('Changed foo to bar')
+  return jobs[0].update(null, 'Changed foo to bar')
 }).catch(err => console.error(err))
 
 ```
