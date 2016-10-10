@@ -34,7 +34,7 @@ Following is a breakdown of all of the job properties and a brief description of
 *   `dateFinished`: Records the date when a job [[completes, fails, gets cancelled, or is terminated|Job Status]].
 *   `dateStarted`: The date the [[job processing|Queue.process]] was last started. It may be a retry start date.
 *   `id`: The document id within the RethinkDB database.
-*   `log`: An array of log entries created from within the Queue object or by using [[Job.createLog]] and [[Job.addLog]].
+*   `log`: An array of log entries created from within the Queue object or by using [[Job.addLog]].
 *   `priority`: A [[number|Job Options#job-priority-option]] representing the processing order of the jobs.
 *   `progress`: The user reported progress for the job. Updated with [[Job.setProgress]].
 *   `queueId`: A [[string representing the Queue object|Queue.id]] that last updated the job in the database.

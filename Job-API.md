@@ -4,7 +4,7 @@ There are two main public objects within `rethinkdb-job-queue` being the Queue o
 
 The Queue object is your main interface. You use the Queue to create Job objects and also to add the Job objects to the job queue. The Queue is also used to process your jobs.
 
-Job objects are stored in the RethinkDB database and contain the details or data required for your job processing. 
+Job objects are stored in the RethinkDB database and contain the details or data required for your job processing.
 
 Note: Although the properties below do not indicate __[Read Only]__, do not change them without first looking at the documentation. They have not been made as getters or setters to facilitate serialization.
 
@@ -18,7 +18,6 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
 | [[Job.update]]               | Method   | Updates the jobs properties                            |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
-| [[Job.createLog]]            | Method   | Creates a log object                                   |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
 | [[Job.id]]                   | Property | The UUID for the job                                   |
 | [[Job.priority]]             | Property | Priority value for the job                             |
@@ -34,4 +33,3 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.dateStarted]]          | Property | Date the job processing started                        |
 | [[Job.dateFinished]]         | Property | Date the job processing finished                       |
 | [[Job.queueId]]              | Property | Queue id that last updated the job                     |
-

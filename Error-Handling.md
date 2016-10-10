@@ -12,7 +12,6 @@ The following list of object methods do not return a Promise.
 
 *   [[Queue.createJob]]
 *   [[Job.getCleanCopy]]
-*   [[Job.createLog]]
 
 All other Queue and Job object methods will return a Promise.
 
