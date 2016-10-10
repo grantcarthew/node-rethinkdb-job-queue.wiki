@@ -38,6 +38,8 @@ During the life cycle of a job the Queue objects will populate job history as lo
 
 For any reason at all you may want to add your own log entry to a job in the queue. This is easy to do thanks to the `Job.addLog` method on a Job object. Once a log has been added to the job it will exist in the database on the `Job.log` property within an Array of log entries.
 
+_Note: `Job.addLog` will commit the log entry to the queue database at the time you call the method. Ensure you catch any errors._
+
 So you can appreciate what a job log looks like, here is the result of calling `Job.getCleanCopy(true)` on a job with some history. This job was taken from the `rethinkdb-job-queue` process [[tests|Testing]].
 
 ```js
@@ -191,43 +193,6 @@ So you can appreciate what a job log looks like, here is the result of calling `
 
 ```
 
-## Should I add a `Log`, `string`, or `data`?
-
-#### `Log` Object
-
-The preferred method for adding a complex log entry to a job would be to first call [[Job.createLog]] to obtain a `Log` object, populate the object with extra information, then commit the log to the database by calling `Job.addLog`.
-
-```js
-
-let log = job.createLog() // createLog has some parameters not shown here
-log.message = 'This is your log message'
-// Add any other properties you want to the log
-log.jobState = { // Some complex object }
-
-job.addLog(log).catch(err => console.log(err))
-
-```
-
-#### `String` Message
-
-If you only need to log a quick message against the job, simply call `Job.addLog` passing in a message string. The message will be attached to the `log.message` property of the log entry.
-
-```js
-
-job.addLog('This is your log message').catch(err => console.log(err))
-
-```
-
-#### `Data` Object
-
-Finally, you can add a complex object by passing it to the `addLog` method. The object will be attached to the `log.data` property of the log entry.
-
-```js
-
-job.addLog({ // Some complex object }).catch(err => console.log(err))
-
-```
-
 ## Example
 
 The following is a complete example of creating a job, adding it to the queue, creating a log, adding the log to the job, and getting the job from the database. This example does not include processing jobs with [[Queue.process]].
@@ -241,10 +206,7 @@ let job = q.createJob({ content: 'some job data' })
 q.addJob(job).then((savedJobs) => {
   sJob = savedJobs[0]
 
-  const newLog = sJob.createLog('log history message')
-  newLog.extraInformation = 'Something you want to add'
-
-  return sJob.addLog(newLog)
+  return sJob.addLog({ info: 'Something you want to add' }, 'log history message')
 }).then(() => {
   // The in memory job will have the new log
   // No need to call getJob
@@ -256,7 +218,7 @@ q.addJob(job).then((savedJobs) => {
   // One log for being added to the queue and
   // one custom log entry.
 
-  // oJob.log[1].extraInformation === 'Something you want to add'
+  // oJob.log[1].data.info === 'Something you want to add'
 
 }).catch(err => console.error(err))
 
