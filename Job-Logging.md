@@ -4,7 +4,7 @@ To help with tracking job changes and job process debugging, `rethinkdb-job-queu
 
 ### Automatic Logging
 
-The following is a list of job events that will cause `rethinkdb-job-queue` to add a log entry against a job.
+The following is a list of job events that will cause `rethinkdb-job-queue` to add a log entry against a job:
 
 *   Job added to the queue.
 *   Job retrieved for processing.
