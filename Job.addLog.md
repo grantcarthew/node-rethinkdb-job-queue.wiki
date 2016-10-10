@@ -223,3 +223,9 @@ q.addJob(job).then((savedJobs) => {
 }).catch(err => console.error(err))
 
 ```
+
+## Related Documents
+
+*   [[Job Logging]]: Describes the different log entries you will see against a job.
+*   [[Job.update]]: Method to change any job values.
+ 
