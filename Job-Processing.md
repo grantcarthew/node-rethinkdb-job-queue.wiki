@@ -8,10 +8,17 @@ This handler function should look something like this:
 
 const worldPeace = require('world-peace')
 
-function myJobProcessor (job, next, onCancel) {
+function saveTheWorld (job, next, onCancel) {
 
   // job will hold the values you need to process the job.
   worldPeace.addSuperHero(job.hero)
+
+  // onCancel will be called by the Queue object if the job
+  // is cancelled in the queue.
+  onCancel(job, () => {
+    // Gracefully cancel your job.
+    return worldPeace.cancel()
+  })
 
   worldPeace.process().then((success) => {
     // If the job processing succeeds, call next with the results.
@@ -24,3 +31,31 @@ function myJobProcessor (job, next, onCancel) {
 }
 
 ```
+
+To make use of the above handler function you need to add it to the Queue object as follows:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+q.process(saveTheWorld)
+
+```
+
+Now the Queue object is ready to process jobs. Simply add a job to the queue:
+
+```js
+
+let job = q.createJob({ hero: 'SpiderMan' })
+q.addJob(job).catch(err => console.error(err))
+
+```
+
+## Related Documents
+
+*   [[Tutorial]]
+*   [[Queue.process]]
+*   [[Queue.createJob]]
+*   [[Queue.addJob]]
+*   [[Queue.cancelJob]]
