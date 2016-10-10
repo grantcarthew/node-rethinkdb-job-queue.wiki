@@ -18,40 +18,46 @@ To start with, here is a JSON object representing a cancelled job.
 ```js
 
 {
-  q: [Object],
-  data: 'foo',
-  dateCreated: 2016-09-19T03:07:44.394Z,
-  dateEnable: 2016-09-19T03:12:44.451Z,
-  dateFinished: 2016-09-19T03:07:44.469Z,
-  dateStarted: 2016-09-19T03:07:44.451Z,
-  id: '5127d082-fe7e-4e88-b1de-7093029695c3',
-  log:
-   [ { date: 2016-09-19T03:07:44.421Z,
-       message: 'Job added to the queue',
-       queueId: 'WebDev::rjqJobQueueTestJobs:1942:ebc89e54-f7d3-40a1-952a-3bb152d154ce',
-       retryCount: 0,
-       status: 'waiting',
-       type: 'information' },
-     { date: 2016-09-19T03:07:44.451Z,
-       message: 'Job retrieved and active',
-       queueId: 'WebDev::rjqJobQueueTestJobs:1942:ebc89e54-f7d3-40a1-952a-3bb152d154ce',
-       retryCount: 0,
-       status: 'active',
-       type: 'information' },
-     { date: 2016-09-19T03:07:44.470Z,
-       message: 'The quick brown fox jumped over the lazy dog',
-       queueId: 'WebDev::rjqJobQueueTestJobs:1942:ebc89e54-f7d3-40a1-952a-3bb152d154ce',
-       retryCount: 0,
-       status: 'cancelled',
-       type: 'information' } ],
-  priority: 'normal',
-  progress: 0,
-  queueId: 'WebDev::rjqJobQueueTestJobs:1942:ebc89e54-f7d3-40a1-952a-3bb152d154ce',
-  retryCount: 0,
-  retryDelay: 600000,
-  retryMax: 3,
-  status: 'cancelled',
-  timeout: 300000
+  "dateCreated": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+  "dateEnable": Sun Oct 09 2016 23:02:37 GMT+00:00 ,
+  "dateFinished": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+  "dateStarted": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+  "id":  "7b4d91c2-6489-4713-b52b-69ce7f61d7e1" ,
+  "log": [
+    {
+      "data": null ,
+      "date": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+      "message":  "Job added to the queue" ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "retryCount": 0 ,
+      "status":  "waiting" ,
+      "type":  "information"
+    } ,
+    {
+      "date": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+      "message":  "Job retrieved and active" ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "retryCount": 0 ,
+      "status":  "active" ,
+      "type":  "information"
+    } ,
+    {
+      "date": Sun Oct 09 2016 22:57:37 GMT+00:00 ,
+      "message":  "The quick brown fox jumped over the lazy dog" ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "retryCount": 0 ,
+      "status":  "cancelled" ,
+      "type":  "information"
+    }
+  ] ,
+  "priority": 40 ,
+  "progress": 0 ,
+  "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+  "retryCount": 0 ,
+  "retryDelay": 600000 ,
+  "retryMax": 3 ,
+  "status":  "cancelled" ,
+  "timeout": 300000
 }
 
 ```
