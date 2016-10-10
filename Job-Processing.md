@@ -47,10 +47,12 @@ Now the Queue object is ready to process jobs. Simply add a job to the queue:
 
 ```js
 
-let job = q.createJob({ hero: 'SpiderMan' })
+let job = q.createJob({ hero: 'Spider-Man' })
 q.addJob(job).catch(err => console.error(err))
 
 ```
+
+The Queue object will now retrieve the job from the database and process it. If all goes well there will be world peace.
 
 ## Related Documents
 
