@@ -1,6 +1,6 @@
 ## Description
 
-To help track job changes and job process debugging, `rethinkdb-job-queue` logs major state changes against jobs in the queue database. These log entries are either automatically added or can be manually added. 
+To help with tracking job changes and job process debugging, `rethinkdb-job-queue` logs major state changes against jobs in the queue database. These log entries are either automatically added or can be manually added. 
 
 ### Automatic Logging
 
