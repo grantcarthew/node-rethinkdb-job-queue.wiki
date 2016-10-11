@@ -16,7 +16,7 @@ job.update().catch(err => console.error(err))
 
 The `Job.update` method enables you to customize a job any way you like. See the [[Job Editing]] document for more detail. 
 
-When the `Job.update` method is called a job log entry is added with the details you pass to the `data`, `message`, `type`, and `status` parameters. If you leave these arguments out the defaults will be applied. As a best practice, always add a log message by calling `job.update(null, 'update reason')`.
+When the `Job.update` method is called a job log entry is added automatically. The `log.data` property contains a copy of the old job data excluding the `Job.log` property.
 
 ## Example
 
@@ -34,7 +34,7 @@ return q.addJob(job).then(() => {
   return q.getJob(job)
 }).then((jobs) => {
   jobs[0].data = 'bar'
-  return jobs[0].update(null, 'Changed foo to bar')
+  return jobs[0].update()
 }).catch(err => console.error(err))
 
 ```
