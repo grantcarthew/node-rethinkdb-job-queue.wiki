@@ -110,7 +110,7 @@ const q = new Queue()
 
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   savedJobs[0].data = 'bar'
-  return savedJobs[0].update(null, 'Job data updated')
+  return savedJobs[0].update()
 }).catch(err => console.error(err))
 
 ```
@@ -132,7 +132,7 @@ const q = new Queue()
 
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   delete savedJobs[0].secret
-  return savedJobs[0].update(null, 'Job secret removed')
+  return savedJobs[0].update()
 }).catch(err => console.error(err))
 
 ```
@@ -154,7 +154,7 @@ const q = new Queue()
 
 q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   delete savedJobs[0].status = 'disabled'
-  return savedJobs[0].update(null, 'Job disabled')
+  return savedJobs[0].update()
 }).catch(err => console.error(err))
 
 ```
