@@ -2,6 +2,8 @@
 
 This `FAQ` document will grow as more questions come in.
 
+*   [How do I process multi-state complex jobs?](#how-do-i-process-multi-state-complex-jobs)
+
 ## How do I process multi-state complex jobs?
 
 Like many modules on the [NPM registry](https://www.npmjs.com/), `rethinkdb-job-queue` is a building block that you use within your application. Its primary function is to reliably process jobs in a distributed application framework. It can be used on a single server very successfully though.
