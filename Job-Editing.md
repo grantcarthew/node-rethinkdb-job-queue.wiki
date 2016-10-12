@@ -86,7 +86,7 @@ q.getJob('5127d082-fe7e-4e88-b1de-7093029695c3').then((savedJobs) => {
   savedJobs[0].status = 'waiting'
   savedJobs[0].retryCount = 0
   savedJobs[0].dateEnable = new Date()
-  return savedJobs[0].update(null, 'Job reanimated')
+  return savedJobs[0].update()
 }).catch(err => console.error(err))
 
 ```
