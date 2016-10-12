@@ -1,6 +1,7 @@
-[[Home]]
+## Main
 
-[[FAQ]]
+*   [[Home]]
+*   [[FAQ]]
 
 ## How It Works
 
