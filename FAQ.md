@@ -22,12 +22,13 @@ The application logic would go something like this;
 
 1.   User registers on your web application.
 2.   Your application saves the registration to your application database (not the job queue).
-3.   In the same code that you save the registration to your database, initiate a job within the `ActivationEmail` queue to send an account activation email.
-4.   At the completion of the `ActivationEmail` queue job, update the registration in your application database.
+3.   In the same code that you save the registration to your database, initiate a job within the `ActivationEmail` queue to send an account activation email. Use database transactions for reliability.
+4.   At the completion of the `ActivationEmail` queue job, update the registration state in your application database.
 5.   Wait for the user to click the activation link.
-6.   After the user activates the new account, update your registration in your application database.
-7.   In the same code that you update the registration, initiate a job within the `SPRegistration` queue to register the new account with the third party service.
-8.   After the job completes, update your registration to a completed state in your application database.
-Possibly as a last task, initiate a job in Q3 to send a congratulations email or something similar.
-In the steps above, the state of the high level task is managed in your application database, not in the job queue.
+6.   After the user activates the new account, update the registration state in your application database.
+7.   In the same code that you update the registration state, initiate a job within the `SPRegistration` queue to register the new account with the third party service. Again, use database transactions for reliability.
+8.   At the completion of the `SPRegistration` queue job, update the registration state in your application database.
+9.   In the same code that you update the registration state, initiate a job within the `ConfirmationEmail` queue to send a congratulations or confirmation email to the new user.
+10.   At the completion of the `ConfirmationEmail` queue job, update the registration state to completed in your application database.
+
 
