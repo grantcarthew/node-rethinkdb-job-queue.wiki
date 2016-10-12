@@ -33,4 +33,4 @@ The application logic would go something like this;
 9.   In the same code that you update the registration state, initiate a job within the `ConfirmationEmail` queue to send a congratulations or confirmation email to the new user.
 10.   At the completion of the `ConfirmationEmail` queue job, update the registration state to completed in your application database.
 
-
+Please see the [[Tutorial]], [[Queue Constructor]], [[Queue PubSub]], [[Job Processing]], and [[Queue.process]] documents for more detail.
