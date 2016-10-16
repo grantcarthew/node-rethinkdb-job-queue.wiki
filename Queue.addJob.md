@@ -31,7 +31,7 @@ At this point in time, the Job is not in the Queue and will not be processed. Ca
 
 To reduce database touch points the `createJob` Queue method only creates Job objects locally. If you do not add the Job objects to the Queue by calling `addJob` they will never be saved into the backing database and will never be processed.
 
-This allows you to create multiple jobs, many millions of Job object, without causing inserts into the database. Once you have configured the multiple jobs with the job data, simply add all the jobs to the Queue at once. By passing an array of jobs to `Queue.addJob(jobs)` they will all be saved to the database with one insert.
+This allows you to create large numbers of jobs without causing inserts into the database. Once you have configured the multiple jobs with the job data, simply add all the jobs to the Queue at once. By passing an array of jobs to `Queue.addJob(jobs)` they will all be saved to the database with one insert.
 
 ## Examples
 
