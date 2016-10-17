@@ -2,6 +2,7 @@
 
 *   [[Home]]
 *   [[FAQ]]
+*   [[Change Log]]
 
 ## How It Works
 
@@ -29,7 +30,6 @@
 
 *   [[Debugging]]
 *   [[Testing]]
-*   [Change Log](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/CHANGELOG.md)
 
 ## API
 
