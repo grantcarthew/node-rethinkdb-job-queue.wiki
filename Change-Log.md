@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## vNext
+
+*   Added [[Job.getLastLog]] method.
+*   Renamed the `job-add-log` module to `job-log`.
+
 ## v1.0.1 / 2016-10-17
 
 *   Fixed `removeFinishedJobs = false` bug.
