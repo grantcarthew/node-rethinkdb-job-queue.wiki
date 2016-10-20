@@ -1,6 +1,6 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext
+## vNext (currently in master)
 
 *   Added [[Job.getLastLog]] method.
 *   Renamed the `job-add-log` module to `job-log`.
