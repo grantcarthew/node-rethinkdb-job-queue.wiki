@@ -75,7 +75,7 @@ Just for information purposes the `next()` Promise resolves to the total number 
 
 #### Completed Job
 
-If the job processing completed successfully, simply call `next()` and pass in the job result as the only argument for logging purposes. The job result will be added as a [[log|Job.log]] entry for the job. It can be anything to want to log against the job including complex objects.
+If the your job processing completed successfully you need to call the `next()` function to inform the queue. When you call the `next()` function you can pass in the job result data or message, however there is no need to. The string or object you pass into the `next(result)` call is used for logging purposes. The job result will be added as extra data for the completed [[log|Job.log]] entry for the job.
 
 ```js
 
