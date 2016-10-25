@@ -4,7 +4,7 @@
 
 `Nothing new.... yet!`
 
-## v1.0.2 / 2016-10-25
+## v1.1.0 / 2016-10-25
 
 *   Added [[Job.getLastLog]] method.
 *   Renamed the `job-add-log` module to `job-log`.
