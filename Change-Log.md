@@ -8,6 +8,10 @@
 
 *   Readme updated to point to the [[installation document|Installation]].
 
+## v1.1.1 / 2016-10-26
+
+*   Added Babel Pollyfill warning to README document.
+
 ## v1.1.0 / 2016-10-25
 
 *   Added [[Job.getLastLog]] method.
