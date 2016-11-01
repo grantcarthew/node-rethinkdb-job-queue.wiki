@@ -34,7 +34,7 @@ Follow the instructions on the [RethinkDB](https://www.rethinkdb.com/) website t
 
 ## Installation
 
-Once the minimum requirements you can install `rethinkdb-job-queue`. Simply run the [Node Package Manager](https://www.npmjs.com/) command below. You should the `npm` command installed as part of the Node.js installation.
+Once the minimum requirements have been met you can install the `rethinkdb-job-queue` package. Simply run the [Node Package Manager](https://www.npmjs.com/) command below. You should the `npm` command installed as part of the Node.js installation.
 
 ```sh
 
