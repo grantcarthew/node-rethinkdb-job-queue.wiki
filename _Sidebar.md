@@ -1,6 +1,7 @@
 ## Main
 
 *   [[Home]]
+*   [[Installation]]
 *   [[FAQ]]
 *   [[Change Log]]
 
