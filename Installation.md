@@ -5,8 +5,8 @@ Before you can install `rethinkdb-job-queue` you need to meet the minimum requir
 ## Requirements
 
 There are two requirements to use the `rethinkdb-job-queue` package:
-*   Node.js
-*   RethinkDB
+*   [Node.js](#nodejs)
+*   [RethinkDB](#rethinkdb)
 
 ## Node.js
 
