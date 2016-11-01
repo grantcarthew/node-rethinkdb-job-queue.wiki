@@ -110,6 +110,7 @@
 *   [[Job.update]]
 *   [[Job.getCleanCopy]]
 *   [[Job.addLog]]
+*   [[Job.getLastLog]]
 
 ## Job Properties
 
