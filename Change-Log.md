@@ -4,6 +4,10 @@
 
 `Nothing new.... yet!`
 
+## v1.1.2 / 2016-11-01
+
+*   Readme updated to point to the [[installation document|Installation]].
+
 ## v1.1.0 / 2016-10-25
 
 *   Added [[Job.getLastLog]] method.
