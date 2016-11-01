@@ -19,6 +19,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.update]]               | Method   | Updates the jobs properties                            |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
+| [[Job.getLastLog]]           | Method   | Retrieves the latest or last log entry                 |
 | [[Job.id]]                   | Property | The UUID for the job                                   |
 | [[Job.priority]]             | Property | Priority value for the job                             |
 | [[Job.timeout]]              | Property | The processing timeout value for the job               |
