@@ -28,7 +28,7 @@ The table below lists the supported Node.js versions as of 2016-11-01. Support f
 | v5             | Requires Pollyfill or Switches |
 | v6 and Above   | Fully Supported                |
 
-## RethinkDB Database instance
+## RethinkDB
 
 Follow the instructions on the [RethinkDB](https://www.rethinkdb.com/) website to install the database instance.
 
