@@ -9,7 +9,7 @@ Find all the details you need about the job queue in this wiki.
 
 See the menu on your right for links to the documents.
 
-__Warning:__ Some documents may need updating. See the documentation [[WORKLOG]] for more detail.
+__Warning:__ Some documents may need creating or updating. See the documentation [[WORKLOG]] for more detail.
 
 ## What is a job queue?
 
