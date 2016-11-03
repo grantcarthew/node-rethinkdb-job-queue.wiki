@@ -3,6 +3,7 @@
 ## vNext (v2.0.0 currently in master)
 
 *   Renamed `Job.setProgress` to `Job.updateProgress`.
+*   Error event signature updated to include [[Queue.id]].
 
 ## v1.1.2 / 2016-11-01
 
