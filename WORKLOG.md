@@ -8,3 +8,4 @@ Last Updated: 2016-11-03
 Changes required when v2.0.0 is published:
 
 *   Rename `Job.setProgress` to `Job.updateProgress`.
+*   [[Event.error]] needs to include [[Queue.id]] in its signature.
