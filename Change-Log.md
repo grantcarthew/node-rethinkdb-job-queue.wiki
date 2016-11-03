@@ -1,8 +1,8 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext (currently in master)
+## vNext (v2.0.0 currently in master)
 
-`Nothing new.... yet!`
+*   Renamed `Job.setProgress` to `Job.updateProgress`.
 
 ## v1.1.2 / 2016-11-01
 
