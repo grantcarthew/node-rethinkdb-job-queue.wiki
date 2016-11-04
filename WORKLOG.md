@@ -9,3 +9,5 @@ Changes required when v2.0.0 is published:
 
 *   Rename `Job.setProgress` to `Job.updateProgress`.
 *   [[Event.error]] needs to include [[Queue.id]] in its signature.
+*   [[Queue.reanimateJob]] needs to be created.
+*   [[Event.reanimated]] needs to be created.
