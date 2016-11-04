@@ -4,6 +4,8 @@
 
 *   Renamed `Job.setProgress` to `Job.updateProgress`.
 *   Error event signature updated to include [[Queue.id]].
+*   Added [[Queue.reanimateJob]] method.
+*   Added [[Event.reanimated]] event.
 
 ## v1.1.2 / 2016-11-01
 
