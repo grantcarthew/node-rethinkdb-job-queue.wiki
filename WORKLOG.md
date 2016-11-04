@@ -11,3 +11,4 @@ Changes required when v2.0.0 is published:
 *   [[Event.error]] needs to include [[Queue.id]] in its signature.
 *   [[Queue.reanimateJob]] needs to be created.
 *   [[Event.reanimated]] needs to be created.
+*   Review number of tests for Readme.
