@@ -22,7 +22,7 @@ This method call should be use with caution. When you call `Queue.drop` the Queu
 
 > There is no function within `rethinkdb-job-queue` that can drop the database.
 
-There is no recovery from this unless you have a backup of your RethinDB database.
+There is no recovery from this unless you have a backup of your RethinkDB database.
 
 As a best practice, never call your queue the same name as another table within the database. See the [[Queue Options]] document for more detail.
 
