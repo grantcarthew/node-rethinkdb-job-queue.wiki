@@ -13,3 +13,4 @@ Changes required when v2.0.0 is published:
 *   [[Event.reanimated]] needs to be created.
 *   Review number of tests for Readme.
 *   [[Event.completed]] signature change to include `isRepeating`.
+*   Document `duration` and `repeatCount` on completed job logs.
