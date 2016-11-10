@@ -11,6 +11,7 @@
 *   Updated [[Event.reviewed]] signature to include the [[Queue.id]] and reviewed object.
 *   Updated [[Event.added]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[Event.active]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[Event.processing]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[Event.completed]] signature to include the [[Queue.id]], [[Job.id]], and isRepeating.
 *   Updated [[Event.failed]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[Event.terminated]] signature to include the [[Queue.id]] and [[Job.id]].
