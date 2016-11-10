@@ -14,3 +14,4 @@ Changes required when v2.0.0 is published:
 *   Review number of tests for Readme.
 *   [[Event.completed]] signature change to include `isRepeating`.
 *   Document `duration` and `repeatCount` on completed job logs.
+*   [[Event.reset]] signature change to include `Queue.id` and `totalReset`.
