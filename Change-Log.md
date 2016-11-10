@@ -6,11 +6,20 @@
 *   Error event signature updated to include [[Queue.id]].
 *   Added [[Queue.reanimateJob]] method.
 *   Added [[Event.reanimated]] event.
+*   Updated [[Event.error]] signature to include the [[Queue.id]] first then the error.
 *   Updated [[Event.reset]] signature to include the [[Queue.id]] and totalRemoved.
 *   Updated [[Event.reviewed]] signature to include the [[Queue.id]] and reviewed object.
 *   Updated [[Event.added]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[Event.active]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[Event.completed]] signature to include the [[Queue.id]], [[Job.id]], and isRepeating.
+*   Updated [[Event.failed]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[Event.terminated]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[Event.cancelled]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[Event.log]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[Event.progress]] signature to include the [[Queue.id]], [[Job.id]], and percent.
+*   Updated [[Event.updated]] signature to include the [[Queue.id]] and [[Job.id]].
+*   Updated [[pausing|Event.pausing]], [[paused|Event.paused]], and [[resumed|Event.resumed]] signature order to [[Queue.id]] and global.
+
 
 ## v1.1.2 / 2016-11-01
 
