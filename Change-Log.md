@@ -6,6 +6,7 @@
 *   Error event signature updated to include [[Queue.id]].
 *   Added [[Queue.reanimateJob]] method.
 *   Added [[Event.reanimated]] event.
+*   Changed [[Event.reset]] signature to support both the [[Queue.id]] and totalRemoved.
 
 ## v1.1.2 / 2016-11-01
 
