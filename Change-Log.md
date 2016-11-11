@@ -20,7 +20,7 @@
 *   Updated [[Event.progress]] signature to include the [[Queue.id]], [[Job.id]], and percent.
 *   Updated [[Event.updated]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[pausing|Event.pausing]], [[paused|Event.paused]], and [[resumed|Event.resumed]] signature order to [[Queue.id]] and global.
-
+*   Fixed removing event listeners when [[Queue.stop]] is called.
 
 ## v1.1.2 / 2016-11-01
 
