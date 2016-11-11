@@ -18,7 +18,7 @@ q.stop().then(() => {
 
 ## Description
 
-The `Queue.stop` method call is very different to [[Queue.pause]]. If a Queue object is paused, you can [[resume|Queue.resume]] is easily.
+The `Queue.stop` method call is very different to [[Queue.pause]]. If a Queue object is paused, you can [[resume|Queue.resume]] it easily.
 
 When you call `Queue.stop` the Queue object is detached from the database. The RethinkDBDash driver connection pool is drained and the Queue object, for all intents and purposes, is dead.
 
