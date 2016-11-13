@@ -20,6 +20,7 @@
 *   Updated [[Event.updated]] signature to include the [[Queue.id]] and [[Job.id]].
 *   Updated [[pausing|Event.pausing]], [[paused|Event.paused]], and [[resumed|Event.resumed]] signature order to [[Queue.id]] and global.
 *   Fixed removing event listeners when [[Queue.stop]] is called.
+*   Improved [[Queue.summary]] query performance by adding a `status` index.
 
 ## v1.1.2 / 2016-11-01
 
