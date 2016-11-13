@@ -3,7 +3,6 @@
 ## vNext (v2.0.0 currently in master)
 
 *   Renamed `Job.setProgress` to `Job.updateProgress`.
-*   Error event signature updated to include [[Queue.id]].
 *   Added [[Queue.reanimateJob]] method.
 *   Added [[Event.reanimated]] event.
 *   Updated [[Event.error]] signature to include the [[Queue.id]] first then the error.
