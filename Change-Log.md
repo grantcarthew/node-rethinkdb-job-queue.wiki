@@ -21,6 +21,8 @@
 *   Updated [[pausing|Event.pausing]], [[paused|Event.paused]], and [[resumed|Event.resumed]] signature order to [[Queue.id]] and global.
 *   Fixed removing event listeners when [[Queue.stop]] is called.
 *   Improved [[Queue.summary]] query performance by adding a `status` index.
+*   Migrated tests from [tape](https://github.com/tapjs/node-tap) to [tap](https://www.npmjs.com/package/tap).
+*   Added [Istanbul](https://www.npmjs.com/package/istanbul) including a [code coverage report](https://cdn.rawgit.com/grantcarthew/node-rethinkdb-job-queue/master/coverage/lcov-report/index.html).
 
 ## v1.1.2 / 2016-11-01
 
