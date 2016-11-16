@@ -6,12 +6,13 @@ The best source of information about the scripts is to review the `scripts` sect
 
 To use the below commands from the command line, change directory into the location you have `rethinkdb-job-queue` installed and type the command.
 
-| Command Line       | Description                                                   |
-|--------------------|---------------------------------------------------------------|
-| `npm test`         | Integration tests                                             |
-| `npm run tv`       | Integration tests with verbose output                         |
-| `npm run tc`       | Single integration test eg: `npm run tc jobOptions`           |
-| `npm run lint`     | [JavaScript Standard Style](http://standardjs.com/) linting   |
+| Command Line       | Description                                                                         |
+|--------------------|-------------------------------------------------------------------------------------|
+| `npm test`         | Integration tests                                                                   |
+| `npm run tv`       | Integration tests with verbose output                                               |
+| `npm run tc`       | Single integration test eg: `npm run tc jobOptions`                                 |
+| `npm run tcd`      | Single integration test with debug eg: `npm run tcd jobOptions`                      |
+| `npm run lint`     | [JavaScript Standard Style](http://standardjs.com/) linting                         |
 | `npm run coverage` | Produces a coverage report using [Istanbul](https://github.com/gotwarlost/istanbul) |
-| `npm run build`    | Transpiles the `src` directory to the `dist` directory        |
-| `npm run upgrade`  | Upgrades the projects dependency packages                     |
+| `npm run build`    | Transpiles the `src` directory to the `dist` directory                              |
+| `npm run upgrade`  | Upgrades the projects dependency packages                                           |
