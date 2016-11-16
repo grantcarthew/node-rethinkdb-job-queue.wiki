@@ -24,7 +24,7 @@
 *   Migrated tests from [tape](https://github.com/tapjs/node-tap) to [tap](https://www.npmjs.com/package/tap).
 *   Added [Istanbul](https://www.npmjs.com/package/istanbul) including a [code coverage report](https://cdn.rawgit.com/grantcarthew/node-rethinkdb-job-queue/master/coverage/lcov-report/index.html).
 *   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
-*   Changed [[Job.update]] from returning a Promise resolving to `true` now resolves to the Job object.
+*   Updated [[Job.update]] to return a Promise resolving to the Job object.
 
 ## v1.1.2 / 2016-11-01
 
