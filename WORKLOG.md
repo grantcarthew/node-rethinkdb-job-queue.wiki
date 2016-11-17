@@ -16,3 +16,5 @@ Changes required when v2.0.0 is published:
 *   [[Event.completed]] signature change to include `isRepeating`.
 *   Document `duration` and `repeatCount` on completed job logs.
 *   [[Event.reset]] signature change to include `Queue.id` and `totalReset`.
+*   Document how the [[Job Options]] conflict system works for repeatDelay and retryDelay.
+
