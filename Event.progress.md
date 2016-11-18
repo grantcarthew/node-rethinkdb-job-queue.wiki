@@ -30,4 +30,4 @@ q.on('progress', (jobId, percent) => {
 
 The `progress` event is raised whenever a job handling function updates the progress of the job.
 
-See the [[Job.setProgress]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.
+See the [[Job.updateProgress]] method and the `changeFeed` [[queue option|Queue Options#queue-changefeed-option]] for more detail.

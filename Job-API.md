@@ -15,7 +15,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.setRetryMax]]          | Method   | Changes the jobs `retryMax` value                      |
 | [[Job.setRetryDelay]]        | Method   | Changes the jobs `retryDelay` value                    |
 | [[Job.setDateEnable]]        | Method   | Changes the jobs `dateEnable` value                    |
-| [[Job.setProgress]]          | Method   | Updates the jobs progress                              |
+| [[Job.updateProgress]]          | Method   | Updates the jobs progress                              |
 | [[Job.update]]               | Method   | Updates the jobs properties                            |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |

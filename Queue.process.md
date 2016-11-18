@@ -46,7 +46,7 @@ The handler callback arguments `job`, `next`, and `onCancel` are described below
 
 The function you pass into `Queue.process()` will carry out your job processing. The details required for your job can be obtained from the Job object that is passed into your process handler. If you populated your jobs with a `Job.recipient` property, then you use the `job.recipient` property in your handling function.
 
-Whilst processing your job you can call the [[Job.setProgress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.setProgress]] because each call will touch the database. Another major feature of [[Job.setProgress]] is that it will reset the job timeout process and the `dateEnable` property for the job in the database. This prevents a long running job from timing out and being classified as 'failed' by the [[Queue Master]] database review process.
+Whilst processing your job you can call the [[Job.updateProgress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.updateProgress]] because each call will touch the database. Another major feature of [[Job.updateProgress]] is that it will reset the job timeout process and the `dateEnable` property for the job in the database. This prevents a long running job from timing out and being classified as 'failed' by the [[Queue Master]] database review process.
 
 On completion of your processing call the `next(jobResult)` function to let the Queue know you have completed the job or it has failed.
 

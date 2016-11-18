@@ -107,7 +107,7 @@
 *   [[Job.setRetryMax]]
 *   [[Job.setRetryDelay]]
 *   [[Job.setDateEnable]]
-*   [[Job.setProgress]]
+*   [[Job.updateProgress]]
 *   [[Job.update]]
 *   [[Job.getCleanCopy]]
 *   [[Job.addLog]]
