@@ -1,6 +1,6 @@
 ## Method Signature
 
-### `Job.setProgress(percent)`
+### `Job.updateProgress(percent)`
 
 __Parameter:__ `percent` _Number_
 
@@ -12,29 +12,29 @@ __Example:__
 
 ```js
 
-job.setProgress(30).catch(err => console.error(err))
+job.updateProgress(30).catch(err => console.error(err))
 
 ```
 
 ## Description
 
-The `Job.setProgress` method carries out two very important tasks; inform the queue of the jobs progress, and resetting the job timeout algorithm.
+The `Job.updateProgress` method carries out two very important tasks; inform the queue of the jobs progress, and resetting the job timeout algorithm.
 
 ### Job Progress
 
 Some jobs within your code may get processed so quickly that updating the progress of the job in the queue is pointless. Other jobs may take many minutes or more to process. On these long jobs it may be worth informing the queue that the job is progressing nicely.
 
-By calling the code `job.setProgress(38)` a database update query is performed changing the progress value of the job in the queue backing table to a value of 38 percent. If there are other Queue objects assigned to the same queue, and they have the [[changeFeed option|Queue Options]] enabled, they will be alerted to the progress of the jobs.
+By calling the code `job.updateProgress(38)` a database update query is performed changing the progress value of the job in the queue backing table to a value of 38 percent. If there are other Queue objects assigned to the same queue, and they have the [[changeFeed option|Queue Options]] enabled, they will be alerted to the progress of the jobs.
 
-__Warning:__ It is very important to be aware that EVERY call to `Job.setProgress` is writing to the RethinkDB database. Consider only updating the progress every 10 seconds or every minute.
+__Warning:__ It is very important to be aware that EVERY call to `Job.updateProgress` is writing to the RethinkDB database. Consider only updating the progress every 10 seconds or every minute.
 
 Do you need to update the progress of the job anyway? Maybe not. If none of the other Queue objects you have distributed need to know about the progress of each job then you can ignore updating the progress.
 
-Hang on. There is more to `Job.setProgress` than just informing the queue of the jobs progression. Keep reading below.
+Hang on. There is more to `Job.updateProgress` than just informing the queue of the jobs progression. Keep reading below.
 
 ### Reset Job Timeout
 
-The other major function of calling `Job.setProgress` is resetting the job timeout algorithm.
+The other major function of calling `Job.updateProgress` is resetting the job timeout algorithm.
 
 #### Why should I care about resetting the job timeout?
 
@@ -44,7 +44,7 @@ If you are processing lots of long running jobs that have a varying degree of ti
 
 If this happens the Queue object processing your job will update the job to a status of __'failed'__ and depending on the [[job options|Job Options]] will be delayed for retry.
 
-This is a bad situation to occur and can easily be avoided by calling `Job.setProgress` periodically during the job processing within the `timeout` period.
+This is a bad situation to occur and can easily be avoided by calling `Job.updateProgress` periodically during the job processing within the `timeout` period.
 
 #### How does it reset the timeout?
 
@@ -52,13 +52,13 @@ There are two ways a job can be detected as __'failed'__ due to job timeout; the
 
 In an active Queue object when it starts processing a job the `setTimeout` JavaScript function is called. Its job is to detect a failed job due to the handling function taking too long to process the job. This could be due to an external failure etc. This is also why you should configure the `timeout` value for your jobs well past the expected time the jobs will take to be processed.
 
-When `Job.setProgress` is called the `setTimeout` function is cleared and recreated.
+When `Job.updateProgress` is called the `setTimeout` function is cleared and recreated.
 
-The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.setProgress` the database gets updated with the new progress value. This update query also updates the `dateEnable` value. This prevents the review process from marking the job with a __'failed'__ status.
+The [[Queue Master]] review process will also detect jobs that have run past their `timeout` value. As noted above, when calling `Job.updateProgress` the database gets updated with the new progress value. This update query also updates the `dateEnable` value. This prevents the review process from marking the job with a __'failed'__ status.
 
 ##### Summary
 
-Even if you don't need to inform other Queue object about your jobs progress, it is a good idea to periodically call `Job.setProgress` to reset the `timeout` for the job.
+Even if you don't need to inform other Queue object about your jobs progress, it is a good idea to periodically call `Job.updateProgress` to reset the `timeout` for the job.
 
 Another option would be to set the job `timeout` value so high, an hour for example, that if a job gets detected as timed out, it truly is a failed job.
 
@@ -80,7 +80,7 @@ q.process((job, next) => {
     try {
 
       foo.on('update', (percent) => {
-        return job.setProgress(percent)
+        return job.updateProgress(percent)
       }
 
       let result = foo.process(job.data)
@@ -111,7 +111,7 @@ q.process((job, next) => {
 
       setInterval(() => {
         if (bar.status === 'running') {
-          job.setProgress(0)
+          job.updateProgress(0)
         }
       }, 10000)
 
