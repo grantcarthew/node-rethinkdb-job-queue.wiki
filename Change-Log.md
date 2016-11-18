@@ -1,6 +1,6 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext (v2.0.0 currently in master)
+## v2.0.0 - 2016-11-19
 
 *   Renamed `Job.setProgress` to `Job.updateProgress`.
 *   Added [[Queue.reanimateJob]] method.
