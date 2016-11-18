@@ -23,9 +23,10 @@
 *   Improved [[Queue.summary]] query performance by adding a `status` index.
 *   Migrated tests from [tape](https://github.com/tapjs/node-tap) to [tap](https://www.npmjs.com/package/tap).
 *   Added [Istanbul](https://www.npmjs.com/package/istanbul) including a [code coverage report](https://cdn.rawgit.com/grantcarthew/node-rethinkdb-job-queue/master/coverage/lcov-report/index.html).
-*   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
 *   Updated [[Job.update]] to return a Promise resolving to the Job object.
 *   Updated [[Job.updateProgress]] to return a Promise resolving to the Job object.
+*   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
+*   Added [[Job.repeat]] and [[Job.repeatDelay]] with full repeatable job tests.
 
 ## v1.1.2 / 2016-11-01
 
