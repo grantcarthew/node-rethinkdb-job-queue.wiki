@@ -27,6 +27,8 @@
 *   Updated [[Job.updateProgress]] to return a Promise resolving to the Job object.
 *   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
 *   Added [[Job.repeat]] and [[Job.repeatDelay]] with full repeatable job tests.
+*   Added a new [[Queue Option|Queue Options]] `databaseInitDelay`.
+*   Added a database initialization delay algorithm to the `db-assert` module.
 
 ## v1.1.2 / 2016-11-01
 
