@@ -28,7 +28,7 @@
 *   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
 *   Added [[Job.repeat]] and [[Job.repeatDelay]] with full repeatable job tests.
 *   Added a new [[Queue Option|Queue Options]] `databaseInitDelay`.
-*   Added a database initialization delay algorithm to the `db-assert` module.
+*   Added a database initialization delay algorithm to the [db-assert](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/src/db-assert.js) module.
 
 ## v1.1.2 / 2016-11-01
 
