@@ -2,7 +2,11 @@
 
 ### Subject: `Queue`
 
-### Signature: `(totalRemoved)`
+### Signature: `(queueId, totalRemoved)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that reset the queue.
 
 __Returns:__ `totalRemoved` _Number_
 
@@ -15,7 +19,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('processing', (totalRemoved) => {
+q.on('processing', (queueId, totalRemoved) => {
   console.log('Queue reset: ' + totalRemoved)
 })
 
