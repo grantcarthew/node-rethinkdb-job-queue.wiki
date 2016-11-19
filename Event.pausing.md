@@ -6,7 +6,7 @@
 
 __Returns:__ `queueId` _String_
 
-*   The [[Queue.id]] for the Queue object which paused the queue.
+*   The [[Queue.id]] for the Queue object which is pausing the queue.
 
 __Returns:__ `global` _Boolean_
 
