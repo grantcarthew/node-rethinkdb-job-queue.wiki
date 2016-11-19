@@ -65,7 +65,7 @@ const videoProcessQ = new Queue(null, { name: 'video' })
 
 ### Valid: Any positive number. Keep it under 10 seconds though.
 
-If you instantiate a Queue object with options pointing to a database or table that does not exist, `rethinkdb-job-queue` will create the database and table and indexes for you. This is a great feature, however it causes problems if multiple Queue objects are instantiated at the same time. It will cause two databases or tables with the same name to be created within the same RethinkDB instance.
+If you instantiate a Queue object with options pointing to a database or table that does not exist, `rethinkdb-job-queue` will create the database, table, and indexes for you. This is a great feature, however it causes problems if multiple Queue objects are instantiated at the same time. It will cause two databases or tables with the same name to be created within the same RethinkDB instance.
 
 To mitigate this issue there is a delay before the databases resources are created. This delay comprises of a fixed portion and a random portion. The `databaseInitDelay` option is exposing the fixed portion of the initialization delay. The random portion is hard coded and will be between zero and one second.
 
