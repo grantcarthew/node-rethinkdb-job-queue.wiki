@@ -32,6 +32,7 @@
 *   Updated [[Job.updateProgress]] to return a Promise resolving to the Job object.
 *   Added [[Job.setRepeat]] and [[Job.setRepeatDelay]] to enable repeat jobs.
 *   Added [[Job.repeat]] and [[Job.repeatDelay]] with full repeatable job tests.
+*   Added [[Job.processCount]] property to track process or attempts.
 *   Added a new [[Queue Option|Queue Options]] `databaseInitDelay`.
 *   Added a database initialization delay algorithm to the [db-assert](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/src/db-assert.js) module.
 
