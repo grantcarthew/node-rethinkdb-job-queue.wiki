@@ -2,7 +2,11 @@
 
 ### Subject: `Job`
 
-### Signature: `(jobId)`
+### Signature: `(queueId, jobId)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that added the job log entry.
 
 __Returns:__ `jobId` _String_
 
@@ -15,7 +19,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('log', (jobId) => {
+q.on('log', (queueId, jobId) => {
   console.log('Job log entry added: ' + jobId)
 })
 
