@@ -59,7 +59,7 @@ const videoProcessQ = new Queue(null, { name: 'video' })
 
 ```
 
-## Queue `databaseInitDelay1 Option
+## Queue `databaseInitDelay` Option
 
 ### Default: `1000` milliseconds
 
