@@ -28,7 +28,9 @@ q.reanimateJob(jobs).then((reanimatedJobIds) => {
 
 If you find a job has been [[cancelled|Queue.cancelJob]] or [[terminated|Job Retry]] that still needs to be processed, you can call the `Queue.reanimateJob` method to re-enable the job for processing.
 
-If you would like to delay the job processing until a future date, supply the `dateEnable` argument with a Date object set to a future date. If you leave the `dateEnable` argument out of the method call the job will be ready for processing immediately. 
+If you would like to delay the job processing until a future date, supply the `dateEnable` argument with a Date object set to a future date. If you leave the `dateEnable` argument out of the method call the job will be ready for processing immediately.
+
+Behind the scenes `Queue.reanimateJob` sets the job `progress` to zero, the job `retryCount` to zero, the job status to `waiting`, and applies the new `dateEnable` date.
 
 It is important to note that the returned Promise resolves to an array of job ids even if you only supplied a single job or id.
 
