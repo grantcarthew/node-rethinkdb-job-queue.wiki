@@ -106,9 +106,11 @@
 
 *   [[Job.setPriority]]
 *   [[Job.setTimeout]]
+*   [[Job.setDateEnable]]
 *   [[Job.setRetryMax]]
 *   [[Job.setRetryDelay]]
-*   [[Job.setDateEnable]]
+*   [[Job.setRepeat]]
+*   [[Job.setRepeatDelay]]
 *   [[Job.updateProgress]]
 *   [[Job.update]]
 *   [[Job.getCleanCopy]]
