@@ -5,6 +5,7 @@ When creating the Queue object you can supply options to customize the way the q
 | Option                                                 | Type       | Default                     |
 |--------------------------------------------------------|------------|-----------------------------|
 | [name](#queue-name-option)                             | String     | `rjqJobList`                |
+| [databaseInitDelay](#queue-databaseInitDelay-option)   | Integer    | `1000` ms (1 sec)           |
 | [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
 | [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
@@ -55,6 +56,27 @@ This example creates two queues using the default options except for the `name`.
 const Queue = require('rethinkdb-job-queue')
 const regoQ = new Queue(null, { name: 'registration' })
 const videoProcessQ = new Queue(null, { name: 'video' })
+
+```
+
+## Queue `databaseInitDelay1 Option
+
+### Default: `1000` milliseconds
+
+### Valid: Any positive number. Keep it under 10 seconds though.
+
+If you instantiate a Queue object with options pointing to a database or table that does not exist, `rethinkdb-job-queue` will create the database and table and indexes for you. This is a great feature, however it causes problems if multiple Queue objects are instantiated at the same time. It will cause two databases or tables with the same name to be created within the same RethinkDB instance.
+
+To mitigate this issue there is a delay before the databases resources are created. This delay comprises of a fixed portion and a random portion. The `databaseInitDelay` option is exposing the fixed portion of the initialization delay. The random portion is hard coded and will be between zero and one second.
+
+### `databaseInitDelay` Example
+
+This example will set the `databaseInitDelay` to five seconds causing the initialization delay to be equal to five seconds plus a random value between zero and one second.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue(null, { databaseInitDelay: 5000 })
 
 ```
 
