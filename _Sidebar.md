@@ -127,6 +127,7 @@
 *   [[Job.retryCount]]
 *   [[Job.repeat]]
 *   [[Job.repeatDelay]]
+*   [[Job.processCount]]
 *   [[Job.progress]]
 *   [[Job.status]]
 *   [[Job.log]]
