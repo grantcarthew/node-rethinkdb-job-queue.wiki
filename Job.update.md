@@ -2,7 +2,7 @@
 
 ### `Job.update()`
 
-__Returns:__ `Promise` => `true`
+__Returns:__ `Promise` => `Job`
 
 __Example:__
 
