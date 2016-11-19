@@ -12,7 +12,8 @@ Job objects are stored in the RethinkDB database and contain the [[details or da
 | [[Queue.addJob]]             | Method   | Adds Job objects to the queue for processing           |
 | [[Queue.getJob]]             | Method   | Returns updated jobs from the Queue                    |
 | [[Queue.findJob]]            | Method   | Returns an array of jobs based on a predicate filter   |
-| [[Queue.cancelJob]]          | Method   | Permanently cancels one or more jobs in the Queue       |
+| [[Queue.cancelJob]]          | Method   | Permanently cancels one or more jobs in the Queue      |
+| [[Queue.reanimateJob]]       | Method   | Re-enables a job that was cancelled or terminated      |
 | [[Queue.removeJob]]          | Method   | Permanently removes one or more jobs from the Queue    |
 | [[Queue.process]]            | Method   | Accepts your processing handler function               |
 | [[Queue.review]]             | Method   | Initiates the Queue review process                     |
@@ -52,6 +53,7 @@ Job objects are stored in the RethinkDB database and contain the [[details or da
 | [[Event.cancelled]]          | Event    | Job has been cancelled                                 |
 | [[Event.failed]]             | Event    | Job has failed processing                              |
 | [[Event.terminated]]         | Event    | Job has failed and will not be retried                 |
+| [[Event.reanimated]]         | Event    | Job has been reanimated                                |
 | [[Event.removed]]            | Event    | Job has been removed from the queue                    |
 | [[Event.idle]]               | Event    | Queue is not processing jobs                           |
 | [[Event.reset]]              | Event    | All jobs on the queue have been removed                |
