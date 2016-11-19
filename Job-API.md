@@ -10,12 +10,14 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
+| [[Job.setDateEnable]]        | Method   | Changes the jobs `dateEnable` value                    |
 | [[Job.setPriority]]          | Method   | Changes the jobs `priority` value                      |
 | [[Job.setTimeout]]           | Method   | Changes the jobs `timeout` value                       |
 | [[Job.setRetryMax]]          | Method   | Changes the jobs `retryMax` value                      |
 | [[Job.setRetryDelay]]        | Method   | Changes the jobs `retryDelay` value                    |
-| [[Job.setDateEnable]]        | Method   | Changes the jobs `dateEnable` value                    |
-| [[Job.updateProgress]]          | Method   | Updates the jobs progress                              |
+| [[Job.setRepeat]]            | Method   | Changes the jobs `repeat` value                        |
+| [[Job.setRepeatDelay]]       | Method   | Changes the jobs `repeatDelay` value                   |
+| [[Job.updateProgress]]       | Method   | Updates the jobs progress                              |
 | [[Job.update]]               | Method   | Updates the jobs properties                            |
 | [[Job.getCleanCopy]]         | Method   | Returns a data copy without the Queue reference        |
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
@@ -26,6 +28,8 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.retryDelay]]           | Property | After failure, the delay before retry                  |
 | [[Job.retryMax]]             | Property | Maximum number or job retries                          |
 | [[Job.retryCount]]           | Property | How many times the job has been retried                |
+| [[Job.repeat]]               | Property | The job repeating status                               |
+| [[Job.repeatDelay]]          | Property | The delay between repeat job processing                |
 | [[Job.progress]]             | Property | Percentage of progress for the job                     |
 | [[Job.status]]               | Property | Current status for the job                             |
 | [[Job.log]]                  | Property | Array of log entries                                   |
