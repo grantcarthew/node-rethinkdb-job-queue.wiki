@@ -2,7 +2,8 @@
 
 ## v2.0.0 / 2016-11-19
 
-*   Changed [[Queue.process]] `next()` to [Node.js style callback pattern](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) `next(err, result)`.*   Renamed `Job.setProgress` to `Job.updateProgress`.
+*   Changed [[Queue.process]] `next()` to [Node.js style callback pattern](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) `next(err, result)`.
+*   Renamed `Job.setProgress` to `Job.updateProgress`.
 *   Added [[Queue.reanimateJob]] method.
 *   Added [[Event.reanimated]] event.
 *   Updated [[Event.error]] signature to include the [[Queue.id]] first then the error.
