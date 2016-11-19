@@ -1,6 +1,6 @@
 # `rethinkdb-job-queue` Change log
 
-## v2.0.1 /2016-11-19
+## v2.0.1 / 2016-11-19
 
 *   Fixed [[Queue.reanimateJob]] api.
 
