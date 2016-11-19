@@ -20,6 +20,7 @@
 *   [[Job Options]]
 *   [[Job Status]]
 *   [[Job Retry]]
+*   [[Job Repeat]]
 *   [[Job Logging]]
 *   [[Job Editing]]
 *   [[Job Schema]]
