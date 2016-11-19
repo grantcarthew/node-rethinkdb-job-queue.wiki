@@ -136,7 +136,7 @@ emailQueue.process((job, next) => {
   mailOptions.text = mailOptions.text.replace('url', job.url)
   return transporter.sendMail(mailOptions).then((info) => {
     console.dir(info)
-    return next(info)
+    return next(null, info)
   }).catch((err) => {
     console.error(err)
     return next(err)
@@ -149,7 +149,7 @@ The `process` method call above provides the job handler with two parameters bei
 
 In this example we are using a simple `text.replace` to replace the template `mailOptions.text` url value with the provided URL from the job.
 
-Lastly we are calling the `transporter.sendMail` method to send the email. If it succeeds we call `next(info)` and the job is completed. If it fails we call `next(err)` to retry the job at a later time.
+Lastly we are calling the `transporter.sendMail` method to send the email. If it succeeds we call `next(null, info)` and the job is completed. If it fails we call `next(err)` to retry the job at a later time.
 
 ### Export the Function
 
@@ -256,7 +256,7 @@ emailQueue.process((job, next) => {
   mailOptions.text = mailOptions.text.replace('url', job.url)
   return transporter.sendMail(mailOptions).then((info) => {
     console.dir(info)
-    return next(info)
+    return next(null, info)
   }).catch((err) => {
     console.error(err)
     return next(err)

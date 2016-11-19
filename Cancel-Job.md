@@ -74,8 +74,8 @@ q.addJob(job).catch(err => console.error(err))
 q.process((job, next, onCancel) => {
   // Process your job here
   warpEngine.engage(job.warpEngineParameters).then(() => {
-    // Call next() when done
-    next('Warp factor 9')
+    // Call next() when done passing null for the error
+    next(null, 'Warp factor 9')
   }).catch(err => {
     // This will cancel the job preventing retries
     err.cancelJob = 'Warp engine failure'

@@ -77,7 +77,7 @@ sub.process((job, next) => {
   // Use the job.registrationData for job details
   console.dir(job.registrationData)
   // Call next() when complete.
-  return next('Registration Completed')
+  return next(null, 'Registration Completed')
 })
 
 ```

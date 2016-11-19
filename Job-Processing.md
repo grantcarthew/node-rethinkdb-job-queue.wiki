@@ -22,7 +22,8 @@ function saveTheWorld (job, next, onCancel) {
 
   worldPeace.process().then((success) => {
     // If the job processing succeeds, call next with the results.
-    return next(success)
+    // Pass null for the error.
+    return next(null, success)
   }).catch((err) => {
     // If the job processing fails, call next with an error.
     return next(err)

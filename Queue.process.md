@@ -20,8 +20,8 @@ __Example:__
 
 // The onCancel argument is optional
 q.process((job, next, onCancel) => {
-  // Process the job here, call next when done
-  next('Job finished successfully')
+  // Process the job here, call next when done passing null for the error
+  next(null, 'Job finished successfully')
   // Initialize onCancel as follows
   onCancel(job, () => {
     // Gracefully cancel your job processing here
@@ -48,9 +48,9 @@ The function you pass into `Queue.process()` will carry out your job processing.
 
 Whilst processing your job you can call the [[Job.updateProgress]] method on the Job object to update the progress in the database. Be careful about how many times you call [[Job.updateProgress]] because each call will touch the database. Another major feature of [[Job.updateProgress]] is that it will reset the job timeout process and the `dateEnable` property for the job in the database. This prevents a long running job from timing out and being classified as 'failed' by the [[Queue Master]] database review process.
 
-On completion of your processing call the `next(jobResult)` function to let the Queue know you have completed the job or it has failed.
+On completion of your processing call the `next(null, jobResult)` function to let the Queue know you have completed the job or it has failed.
 
-### `next(jobResult)`
+### `next(null, jobResult)`
 
 __Returns:__ `Promise` => `Number`
 
@@ -58,12 +58,10 @@ __Returns:__ `Promise` => `Number`
 
 When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. You can catch errors returned by the `next()` Promise. They will also be raised as [[error events|Event.error]].
 
-Within the Queue object the argument you pass to the `next()` function is parsed by a Promise. This means the argument can be one of the following.
+Within the Queue object the argument you pass to the `next()` informing the Queue object that the job has finished. The `next()` function follows the [Node.js style callback](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) pattern. The `next()` callback function is called with the Error object (if any) passed as the first argument. If no error was raised, the first argument will be passed as null. The following examples show the options for calling the `next()` callback:
 
-*   Promise that resolves to your job results or error. The job will not be completed until the Promise resolves.
-   *   `next(Promise)`
 *   Any object or value to indicate job success.
-   *   `next('Success Message')`
+   *   `next(null, 'Success Message')`
 *   An `undefined` value to indicate job success.
    *   `next()`
 *   An `Error` object to indicate job failure.
@@ -75,13 +73,13 @@ Just for information purposes the `next()` Promise resolves to the total number 
 
 #### Completed Job
 
-If the your job processing completed successfully you need to call the `next()` function to inform the queue. When you call the `next()` function you can pass in the job result data or message, however there is no need to. The string or object you pass into the `next(result)` call is used for logging purposes. The job result will be added as extra data for the completed [[log|Job.log]] entry for the job.
+If the your job processing completed successfully you need to call the `next()` function to inform the queue. When you call the `next()` function you can pass in the job result data or message, however there is no need to. The string or object you pass into the `next(null, result)` call is used for logging purposes. The job result will be added as extra data for the completed [[log|Job.log]] entry for the job.
 
 ```js
 
 next()
 // or
-next('Radiation levels are nominal')
+next(null, 'Radiation levels are nominal')
 
 ```
 
@@ -158,7 +156,7 @@ q.process((job, next, onCancel) => {
     }
     if (err) { return next(err) }
     console.log(body)
-    return next('email sent successfully')
+    return next(null, 'email sent successfully')
   })
 })
 
