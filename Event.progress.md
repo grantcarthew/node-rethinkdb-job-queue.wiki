@@ -2,7 +2,11 @@
 
 ### Subject: `Job`
 
-### Signature: `(jobId, percent)`
+### Signature: `(queueId, jobId, percent)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that updated the progress.
 
 __Returns:__ `jobId` _String_
 
@@ -19,7 +23,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('progress', (jobId, percent) => {
+q.on('progress', (queueId, jobId, percent) => {
   console.log('Job still being processed: ' + jobId)
   console.log('Job progress: ' + percent)
 })
