@@ -2,13 +2,15 @@
 
 To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are five options available for you to customize how the job is processed within the queue.
 
-| Option                               | Type      | Default              |
-|--------------------------------------|-----------|----------------------|
-| [priority](#job-priority-option)     | String    | `normal`             |
-| [timeout](#job-timeout-option)       | Integer   | `300000` ms (5 min)  |
-| [retryMax](#job-retrymax-option)     | Integer   | `3`                  |
-| [retryDelay](#job-retrydelay-option) | Integer   | `600000` ms (10 min) |
-| [dateEnable](#job-dateenable-option) | Date      | `new Date()`         |
+| Option                                 | Type      | Default              |
+|----------------------------------------|-----------|----------------------|
+| [dateEnable](#job-dateenable-option)   | Date      | `new Date()`         |
+| [priority](#job-priority-option)       | String    | `normal`             |
+| [timeout](#job-timeout-option)         | Integer   | `300000` ms (5 min)  |
+| [retryMax](#job-retrymax-option)       | Integer   | `3`                  |
+| [retryDelay](#job-retrydelay-option)   | Integer   | `600000` ms (10 min) |
+| [repeat](#job-repeat-option)           | Bool/Int  | `false`              |
+| [repeatDelay](#job-repeatdelay-option) | Integer   | `300000` ms (5 min)  |
 
 You can change the job option default values for the Queue object, meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
@@ -59,6 +61,32 @@ job.retryMax = 4
 // retryMax = 4
 // retryDelay = 0
 // dateEnable = new Date() + 1000000
+
+// Now add the job to the Queue
+
+```
+
+## Job `dateEnable` Option
+
+### Default: `new Date()` _Current date and time_
+
+### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
+
+You don't need to change this option if you are happy for the job to be processed as soon as possible. If you wish to delay the job processing until a future date, change this option.
+
+See the [[Delayed Job]] document for more detail.
+
+### `dateEnable` Example
+
+The below example sets the `dateEnable` value to now plus 1000000 milliseconds:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+
+let job = q.createJob().setDateEnable(new Date() + 1000000)
 
 // Now add the job to the Queue
 
@@ -187,29 +215,4 @@ let job = q.createJob().setRetryDelay(1000000)
 
 ```
 
-## Job `dateEnable` Option
-
-### Default: `new Date()` _Current date and time_
-
-### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
-
-You don't need to change this option if you are happy for the job to be processed as soon as possible. If you wish to delay the job processing until a future date, change this option.
-
-See the [[Delayed Job]] document for more detail.
-
-### `dateEnable` Example
-
-The below example sets the `dateEnable` value to now plus 1000000 milliseconds:
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-
-
-let job = q.createJob().setDateEnable(new Date() + 1000000)
-
-// Now add the job to the Queue
-
-```
 
