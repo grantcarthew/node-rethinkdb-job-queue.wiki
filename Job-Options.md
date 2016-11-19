@@ -240,5 +240,29 @@ let job = q.createJob().setRepeat(3)
 
 ```
 
+## Job `repeatDelay` Option
+
+### Default: `300000` ms (5 min)
+
+### Valid: Any positive integer. Setting this value too low will cause excessive load. 
+
+The `repeatDelay` option allows you to delay repeat processing of a job.
+
+See the [[Job Repeat]] document for more detail.
+
+### `repeatDelay` Example
+
+The below example sets the `repeat` value to 3 and updates the `repeatDelay` to 24 hours. This will cause the job to be processed a total of 4 times; once for the original processing with three repeats with a 24 hour delay between:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+let job = q.createJob().setRepeat(3).setRepeatDelay(86400000)
+
+// Now add the job to the Queue
+
+```
 
 
