@@ -2,7 +2,11 @@
 
 ### Subject: `Queue` or `Job`
 
-### Signature: `(err)`
+### Signature: `(queueId, err)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that raised the error.
 
 __Returns:__ `err` _Object_
 
@@ -15,7 +19,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('error', err => console.error(err))
+q.on('error', (queueId, err) => console.error(err))
 
 ```
 
