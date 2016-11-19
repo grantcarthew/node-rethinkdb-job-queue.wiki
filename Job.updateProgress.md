@@ -6,7 +6,7 @@ __Parameter:__ `percent` _Number_
 
 *   An Integer between 0 and 100 representing percentage processed.
 
-__Returns:__ `Promise` => `true`
+__Returns:__ `Promise` => `Job`
 
 __Example:__
 
