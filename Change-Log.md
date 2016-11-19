@@ -1,5 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.0.1 /2016-11-19
+
+*   Fixed [[Queue.reanimateJob]] api.
+
 ## v2.0.0 / 2016-11-19
 
 *   Changed [[Queue.process]] `next()` to [Node.js style callback pattern](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) `next(err, result)`.
