@@ -6,7 +6,7 @@
 
 __Returns:__ `queueId` _String_
 
-*   The id of the Queue object that raised the error.
+*   The id of the Queue object that reviewed the database.
 
 __Returns:__ `reviewResult` _Object_
 
