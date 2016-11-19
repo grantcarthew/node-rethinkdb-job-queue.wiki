@@ -2,7 +2,11 @@
 
 ### Subject: `Job`
 
-### Signature: `(jobId)`
+### Signature: `(queueId, jobId)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that started processing the job.
 
 __Returns:__ `jobId` _String_
 
@@ -15,7 +19,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('processing', (jobId) => {
+q.on('processing', (queueId, jobId) => {
   console.log('Job being processed: ' + jobId)
 })
 
