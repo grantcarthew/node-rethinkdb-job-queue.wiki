@@ -215,4 +215,30 @@ let job = q.createJob().setRetryDelay(1000000)
 
 ```
 
+## Job `repeat` Option
+
+### Default: `false`
+
+### Valid: `false` to disable. Any positive integer. `true` for continuous. 
+
+The `repeat` option allows you to repeat processing of a job.
+
+See the [[Job Repeat]] document for more detail.
+
+### `repeat` Example
+
+The below example sets the `repeat` value to 3. This will cause the job to be processed a total of 4 times; once for the original processing with three repeats:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+let job = q.createJob().setRepeat(3)
+
+// Now add the job to the Queue
+
+```
+
+
 
