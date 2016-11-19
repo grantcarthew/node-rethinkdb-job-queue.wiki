@@ -91,6 +91,7 @@
 *   [[Event.cancelled]]
 *   [[Event.failed]]
 *   [[Event.terminated]]
+*   [[Event.reanimated]]
 *   [[Event.removed]]
 *   [[Event.idle]]
 *   [[Event.reset]]
