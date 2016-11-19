@@ -2,7 +2,11 @@
 
 ### Subject: `Queue`
 
-### Signature: `(reviewResult)`
+### Signature: `(queueId, reviewResult)`
+
+__Returns:__ `queueId` _String_
+
+*   The id of the Queue object that raised the error.
 
 __Returns:__ `reviewResult` _Object_
 
@@ -17,7 +21,7 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('reviewed', (reviewResult) => {
+q.on('reviewed', (queueId, reviewResult) => {
   console.log('Queue review process completed')
   console.log('Jobs reviewed: ' + reviewResult.reviewed)
   console.log('Jobs removed: ' + reviewResult.removed)
