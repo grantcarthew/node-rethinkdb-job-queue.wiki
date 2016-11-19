@@ -13,8 +13,6 @@ Changes required when v2.0.0 is published:
 
 From the [[Change Log]] document:
 
-*   Added [[Queue.reanimateJob]] method.
-*   Added [[Event.reanimated]] event.
 *   Updated [[Event.error]] signature to include the [[Queue.id]] first then the error.
 *   Updated [[Event.reset]] signature to include the [[Queue.id]] and totalRemoved.
 *   Updated [[Event.reviewed]] signature to include the [[Queue.id]] and reviewed object.
