@@ -2,7 +2,7 @@
 
 ## v2.0.0 / 2016-11-19
 
-*   Renamed `Job.setProgress` to `Job.updateProgress`.
+*   Changed [[Queue.process]] `next()` to [Node.js style callback pattern](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) `next(err, result)`.*   Renamed `Job.setProgress` to `Job.updateProgress`.
 *   Added [[Queue.reanimateJob]] method.
 *   Added [[Event.reanimated]] event.
 *   Updated [[Event.error]] signature to include the [[Queue.id]] first then the error.
@@ -29,7 +29,6 @@
 *   Added [[Job.repeat]] and [[Job.repeatDelay]] with full repeatable job tests.
 *   Added a new [[Queue Option|Queue Options]] `databaseInitDelay`.
 *   Added a database initialization delay algorithm to the [db-assert](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/src/db-assert.js) module.
-*   Changed [[Queue.process]] `next()` to Node.js style callback pattern `next(err, result)`.
 
 ## v1.1.2 / 2016-11-01
 
