@@ -13,9 +13,7 @@ See the menu on your right for links to the documents.
 
 Please be aware that `rethinkdb-job-queue` version 2.0.0 has been published to NPM and there are breaking changes. See the [[Change Log]] for details about what has changed.
 
-The documentation on this wiki is not yet updated to support v2.0. I am working on it.
-
-This message will be removed once the documentation has been updated.
+The documentation in this wiki has been mostly updated for v2.0.
 
 __Warning:__ Some documents may need creating or updating. See the documentation [[WORKLOG]] for more detail.
 
