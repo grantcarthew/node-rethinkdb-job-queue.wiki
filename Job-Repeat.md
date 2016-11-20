@@ -46,11 +46,11 @@ q.process((job, next, onCancel) => {
 
 ## Related Documents
 
+*   [[Job Options]]
+*   [[Job Processing]]
 *   [[Job.setRepeat]]
 *   [[Job.setRepeatDelay]]
 *   [[Job.repeat]]
 *   [[Job.repeatDelay]]
-*   [[Job Options]]
-*   [[Job Processing]]
 
 
