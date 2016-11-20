@@ -21,6 +21,9 @@ _Note: The example here is describing the job schema only, not your own data for
   retryCount: 0,
   retryDelay: 600000,
   retryMax: 3,
+  repeat: false,
+  repeatDelay: 300000,
+  processCount: 1
   status: 'completed',
   timeout: 300000
 }
@@ -41,6 +44,9 @@ Following is a breakdown of all of the job properties and a brief description of
 *   `retryCount`: A record of the number of [[retry attempts|Job Retry]] the job has had.
 *   `retryDelay`: The time delay in milliseconds before failed jobs will be [[retried|Job Retry]].
 *   `retryMax`: The maximum number of [[retries|Job Retry]] before the job is terminated.
+*   `repeat`: Whether the job will [[repeat|Job Repeat]].
+*   `repeatDelay`: The delay between [[repeats|Job Repeat]].
+*   `processCount`: The number of times the job has been processed or attempted to be processed.
 *   `status`: The current [[status|Job Status]] of the job.
 *   `timeout`: How [[long the job can be processed|Job Retry]] for before it is considered failed.
 
