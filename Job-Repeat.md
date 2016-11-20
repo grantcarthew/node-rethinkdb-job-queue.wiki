@@ -6,6 +6,8 @@ When you create a Job object you can set the [[repeat|Job Options#job-repeat-opt
 
 By setting the `repeat` option to `true` the job will continually repeat after waiting for the `repeatDelay` time period. Alternatively, you can set the `repeat` option to a number and the job will be processed and then repeated the correct number of times.
 
+__Note:__ If the queue is not working hard the repeated processing of jobs will require the [[Queue Master]] review process to begin processing the job after the [[Job.repeatDelay]] time period.
+
 __Warning:__ Do not set the [[retryDelay|Job Options#job-retrydelay-option]] value too low unless the repeated job takes a long time to run. Judge the delay time related to the task as hand.
 
 ## Examples
