@@ -17,7 +17,7 @@ let job = q.createJob()
 q.addJob(job).then(() => {
   return q.getJob(job.id)
 }).then((savedJobs) => {
-  let repeat= savedJobs[0].repeat
+  let repeat = savedJobs[0].repeat
   // repeat === false
 }).catch(err => console.error(err))
 
