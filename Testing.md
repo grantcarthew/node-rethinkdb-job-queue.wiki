@@ -19,9 +19,13 @@ cd node-rethinkdb-job-queue
 npm install
 npm test
 
+// or for verbose output
+
+npm run tv
+
 ```
 
-_Note that some of the tests are time sensitive and I have seen the odd error in the tests if the order of events does not occur perfectly. The [[Event.idle]] is the biggest culprit, I think I have gotten rid of most of the occurrences._
+_Note that some of the tests are time sensitive and I have seen the odd error in the tests if the order of events does not occur perfectly._
 
 
 ## Customize Tests
@@ -39,11 +43,60 @@ const queueName = module.exports.queueName = 'rjqJobQueueTestJobs'
 
 Also, take note of the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-current.js) file. If you are trying to work on just a limited feature this will make your testing a lot faster.
 
-Edit the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-current.js) file to change the module under test and run with the following command.
+Simply run the current module you want to test as an argument as follows:
 
 ```sh
 
-> npm run tc
+> npm run tc queueProcess
+
+```
+
+If you make a mistake with the module name or run the command without a module argument the following help will be displayed:
+
+```sh
+
+ ==============================================
+   INVALID TEST NAME!
+   Use one of the test names below:
+ ==============================================
+   enums
+   is
+   datetime
+   dbAssertDatabase
+   dbAssertTable
+   dbAssertIndex
+   dbAssert
+   dbDriver
+   dbResult
+   dbReview
+   job
+   jobOptions
+   jobParse
+   jobProgress
+   jobCompleted
+   jobUpdate
+   jobFailed
+   jobLog
+   queue
+   queueDb
+   queueState
+   queueAddJob
+   queueGetJob
+   queueFindJob
+   queueGetNextJob
+   queueReanimateJob
+   queueProcess
+   queueChange
+   queueInterruption
+   queueCancelJob
+   queueRemoveJob
+   queueReset
+   queueStop
+   queueDrop
+   queueSummary
+ ==============================================
+   Example: npm run tc jobOptions
+ ==============================================
 
 ```
 
