@@ -46,8 +46,11 @@ Here is the job data that is stored in the queue database.
     "type":  "information"
   }] ,
   "priority": 40 ,
+  "processCount": 0 ,
   "progress": 0 ,
   "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+  "repeat": false ,
+  "repeatDelay": 300000 ,
   "retryCount": 0 ,
   "retryDelay": 600000 ,
   "retryMax": 3 ,
