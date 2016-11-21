@@ -39,14 +39,14 @@ Following is a breakdown of all of the job properties and a brief description of
 *   `id`: The document id within the RethinkDB database.
 *   `log`: An array of log entries created from within the Queue object or by using [[Job.addLog]].
 *   `priority`: A [[number|Job Options#job-priority-option]] representing the processing order of the jobs.
+*   `processCount`: The number of times the job has been processed or attempted to be processed.
 *   `progress`: The user reported progress for the job. Updated with [[Job.updateProgress]].
 *   `queueId`: A [[string representing the Queue object|Queue.id]] that last updated the job in the database.
+*   `repeat`: Whether the job will [[repeat|Job Repeat]].
+*   `repeatDelay`: The delay between [[repeats|Job Repeat]].
 *   `retryCount`: A record of the number of [[retry attempts|Job Retry]] the job has had.
 *   `retryDelay`: The time delay in milliseconds before failed jobs will be [[retried|Job Retry]].
 *   `retryMax`: The maximum number of [[retries|Job Retry]] before the job is terminated.
-*   `repeat`: Whether the job will [[repeat|Job Repeat]].
-*   `repeatDelay`: The delay between [[repeats|Job Repeat]].
-*   `processCount`: The number of times the job has been processed or attempted to be processed.
 *   `status`: The current [[status|Job Status]] of the job.
 *   `timeout`: How [[long the job can be processed|Job Retry]] for before it is considered failed.
 
