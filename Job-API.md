@@ -30,6 +30,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.retryCount]]           | Property | How many times the job has been retried                |
 | [[Job.repeat]]               | Property | The job repeating status                               |
 | [[Job.repeatDelay]]          | Property | The delay between repeat job processing                |
+| [[Job.processCount]]         | Property | The number of job process attempts                     |
 | [[Job.progress]]             | Property | Percentage of progress for the job                     |
 | [[Job.status]]               | Property | Current status for the job                             |
 | [[Job.log]]                  | Property | Array of log entries                                   |
