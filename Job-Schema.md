@@ -16,14 +16,14 @@ _Note: The example here is describing the job schema only, not your own data for
   id: '5127d082-fe7e-4e88-b1de-7093029695c3',
   log: []
   priority: 'normal',
+  processCount: 1
   progress: 0,
   queueId: 'WebDev::rjqJobQueueTestJobs:1942:ebc89e54-f7d3-40a1-952a-3bb152d154ce',
+  repeat: false,
+  repeatDelay: 300000,
   retryCount: 0,
   retryDelay: 600000,
   retryMax: 3,
-  repeat: false,
-  repeatDelay: 300000,
-  processCount: 1
   status: 'completed',
   timeout: 300000
 }
