@@ -1,8 +1,5 @@
 ## Documentation Needing Updates
 
-Last Updated: 2016-11-03
+Last Updated: 2016-11-21
 
 *   Consider adding `Related Documents` to other documents. Ref: [[Job.addLog]].
-*   Look for references to the `job-add-log` and `jobAddLog`. Replace with `jobLog` and `job-log`.
-*   Document how the [[Job Options]] conflict system works for repeatDelay and retryDelay.
-
