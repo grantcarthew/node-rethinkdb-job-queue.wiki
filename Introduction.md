@@ -77,16 +77,21 @@ We get this job in the database:
   "dateEnable": Sat Aug 20 2016 21:26:32 GMT+00:00 ,
   "id":  "2250b4fc-5167-49ae-a139-eff48b7b1580" ,
   "log": [{
+    "data": null,
     "date": Sat Aug 20 2016 21:27:03 GMT+00:00 ,
     "message":  "Job added to the queue" ,
+    "processCount": 0
     "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
     "retryCount": 0 ,
     "status":  "waiting" ,
     "type":  "information"
   }] ,
   "priority": 40 ,
+  "processCount": 0,
   "progress": 0 ,
   "queueId":  "WebDev:rjqJobQueue:rjqJobList:18532:93ea5586-f840-4b03-9acc-ef3fc9260858" ,
+  "repeat": false ,
+  "repeatDelay": 300000 ,
   "retryCount": 0 ,
   "retryDelay": 600000 ,
   "retryMax": 3 ,
