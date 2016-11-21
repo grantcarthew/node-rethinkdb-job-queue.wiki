@@ -31,25 +31,27 @@ For an example of what a job looks like with log history, here is a job created 
 ```js
 
 {
-  "dateCreated": Sun Oct 09 2016 22:57:18 GMT+00:00 ,
-  "dateEnable": Sun Oct 09 2016 22:57:36 GMT+00:00 ,
-  "dateFinished": Sun Oct 09 2016 22:57:30 GMT+00:00 ,
-  "dateStarted": Sun Oct 09 2016 22:57:29 GMT+00:00 ,
-  "id":  "c8536c2a-4fc9-42d0-9ee0-3b8f6a876ed4" ,
+  "dateCreated": Mon Nov 21 2016 00:42:22 GMT+00:00 ,
+  "dateEnable": Mon Nov 21 2016 00:42:33 GMT+00:00 ,
+  "dateFinished": Mon Nov 21 2016 00:42:29 GMT+00:00 ,
+  "dateStarted": Mon Nov 21 2016 00:42:28 GMT+00:00 ,
+  "id":  "31221159-e74f-408e-88cf-418b1e02e863" ,
   "log": [
     {
       "data": null ,
-      "date": Sun Oct 09 2016 22:57:18 GMT+00:00 ,
+      "date": Mon Nov 21 2016 00:42:22 GMT+00:00 ,
       "message":  "Job added to the queue" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 0 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 0 ,
       "status":  "waiting" ,
       "type":  "information"
     } ,
     {
-      "date": Sun Oct 09 2016 22:57:18 GMT+00:00 ,
+      "date": Mon Nov 21 2016 00:42:23 GMT+00:00 ,
       "message":  "Job retrieved and active" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 0 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 0 ,
       "status":  "active" ,
       "type":  "information"
@@ -59,27 +61,31 @@ For an example of what a job looks like with log history, here is a job created 
         "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
         "stack":  "Error: Job timed out (run time > 1000 ms)
-            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-            at tryOnTimeout (timers.js:232:11)
-            at Timer.listOnTimeout (timers.js:202:5)"
+            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+            at ontimeout (timers.js:365:14)
+            at tryOnTimeout (timers.js:237:5)
+            at Timer.listOnTimeout (timers.js:207:5)"
       } ,
-      "date": Sun Oct 09 2016 22:57:19 GMT+00:00 ,
-      "duration": 1027 ,
+      "date": Mon Nov 21 2016 00:42:24 GMT+00:00 ,
+      "duration": 1033 ,
       "errorMessage":  "Job timed out (run time > 1000 ms)" ,
       "errorStack":  "Error: Job timed out (run time > 1000 ms)
-          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-          at tryOnTimeout (timers.js:232:11)
-          at Timer.listOnTimeout (timers.js:202:5)" ,
+          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+          at ontimeout (timers.js:365:14)
+          at tryOnTimeout (timers.js:237:5)
+          at Timer.listOnTimeout (timers.js:207:5)" ,
       "message":  "Job processing failed" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 1 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 1 ,
       "status":  "failed" ,
       "type":  "warning"
     } ,
     {
-      "date": Sun Oct 09 2016 22:57:20 GMT+00:00 ,
+      "date": Mon Nov 21 2016 00:42:24 GMT+00:00 ,
       "message":  "Job retrieved and active" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 1 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 1 ,
       "status":  "active" ,
       "type":  "information"
@@ -89,27 +95,31 @@ For an example of what a job looks like with log history, here is a job created 
         "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
         "stack":  "Error: Job timed out (run time > 1000 ms)
-            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-            at tryOnTimeout (timers.js:232:11)
-            at Timer.listOnTimeout (timers.js:202:5)"
+            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+            at ontimeout (timers.js:365:14)
+            at tryOnTimeout (timers.js:237:5)
+            at Timer.listOnTimeout (timers.js:207:5)"
       } ,
-      "date": Sun Oct 09 2016 22:57:21 GMT+00:00 ,
-      "duration": 1036 ,
+      "date": Mon Nov 21 2016 00:42:25 GMT+00:00 ,
+      "duration": 1034 ,
       "errorMessage":  "Job timed out (run time > 1000 ms)" ,
       "errorStack":  "Error: Job timed out (run time > 1000 ms)
-          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-          at tryOnTimeout (timers.js:232:11)
-          at Timer.listOnTimeout (timers.js:202:5)" ,
+          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+          at ontimeout (timers.js:365:14)
+          at tryOnTimeout (timers.js:237:5)
+          at Timer.listOnTimeout (timers.js:207:5)" ,
       "message":  "Job processing failed" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 2 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 2 ,
       "status":  "failed" ,
       "type":  "warning"
     } ,
     {
-      "date": Sun Oct 09 2016 22:57:24 GMT+00:00 ,
+      "date": Mon Nov 21 2016 00:42:28 GMT+00:00 ,
       "message":  "Job retrieved and active" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 2 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 2 ,
       "status":  "active" ,
       "type":  "information"
@@ -119,61 +129,37 @@ For an example of what a job looks like with log history, here is a job created 
         "message":  "Job timed out (run time > 1000 ms)" ,
         "name":  "Error" ,
         "stack":  "Error: Job timed out (run time > 1000 ms)
-            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-            at tryOnTimeout (timers.js:232:11)
-            at Timer.listOnTimeout (timers.js:202:5)"
+            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+            at ontimeout (timers.js:365:14)
+            at tryOnTimeout (timers.js:237:5)
+            at Timer.listOnTimeout (timers.js:207:5)"
       } ,
-      "date": Sun Oct 09 2016 22:57:25 GMT+00:00 ,
-      "duration": 1074 ,
+      "date": Mon Nov 21 2016 00:42:29 GMT+00:00 ,
+      "duration": 1034 ,
       "errorMessage":  "Job timed out (run time > 1000 ms)" ,
       "errorStack":  "Error: Job timed out (run time > 1000 ms)
-          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-          at tryOnTimeout (timers.js:232:11)
-          at Timer.listOnTimeout (timers.js:202:5)" ,
+          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:112:17)
+          at ontimeout (timers.js:365:14)
+          at tryOnTimeout (timers.js:237:5)
+          at Timer.listOnTimeout (timers.js:207:5)" ,
       "message":  "Job processing failed" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+      "processCount": 3 ,
+      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
       "retryCount": 3 ,
       "status":  "failed" ,
       "type":  "warning"
-    } ,
-    {
-      "date": Sun Oct 09 2016 22:57:29 GMT+00:00 ,
-      "message":  "Job retrieved and active" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
-      "retryCount": 3 ,
-      "status":  "active" ,
-      "type":  "information"
-    } ,
-    {
-      "data": {
-        "message":  "Job timed out (run time > 1000 ms)" ,
-        "name":  "Error" ,
-        "stack":  "Error: Job timed out (run time > 1000 ms)
-            at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-            at tryOnTimeout (timers.js:232:11)
-            at Timer.listOnTimeout (timers.js:202:5)"
-      } ,
-      "date": Sun Oct 09 2016 22:57:30 GMT+00:00 ,
-      "duration": 1030 ,
-      "errorMessage":  "Job timed out (run time > 1000 ms)" ,
-      "errorStack":  "Error: Job timed out (run time > 1000 ms)
-          at Timeout.timeoutHandler (/home/grant/node-rethinkdb-job-queue/src/queue-process.js:113:17)
-          at tryOnTimeout (timers.js:232:11)
-          at Timer.listOnTimeout (timers.js:202:5)" ,
-      "message":  "Job processing failed" ,
-      "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
-      "retryCount": 3 ,
-      "status":  "terminated" ,
-      "type":  "error"
     }
   ] ,
   "priority": 40 ,
+  "processCount": 3 ,
   "progress": 0 ,
-  "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1460:d464d60d-1fff-48ce-9a64-3a988b4a3f6b" ,
+  "queueId":  "WebDev:rjqJobQueueTests:rjqJobQueueTestJobs:1484:8c45eaee-156f-47f7-8a85-7ae9e0ac4e8e" ,
+  "repeat": false ,
+  "repeatDelay": 300000 ,
   "retryCount": 3 ,
   "retryDelay": 2000 ,
   "retryMax": 3 ,
-  "status":  "terminated" ,
+  "status":  "failed" ,
   "timeout": 1000
 }
 
