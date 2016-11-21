@@ -95,3 +95,8 @@ q.process((job, next, onCancel) => {
 q.cancelJob(job).catch(err => console.error(err))
 
 ```
+
+## Related Documents
+
+*   [[Queue.reanimateJob]]
+*   [[Queue.removeJob]]
