@@ -69,7 +69,7 @@ If you instantiate a Queue object with options pointing to a database or table t
 
 To mitigate this issue there is a delay before the databases resources are created. This delay comprises of a fixed portion and a random portion. The `databaseInitDelay` option is exposing the fixed portion of the initialization delay. The random portion is hard coded and will be between zero and one second.
 
-This option is ignored if the Queue object is a [[Master Queue]]. Only the hard coded delay will apply.
+This option is ignored if the Queue object is a [[Queue Master]]. Only the hard coded delay will apply.
 
 ### `databaseInitDelay` Example
 
