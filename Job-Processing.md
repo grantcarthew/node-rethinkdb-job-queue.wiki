@@ -57,7 +57,7 @@ The Queue object will now retrieve the job from the database and process it. If 
 
 ## Related Documents
 
-*   [[How do I process multi-stat complex jobs?|FAQ#how-do-i-process-multi-state-complex-jobs]]
+*   [[How do I process multi-state complex jobs?|FAQ#how-do-i-process-multi-state-complex-jobs]]
 *   [[Tutorial]]
 *   [[Queue.process]]
 *   [[Queue.createJob]]
