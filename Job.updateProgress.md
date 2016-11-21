@@ -79,7 +79,7 @@ const job = q.createJob({ data: 'Something Important' })
 q.process((job, next) => {
     try {
 
-      foo.on('update', (percent) => {
+      foo.on('update', (queueId, jobId, percent) => {
         return job.updateProgress(percent)
       }
 

@@ -2,9 +2,9 @@
 
 ### Subject: `Queue`
 
-### Signature: `(qid)`
+### Signature: `(queueId)`
 
-__Returns:__ `qid` _String_
+__Returns:__ `queueId` _String_
 
 *   The [[Queue.id]] for the Queue object which has been detached from the database.
 
@@ -15,8 +15,8 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('detached', (qid) => {
-  console.log('Queue detached: ' + qid)
+q.on('detached', (queueId) => {
+  console.log('Queue detached: ' + queueId)
 })
 
 ```

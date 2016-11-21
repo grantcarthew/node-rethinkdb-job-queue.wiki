@@ -26,7 +26,7 @@ const qOptions = {
 
 const q = new Queue(null, qOptions)
 
-q.on('completed', (jobId) => {
+q.on('completed', (queueId, jobId, isRepeating) => {
   console.log('Job completed: ' + jobId)
 })
 
@@ -46,11 +46,8 @@ const qOptions = {
 
 const q = new Queue(null, qOptions)
 
-q.on('completed', (jobId) => {
+q.on('completed', (queueId, jobId, isRepeating) => {
   console.log('Job completed: ' + jobId)
 })
 
 ```
-
-
- 

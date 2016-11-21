@@ -15,7 +15,8 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('reanimated', (jobId) => {
+q.on('reanimated', (queueId, jobId) => {
+  console.log('Job reanimated by: ' + queueId)
   console.log('Job reanimated: ' + jobId)
 })
 

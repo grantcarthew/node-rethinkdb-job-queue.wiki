@@ -2,9 +2,9 @@
 
 ### Subject: `Queue`
 
-### Signature: `(qid)`
+### Signature: `(queueId)`
 
-__Returns:__ `qid` _String_
+__Returns:__ `queueId` _String_
 
 *   The [[Queue.id]] for the Queue object which is being stopped.
 
@@ -15,8 +15,8 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('stopping', (qid) => {
-  console.log('Queue stopping: ' + qid)
+q.on('stopping', (queueId) => {
+  console.log('Queue stopping: ' + queueId)
 })
 
 ```

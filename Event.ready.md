@@ -2,7 +2,7 @@
 
 ### Subject: `Queue`
 
-### Signature: `()`
+### Signature: `(queueId)`
 
 __Example:__
 
@@ -11,8 +11,8 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('ready', () => {
-  console.log('Queue ready')
+q.on('ready', (queueId) => {
+  console.log('Queue ready: ' + queueId)
 })
 
 ```

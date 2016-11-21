@@ -2,9 +2,9 @@
 
 ### Subject: `Queue`
 
-### Signature: `(qid)`
+### Signature: `(queueId)`
 
-__Returns:__ `qid` _String_
+__Returns:__ `queueId` _String_
 
 *   The [[Queue.id]] for the Queue object which has been dropped.
 
@@ -15,8 +15,8 @@ __Example:__
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('dropped', (qid) => {
-  console.log('Queue dropped: ' + qid)
+q.on('dropped', (queueId) => {
+  console.log('Queue dropped: ' + queueId)
 })
 
 ```
