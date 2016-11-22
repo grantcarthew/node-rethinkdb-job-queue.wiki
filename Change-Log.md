@@ -1,5 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.0.2 / 2016-11-22
+
+*   Fixed Node.js circular dependency.
+
 ## v2.0.1 / 2016-11-19
 
 *   Fixed [[Queue.reanimateJob]] api.
