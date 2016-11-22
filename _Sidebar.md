@@ -2,6 +2,7 @@
 
 *   [[Home]]
 *   [[Installation]]
+*   [[Examples]]
 *   [[FAQ]]
 *   [[Change Log]]
 
