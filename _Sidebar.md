@@ -34,6 +34,7 @@
 *   [[Scripts]]
 *   [[Debugging]]
 *   [[Testing]]
+*   [[Ideas]]
 
 ## API
 
