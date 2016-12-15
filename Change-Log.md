@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## vNEXT 2.1.0 / 2016-12
+
+*   Dependency packages updated.
+*   `Queue.queryRunOptions` added.
+
 ## v2.0.2 / 2016-11-22
 
 *   Fixed Node.js circular dependency.
