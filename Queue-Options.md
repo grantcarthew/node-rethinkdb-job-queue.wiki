@@ -6,7 +6,7 @@ When creating the Queue object you can supply options to customize the way the q
 |--------------------------------------------------------|------------|-----------------------------|
 | [name](#queue-name-option)                             | String     | `rjqJobList`                |
 | [databaseInitDelay](#queue-databaseinitdelay-option)   | Integer    | `1000` ms (1 sec)           |
-| [queryRunOptions](#queue-queryrunoptions-option)       | Boolean    | { readMode: 'majority' }    |
+| [queryRunOptions](#queue-queryrunoptions-option)       | Boolean    | `{ readMode: 'majority' }`  |
 | [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
 | [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
