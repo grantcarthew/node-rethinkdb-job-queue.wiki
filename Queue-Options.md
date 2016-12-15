@@ -82,6 +82,29 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue(null, { databaseInitDelay: 5000 })
 
 ```
+## Queue `queryRunOptions` Option
+
+### Default: `{ readMode: 'majority' }`
+
+### Valid: JavaScript object with valid properties.
+
+The `queryRunOptions` option was added to allow access to the [run options](https://www.rethinkdb.com/api/javascript/run/) for queries sent to the RethinkDB database.
+
+To provide [consistency guarantees](https://www.rethinkdb.com/docs/consistency/) when reading and writing to the RethinkDB database, the `readMode` for queries within `rethinkdb-job-queue` is set to `majority` by default. To quote from the [consistency guarantees](https://www.rethinkdb.com/docs/consistency/) page on the RethinkDB website:
+
+> 
+
+### `queryRunOptions` Example
+
+This example creates two queues using the default options except for the `name`. One of the queues is called 'registration' and the other 'video'. This example will create two Tables in the RethinkDB database called 'registration' and 'video'.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const regoQ = new Queue(null, { name: 'registration' })
+const videoProcessQ = new Queue(null, { name: 'video' })
+
+```
 
 ## Queue `changeFeed` Option
 
