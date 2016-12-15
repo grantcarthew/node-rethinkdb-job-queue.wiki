@@ -1,6 +1,6 @@
 # `rethinkdb-job-queue` Change log
 
-## vNEXT 2.1.0 / 2016-12
+## v2.1.0 / 2016-12-15
 
 *   Dependency packages updated.
 *   `Queue.queryRunOptions` added.
