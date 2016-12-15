@@ -3,7 +3,7 @@
 ## v2.1.0 / 2016-12-15
 
 *   Dependency packages updated.
-*   `Queue.queryRunOptions` added.
+*   [[Queue.queryRunOptions|Queue Options#queue-queryrunoptions-option]] added.
 
 ## v2.0.2 / 2016-11-22
 
