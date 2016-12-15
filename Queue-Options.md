@@ -92,7 +92,14 @@ The `queryRunOptions` option was added to expose access to the [run options](htt
 
 The default object sets the `readMode` value to `majority` to improve the database [consistency](https://www.rethinkdb.com/docs/consistency/).
 
-__Note:__ Set the `readMode` to `single` if you are only using a single server in your RethinkDB cluster. This will improve performance. You could also consider setting the `readMode` to `single` if you do not process very short jobs.
+### `readMode` Performance Consideration
+
+The default value of the `queryRunOptions` `readMode` option improves consistency of data access at the expense of performance. Consider changing the `readMode` to `single` if your use case is either of the following;
+
+*   You are only using a single server in your RethinkDB cluster.
+*   Your jobs take many seconds to complete.
+
+If you do change the run option `readMode` to `single` and you experience jobs being processed by multiple Queue workers, change it back to the default `majority` value.
 
 ### `queryRunOptions` Example
 
