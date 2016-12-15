@@ -86,7 +86,7 @@ const q = new Queue(null, { databaseInitDelay: 5000 })
 
 ### Default: `{ readMode: 'majority' }`
 
-### Valid: JavaScript object with valid properties.
+### Valid: JavaScript object with [valid properties](https://www.rethinkdb.com/api/javascript/run/).
 
 The `queryRunOptions` option was added to expose access to the [run options](https://www.rethinkdb.com/api/javascript/run/) for queries sent to the RethinkDB database.
 
