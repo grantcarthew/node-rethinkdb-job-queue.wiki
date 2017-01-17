@@ -6,6 +6,8 @@ Before doing any work on the source code or opening a pull request, consider [cr
 
 Something else to consider is if your idea should be implemented within `rethinkdb-job-queue` or created as a new project that uses `rethinkdb-job-queue` as a dependency.
 
+As a final note, be aware that this project uses [JavaScript Standard Style](http://standardjs.com/index.html) for all code. Ensure your pull requests follow this style before submitting.
+
 If you do decide to start coding please have a read of the other contributing documents:
 
 | Document       | Description                                                                    |
