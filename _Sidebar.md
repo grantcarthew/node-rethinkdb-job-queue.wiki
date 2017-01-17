@@ -31,6 +31,7 @@
 
 ## Contributing
 
+*   [[Contributing]]
 *   [[Scripts]]
 *   [[Debugging]]
 *   [[Testing]]
