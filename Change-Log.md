@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.1.1 / 2017-01-27
+
+*   Dependency packages updated.
+*   Fixed `queue-get-next-job.js` query to be atomic.
+
 ## v2.1.0 / 2016-12-15
 
 *   Dependency packages updated.
