@@ -85,11 +85,11 @@ next(null, 'Radiation levels are nominal')
 
 ```
 
-#### Partly Completed or Delayed Job (new in v2.2.0)
+#### Partly Completed or Delayed Job (v2.2.0)
 
 For some complex, multi-part, or fifo jobs you can part process them using this feature.
 
-For more detail on how to process complex jobs see the [[Complex Job Processing]] document. Following is how saving partly completed jobs works with the `next()` callback function.
+For more detail on how to process complex jobs see the [[Complex Job]] document. Following is how saving partly completed jobs works with the `next()` callback function.
 
 If you have finished processing a job and you have a reason to delay it, you can call the `next()` callback passing in the Job object itself. When you do this the following internal steps take place within the processing Queue object:
 
