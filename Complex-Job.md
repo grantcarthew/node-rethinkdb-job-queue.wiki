@@ -2,7 +2,21 @@
 
 This document is not finished!!!!
 
-## How do I process multi-state complex jobs?
+If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. This document will describe the options available for processing jobs that are difficult to work on with a standard queue.
+
+Following is a general list of complex job types you may come across whilst building software solutions:
+
+*   [Multi-Part Job](#multi-part-job)
+*   [FIFO Job](#fifo-job)
+*   [FILO Job](#filo-job)
+*   [Incomplete Job](#incomplete-job)
+
+
+
+*   FIFO ([First In First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics))) Job
+*   FILO ([First In Last Out](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))) Job
+
+## Multi-Part Job
 
 Like many modules on the [NPM registry](https://www.npmjs.com/), `rethinkdb-job-queue` is a building block that you use within your application. Its primary function is to reliably process jobs in a distributed application framework. It can be used on a single server very successfully though.
 
