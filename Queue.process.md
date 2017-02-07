@@ -56,14 +56,16 @@ __Returns:__ `Promise` => `Number`
 
 *   The number of running jobs for the Queue object.
 
-When your job has finished being processed you inform the Queue that the job has completed or failed by calling the `next()` function within your process handler. You can catch errors returned by the `next()` Promise. They will also be raised as [[error events|Event.error]].
+When your job has finished being processed you inform the Queue that the job has completed, updated, or failed by calling the `next()` function within your process handler. You can catch errors returned by the `next()` Promise. They will also be raised as [[error events|Event.error]].
 
-Within the Queue object the argument you pass to the `next()` informing the Queue object that the job has finished. The `next()` function follows the [Node.js style callback](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) pattern. The `next()` callback function is called with the Error object (if any) passed as the first argument. If no error was raised, the first argument will be passed as null. The following examples show the options for calling the `next()` callback:
+Within the Queue object the argument you pass to the `next()` informing the Queue object that the job processing has finished. The `next()` function follows the [Node.js style callback](https://nodejs.org/api/errors.html#errors_node_js_style_callbacks) pattern. The `next()` callback function is called with the Error object (if any) passed as the first argument. If no error was raised, the first argument will be passed as null. The following examples show the options for calling the `next()` callback:
 
 *   Any object or value to indicate job success.
    *   `next(null, 'Success Message')`
 *   An `undefined` value to indicate job success.
    *   `next()`
+*   The `Job` object to finish saving the job back to the queue for future processing.
+   *   `next(null, Job)`
 *   An `Error` object to indicate job failure.
    *   `next(new Error('Something went wrong'))`
 *   An `Error` object to indicate job failure containing a custom property `cancelJob` that will cause the Queue object to cancel the job preventing further retries.
