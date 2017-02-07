@@ -2,16 +2,15 @@
 
 This document is not finished!!!!
 
-If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. This document will describe the options available for processing jobs that are difficult to work on with a standard queue.
+If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. To help you decide, this document will describe some of the different ways you can employ the queue. The document is broken down into the following complex job processing types:
 
-Following is a general list of complex job types you may come across whilst building software solutions:
-
-*   [Multi-Part Job](#multi-part-job)
+*   [Fixed Multi-Part Job](#multi-part-job)
+*   [Variable Multi-Part Job](#multi-part-job)
 *   [FIFO Job](#fifo-job)
 *   [FILO Job](#filo-job)
 *   [Incomplete Job](#incomplete-job)
 
-## Multi-Part Job
+## Fixed Multi-Part Job
 
 Like many modules on the [NPM registry](https://www.npmjs.com/), `rethinkdb-job-queue` is a building block that you use within your application. Its primary function is to reliably process jobs in a distributed application framework. It can be used on a single server very successfully though.
 
