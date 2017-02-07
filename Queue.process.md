@@ -85,6 +85,28 @@ next(null, 'Radiation levels are nominal')
 
 ```
 
+#### Partly Completed or Delayed Job (new in v2.2.0)
+
+For some complex, multi-part, or fifo jobs you can part process them using this feature.
+
+For more detail on how to process complex jobs see the [[Complex Job Processing]] document. Following is how saving partly completed jobs works with the `next()` callback function.
+
+If you have finished processing a job and you have a reason to delay it, you can call the `next()` callback passing in the Job object itself. When you do this the following internal steps take place within the processing Queue object:
+
+1.   Job `timeout` processing and `onCancel` handlers are removed.
+2.   If the `Job` object has a [[Job Status]] of `active`, its status is changed to `waiting`.
+3.   The `Job` object is saved as is back to the queue database table.
+
+With this in mind, you have the ability to add or change any data associated with the job whilst the job is within the process handler, saving it on the `next()` call.
+
+```js
+
+job.ComplexStepsCompleted = 2
+job.dateEnable = <some date in the future>
+next(null, job)
+
+```
+
 #### Failed Job
 
 If the job processing has failed, create a new error object and pass it in as the only argument. The `error.message` and `error.stack` values will be [[logged|Job.log]] against the job.
