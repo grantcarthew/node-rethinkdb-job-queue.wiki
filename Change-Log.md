@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.2.0 / 2017-02-07
+
+*   Dependency packages updated.
+*   Added new feature to `next()` callback within [Queue.process](https://github.com/grantcarthew/node-rethinkdb-job-queue/wiki/Queue.process#nextnull-jobresult) handler. Now supports passing back the job.
+
 ## v2.1.1 / 2017-01-27
 
 *   Dependency packages updated.
