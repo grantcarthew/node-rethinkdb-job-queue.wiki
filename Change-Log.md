@@ -1,5 +1,12 @@
 # `rethinkdb-job-queue` Change log
 
+## vNext
+
+*   Added the `name` index.
+*   Added the `dateCreated` index.
+*   Added the [[Job.setName]] method.
+
+
 ## v2.2.0 / 2017-02-07
 
 *   Dependency packages updated.
