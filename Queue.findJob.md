@@ -41,23 +41,18 @@ Using the `Queue.findJob` method you can extract information about the jobs in t
 
 ## Examples
 
-This example shows how to ensure a job has not already been added to the queue before adding it. You will need some unique identification value assigned to the jobs to be able to find them. In this example there is a `Job.hash` property however you can use any key/value you like. If it is not a unique property then multiple results will be returned.
-
-__Warning:__ The `Queue.findJob` is a single atomic operation. It is possible for another Queue object to add the job to the queue in between you finding the job and adding the job.
+This example shows how to find jobs with a `subject` property set to `finance`.
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-let job = q.createJob({ hash: '12345678' }) // Some know hash value
+let job = q.createJob({ subject: 'finance' })
 
-// findJob will return any job that has job.hash === '12345678'
-q.findJob({ hash: '12345678' }).then((exists) => {
-  if (exists.length < 1) {
-    return q.addJob(job)
-  }
-  return
+// findJob will return any job that has job.subject === 'finance'
+q.findJob({ subject: 'finance' }).then((financeJobs) => {
+  // Do something with the finance jobs here.
 }).catch(err => console.error(err))
 
 ```
