@@ -25,6 +25,7 @@
 *   [[Job Logging]]
 *   [[Job Editing]]
 *   [[Job Schema]]
+*   [[Job Name]]
 *   [[Complex Job]]
 *   [[Delayed Job]]
 *   [[Cancel Job]]
