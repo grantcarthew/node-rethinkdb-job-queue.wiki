@@ -1,10 +1,11 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext
+## v2.3.0 / 2017-02-09
 
 *   Added the `name` index.
 *   Added the [[Job.setName]] method.
 *   Added the [[Queue.findJobByName]] method.
+*   Added the [[Queue.containsJobByName]] method.
 *   Improved [[Queue.findJob]] to return jobs in `dateCreated` order.
 
 ## v2.2.0 / 2017-02-07
