@@ -2,8 +2,6 @@
 
 ### This document is not finished!!!!
 
-I will complete this document after the features discussed in [#47](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/47) have been added.
-
 If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. To help you decide, this document will describe some of the different ways you can employ the queue. The document is broken down into the following complex job processing types:
 
 *   [Fixed Multi-Part Job](#multi-part-job)
@@ -11,6 +9,8 @@ If you have a need to process complex jobs `rethinkdb-job-queue` may do the job 
 *   [FIFO Job](#fifo-job)
 *   [FILO Job](#filo-job)
 *   [Incomplete Job](#incomplete-job)
+
+By all means use `rethinkdb-job-queue` if it meets your requirements, however please use the right tool for the right job. Consider other options before making a decision.
 
 ## Fixed Multi-Part Job
 
