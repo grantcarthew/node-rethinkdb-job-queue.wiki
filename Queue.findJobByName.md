@@ -35,6 +35,8 @@ When you assign names to jobs you give yourself a fast method of being able to r
 
 __Warning:__ All jobs with the same `name` value will be returned by the `Queue.findJobByName` method. This means you may get either an empty array `[]`, an array with one job `[job]`, or an array with many jobs, `[job1, job2, job3]`.
 
+If you are after a unique signature for your jobs, use the automatically generated [[Job.id]]. Ids are guaranteed to be unique.
+
 ## Examples
 
 This example creates a job with a `name` value of 'superman'. It then finds that job.
