@@ -49,6 +49,8 @@
 *   [[Queue.addJob]]
 *   [[Queue.getJob]]
 *   [[Queue.findJob]]
+*   [[Queue.findJobByName]]
+*   [[Queue.containsJobByName]]
 *   [[Queue.cancelJob]]
 *   [[Queue.reanimateJob]]
 *   [[Queue.removeJob]]
@@ -109,6 +111,7 @@
 
 ## Job Methods
 
+*   [[Job.setName]]
 *   [[Job.setPriority]]
 *   [[Job.setTimeout]]
 *   [[Job.setDateEnable]]
