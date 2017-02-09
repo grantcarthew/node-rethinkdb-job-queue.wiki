@@ -54,7 +54,7 @@ Following is a breakdown of all of the job properties and a brief description of
 
 ## Why is this Important?
 
-Although `rethinkdb-job-queue` supports a search feature by calling [[Queue.findJob]], you can use the job schema above and the RethinkDB driver to build your own search functionality. Apart from searching you could augment the jobs in the database any way you like.
+Although `rethinkdb-job-queue` supports a search feature by calling [[Queue.findJob]] and [[Queue.findJobByName]], you can use the job schema above and the RethinkDB driver to build your own search functionality. Apart from searching you could augment the jobs in the database any way you like.
 
 The RethinkDB driver is available to you by calling [[Queue.r]]. Once you have that you can use the [RethinkDB API](https://www.rethinkdb.com/api/javascript/) and the [rethinkdbdash API](https://github.com/neumino/rethinkdbdash) to interact with the job documents in the database.
 
