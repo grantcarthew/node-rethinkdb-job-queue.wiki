@@ -129,6 +129,7 @@
 ## Job Properties
 
 *   [[Job.id]]
+*   [[Job.name]]
 *   [[Job.priority]]
 *   [[Job.timeout]]
 *   [[Job.retryDelay]]
