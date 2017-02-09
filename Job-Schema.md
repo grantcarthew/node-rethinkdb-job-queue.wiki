@@ -15,6 +15,7 @@ _Note: The example here is describing the job schema only, not your own data for
   dateStarted: 2016-09-19T03:07:44.451Z,
   id: '5127d082-fe7e-4e88-b1de-7093029695c3',
   log: []
+  name: '5127d082-fe7e-4e88-b1de-7093029695c3',
   priority: 'normal',
   processCount: 1
   progress: 0,
@@ -38,6 +39,7 @@ Following is a breakdown of all of the job properties and a brief description of
 *   `dateStarted`: The date the [[job processing|Queue.process]] was last started. It may be a retry start date.
 *   `id`: The document id within the RethinkDB database.
 *   `log`: An array of log entries created from within the Queue object or by using [[Job.addLog]].
+*   `name`: A string value used to identify the job. See the [[Job Name]] document for more detail.
 *   `priority`: A [[number|Job Options#job-priority-option]] representing the processing order of the jobs.
 *   `processCount`: The number of times the job has been processed or attempted to be processed.
 *   `progress`: The user reported progress for the job. Updated with [[Job.updateProgress]].
