@@ -57,11 +57,28 @@ This approach would only be useful if the high level job did not need the job ta
 
 Using three features of `rethinkdb-job-queue` you could process each high level job as a single job within the job queue.
 
-Using the [[Job.name]] property in conjunction with [[Queue.findJobByName]] and the [[part processing|Queue.process#partly-completed-or-delayed-job-v220]] to maintain a queue job for each high level job. This queue job would contain all the tasks within the job. As each task gets completed update the job in the queue.
+Thanks to the [[Job.name]] property, the [[Queue.findJobByName]] method, and the [[part processing|Queue.process#partly-completed-or-delayed-job-v220]] feature, you could maintain the job state in a single queue job.
+
+Here is the general workflow for a job requiring `x` number of parts processed with delays between each part.
+
+1.   The high level job is received with `x` number of tasks.
+2.   The job is created and all the tasks get added to the job in an array or some other supported type.
+3.   The job is added to a single queue.
+4.   A worker node picks up the job for processing.
+5.   Withing the [[Queue.process]] handler the next `x` task is determined.
+6.   The current task is processed and completed.
+7.   Update the job properties or array to indicate that the current job task is complete.
+8.   If there will be a delay before the next task can be processed, change the [[Job.dateEnable]] value.
+9.   Invoke the [[next|Queue.process#nextnull-jobresult]] callback returning the Job object. Eg: `next(null, job)`.
+10.   When the job is available for processing again, repeat steps 4 to 10 until all tasks are complete.
+11.   Complete the queue job by calling `next(null, 'Job Complete')`.
+
+This is just to help you come up with a solution by prompting ideas on how to tackle the job.
+
 
 ## FIFO Job
 
-[First In First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics))
+The default behavior of `rethinkdb-job-queue` is as a [First In First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) queue. Simply add jobs to the queue and they will be processed in the order they were created.
 
 ## FILO Job
 
