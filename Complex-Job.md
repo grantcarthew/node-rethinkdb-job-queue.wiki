@@ -47,13 +47,13 @@ Please see the [[Tutorial]], [[Queue Constructor]], [[Queue PubSub]], [[Job Proc
 
 If you have jobs that can vary widely in the number of tasks required to process the jobs, there are a couple of ways you could approach this.
 
-### Dynamically Create New Queues
+#### Dynamically Create New Queues
 
 With this approach you could create large numbers of queues to maintain the high level job. This in turn will create large numbers of tables within the database. This is not a problem from a storage perspective because RethinkDB has [no hard limit](https://rethinkdb.com/limitations/) on the number of tables you can place into a database. It may cause issues within Nodejs.
 
 This approach would only be useful if the high level job did not need the job tasks to be processed in any particular order.
 
-### Use Named Jobs
+#### Use Named Jobs
 
 Using three features of `rethinkdb-job-queue` you could process each high level job as a single job within the job queue.
 
