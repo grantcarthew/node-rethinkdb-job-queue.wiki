@@ -2,7 +2,7 @@
 
 ### Usage: Read / Write
 
-__Default:__ Same as the [[Job.id]].
+__Default:__ Copy of the [[Job.id]].
 
 __Get:__ _String_
 
