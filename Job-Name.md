@@ -14,7 +14,7 @@ You can use the [[Job.name]] property for a number of purposes. Here are just a 
 
 ## Related Documents
 
-*   [[Complex Job]] - Explains how you can use the job name property to perform advanced job processing.
+*   [[Complex Job]] - How you can use the job name property to perform advanced job processing.
 *   [[Job.setName]] - Helper method to set the job name property.
 *   [[Queue.findJobByName]] - Use the `name` index to find named jobs.
 *   [[Queue.containsJobByName]] - Test if the named job exists.
