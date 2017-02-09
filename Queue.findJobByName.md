@@ -1,11 +1,10 @@
 ## Method Signature
 
-### `Queue.findJob(predicate, raw)`
+### `Queue.findJobByName(name, raw)`
 
-__Parameter:__ `predicate` _Object or Function_
+__Parameter:__ `name` _String_
 
-*   `predicate` can be a simple object or a complex function.
-*   If a function is passed you are restricted to using [RethinkDBs ReQL expressions](https://www.rethinkdb.com/api/javascript/filter/).
+*   `name` can be any string value.
 
 __Parameter:__ `raw` _Boolean_
 
@@ -20,64 +19,48 @@ __Example:__
 
 ```js
 
-q.findJob({ email: 'batman@batcave.org' }).then((jobs) => {
+q.findJobByName('superman').then((jobs) => {
   // jobs will either be an empty array
   // or an array of Job objects that have an
-  // email property equal to 'batman@batcave.org'
+  // name property equal to 'superman'
 }).catch(err => console.error(err))
 
 ```
 
 ## Description
 
-One of the most flexible methods on the Queue objects is the `Queue.findJob`. This method exposes the full and rich [filter](https://www.rethinkdb.com/api/javascript/filter/) functionality of the RethinkDB ReQL (RethinkDB Query Language).
+To find generic jobs within the queue you can use the [[Queue.findJob]] method. It has one major drawback though, it doesn't use database indexes. This is why the [[Job.name]] property and [[Job.setName]] methods were added to `rethinkdb-job-queue` in v2.3.0.
 
-Using the `Queue.findJob` method you can extract information about the jobs in the queue. Here is a quick list of information you could obtain using `Queue.findJob`.
+When you assign names to jobs you give yourself a fast method of being able to retrieve those jobs based on a custom string value. By calling `Queue.findJobByName` you are searching the jobs in your queue table using a database index. This makes `Queue.findJobByName` very fast with minimum load placed on the RethinkDB database.
 
-*   Confirm a job has not already been added to the queue (ensure unique job).
-*   Get all jobs related to a common task.
-*   Get all `failed` or `terminated` jobs.
-*   Produce reports on any job data.
+__Warning:__ All jobs with the same `name` value will be returned by the `Queue.findJobByName` method. This means you may get either an empty array `[]`, an array with one job `[job]`, or an array with many jobs, `[job1, job2, job3]`.
 
 ## Examples
 
-This example shows how to ensure a job has not already been added to the queue before adding it. You will need some unique identification value assigned to the jobs to be able to find them. In this example there is a `Job.hash` property however you can use any key/value you like. If it is not a unique property then multiple results will be returned.
-
-__Warning:__ The `Queue.findJob` is a single atomic operation. It is possible for another Queue object to add the job to the queue in between you finding the job and adding the job.
+This example creates a job with a `name` value of 'superman'. It then finds that job.
 
 ```js
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-let job = q.createJob({ hash: '12345678' }) // Some know hash value
+let job = q.createJob().setName('superman')
+// job.name === 'superman'
 
-// findJob will return any job that has job.hash === '12345678'
-q.findJob({ hash: '12345678' }).then((exists) => {
-  if (exists.length < 1) {
-    return q.addJob(job)
+// findJobByName will return any job that has job.name === 'superman'
+q.findJobByName('superman').then((supermen) => {
+  if (supermen.length === 1) {
+    // Do something with superman
+  } else {
+    // Is this an error?
   }
-  return
 }).catch(err => console.error(err))
 
 ```
 
-This example shows how to use a function as the predicate. The function will return all jobs that completed between January 1st, 2012 (included) and January 1st, 2013 (excluded).
+## Related Documents
 
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-
-const predicate = function (job) {
-  return job('dateCompleted').during(
-    q.r.time(2012, 1, 1, 'Z'), q.r.time(2013, 1, 1, 'Z'))
-}
-
-q.findJob(predicate).then((jobs) => {
-  // Zero or more jobs in an array.
-}).catch(err => console.error(err))
-
-```
-
-To really understand how powerful this functionality is please read more on the [ReQL filter page](https://www.rethinkdb.com/api/javascript/filter/).
+*   [[Queue.containsJobByName]] - This is a job name existence test method.
+*   [[Job.name]] - The `name` property details.
+*   [[Job.setName]] - Helper method to set the job name.
+*   [[Complex Job]] - Describes how to process complex jobs.
