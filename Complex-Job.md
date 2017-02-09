@@ -86,6 +86,42 @@ The default behavior of `rethinkdb-job-queue` is as a [First In First Out](https
 
 ## Incomplete Job
 
+If you have jobs that may need to be placed back into the queue due to a known delay or transient failure, you can use the [[partly completed or delayed|Queue.process#partly-completed-or-delayed-job-v220]] processing feature provided by the `next()` callback.
+
+Here is an example using code:
+
+```js
+
+const processingModule = <your processing module>
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+const job = q.createJob()
+
+// Here we attach the jobs payload.
+job.data = "Something Important"
+
+q.addJob(job).catch(err => console.error(err))
+
+// Queue.process can be placed before or after adding jobs
+q.process((job, next, onCancel) => {
+  onCancel(job, () => {
+    // Cancel your job processing here
+  })
+
+  return processingModule.process(job.data).then((completed) => {
+    if (completed === 'delayed') {
+      job.dateEnable = <some future date>
+      // The following next call will save the job back to the queue
+      next(null, job)
+    } else if (completed === 'success') {
+      next(null, completed)
+    } else {
+      next(new Error('Something went wrong'))
+    }
+  }).catch(err => console.error)
+})
+
+```
 
 
 
