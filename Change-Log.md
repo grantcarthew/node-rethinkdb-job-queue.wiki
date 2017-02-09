@@ -3,9 +3,9 @@
 ## vNext
 
 *   Added the `name` index.
-*   Added the `dateCreated` index.
 *   Added the [[Job.setName]] method.
-
+*   Added the [[Queue.findJobByName]] method.
+*   Improved [[Queue.findJob]] to return jobs in `dateCreated` order.
 
 ## v2.2.0 / 2017-02-07
 
