@@ -11,7 +11,7 @@ __Parameter:__ `raw` _Boolean_
 
 *   True to return raw database data rather than a Job object
 
-__Returns:__ `Array`
+__Returns:__ `Promise` => `Array`
 
 *   An `Array` of Job objects or an empty `Array`.
 *   If you set `raw`, an `Array` of generic JavaScript objects.
