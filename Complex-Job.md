@@ -6,7 +6,7 @@ Like many modules on the [NPM registry](https://www.npmjs.com/), `rethinkdb-job-
 
 If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. To help you decide, this document will describe some of the different ways you can employ the queue. The document is broken down into the following complex job processing types:
 
-*   [Fixed Multi-Part Job](#multi-part-job)
+*   [Fixed Multi-Part Job](#fixed-multi-part-job)
 *   [Variable Multi-Part Job](#variable-multi-part-job)
 *   [FIFO Job](#fifo-job)
 *   [FILO Job](#filo-job)
