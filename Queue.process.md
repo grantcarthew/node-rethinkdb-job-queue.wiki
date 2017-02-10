@@ -85,7 +85,9 @@ next(null, 'Radiation levels are nominal')
 
 ```
 
-#### Partly Completed or Delayed Job (v2.2.0)
+#### Partly Completed or Delayed Job
+
+__New since v2.2.0__
 
 For some complex, multi-part, or fifo jobs you can part process them using this feature.
 
