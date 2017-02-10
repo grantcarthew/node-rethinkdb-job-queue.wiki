@@ -110,7 +110,18 @@ The benefit of the `name` property is that it is backed by an index within the d
 
 ### `name` Example
 
+The below example simply creates a named job for the user 'Batman':
 
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+let job = q.createJob().setName('Batman')
+
+// Now add the job to the Queue
+
+```
 
 ## Job `priority` Option
 
