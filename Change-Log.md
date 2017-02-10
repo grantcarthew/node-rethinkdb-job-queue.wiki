@@ -1,5 +1,13 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.3.1 / 2017-02-10
+
+*   Dependency packages updated.
+*   Circular dependency removed.
+*   Duplicate function removed.
+*   Refactored queue.js.
+*   bitHound config added.
+
 ## v2.3.0 / 2017-02-09
 
 *   Added the `name` index.
