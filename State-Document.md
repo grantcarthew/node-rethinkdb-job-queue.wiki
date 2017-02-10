@@ -1,6 +1,6 @@
 ## Description
 
-To enable passing of messages to Queue objects in a distributed processing environment, `rethinkdb-job-queue` uses a document in the queue table called the State Document.
+To enable the passing of messages to Queue objects in a distributed processing environment, `rethinkdb-job-queue` uses a document in the queue table called the State Document.
 
 Here is an example of the State Document:
 
