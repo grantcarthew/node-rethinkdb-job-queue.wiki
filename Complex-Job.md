@@ -84,6 +84,8 @@ The default behavior of `rethinkdb-job-queue` is as a [First In First Out](https
 
 I don't really think `rethinkdb-job-queue` is a good solution if you need [First In Last Out](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) job processing. If you think of a good way to process FILO jobs with the queue [let me know](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/new).
 
+For reference [Mnemonist](https://yomguithereal.github.io/mnemonist/) has a [Stack (FILO or LIFO)](https://yomguithereal.github.io/mnemonist/stack) data structure however it is not backed by a persistent storage layer.
+
 ## Incomplete Job
 
 If you have jobs that may need to be placed back into the queue due to a known delay or transient failure, you can use the [[partly completed or delayed|Queue.process#partly-completed-or-delayed-job-v220]] processing feature provided by the `next()` callback.
