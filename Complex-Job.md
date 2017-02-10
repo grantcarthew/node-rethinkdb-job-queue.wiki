@@ -1,7 +1,5 @@
 ## Description
 
-### This document is not finished!!!!
-
 Like many modules on the [NPM registry](https://www.npmjs.com/), `rethinkdb-job-queue` is a building block that you use within your application. Its primary function is to reliably process jobs in a distributed application framework. It can be used on a single server very successfully though.
 
 If you have a need to process complex jobs `rethinkdb-job-queue` may do the job for you. To help you decide, this document will describe some of the different ways you can employ the queue. The document is broken down into the following complex job processing types:
