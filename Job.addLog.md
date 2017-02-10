@@ -230,6 +230,6 @@ q.addJob(job).then((savedJobs) => {
 
 ## Related Documents
 
-*   [[Job Logging]]: Describes the different log entries you will see against a job.
-*   [[Job.update]]: Method to change any job values.
+*   [[Job Logging]]
+*   [[Job.update]]
  

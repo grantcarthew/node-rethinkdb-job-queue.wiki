@@ -50,7 +50,7 @@ q.containsJobByName('12345678').then((exists) => {
 
 ## Related Documents
 
-*   [[Queue.findJobByName]] - Returns the jobs rather than just `true` or `false`.
-*   [[Job.setName]] - Sets the job name.
-*   [[Complex Job]] - Explains complex job processing ideas.
+*   [[Queue.findJobByName]]
+*   [[Job.setName]]
+*   [[Complex Job]]
 

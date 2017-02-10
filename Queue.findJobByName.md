@@ -62,7 +62,7 @@ q.findJobByName('superman').then((supermen) => {
 
 ## Related Documents
 
-*   [[Queue.containsJobByName]] - This is a job name existence test method.
-*   [[Job.name]] - The `name` property details.
-*   [[Job.setName]] - Helper method to set the job name.
-*   [[Complex Job]] - Describes how to process complex jobs.
+*   [[Queue.containsJobByName]]
+*   [[Job.name]]
+*   [[Job.setName]]
+*   [[Complex Job]]
