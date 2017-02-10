@@ -57,7 +57,7 @@ This approach would only be useful if the high level job did not need the job ta
 
 Using three features of `rethinkdb-job-queue` you could process each high level job as a single job within the job queue.
 
-Thanks to the [[Job.name]] property, the [[Queue.findJobByName]] method, and the [[part processing|Queue.process#partly-completed-or-delayed-job-v220]] feature, you could maintain the job state in a single queue job.
+Thanks to the [[Job.name]] property, the [[Queue.findJobByName]] method, and the [[part processing|Queue.process#partly-completed-or-delayed-job]] feature, you could maintain the job state in a single queue job.
 
 Here is the general workflow for a job requiring `x` number of parts processed with delays between each part.
 
@@ -88,7 +88,7 @@ For reference [Mnemonist](https://yomguithereal.github.io/mnemonist/) has a [Sta
 
 ## Incomplete Job
 
-If you have jobs that may need to be placed back into the queue due to a known delay or transient failure, you can use the [[partly completed or delayed|Queue.process#partly-completed-or-delayed-job-v220]] processing feature provided by the `next()` callback.
+If you have jobs that may need to be placed back into the queue due to a known delay or transient failure, you can use the [[partly completed or delayed|Queue.process#partly-completed-or-delayed-job]] processing feature provided by the `next()` callback.
 
 Here is an example using code:
 
