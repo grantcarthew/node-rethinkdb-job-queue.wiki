@@ -2,15 +2,16 @@
 
 To process anything using `rethinkdb-job-queue` you need to create Job objects. These Job objects are created by using [[Queue.createJob]]. When a job is created there are five options available for you to customize how the job is processed within the queue.
 
-| Option                                 | Type      | Default              |
-|----------------------------------------|-----------|----------------------|
-| [dateEnable](#job-dateenable-option)   | Date      | `new Date()`         |
-| [priority](#job-priority-option)       | String    | `normal`             |
-| [timeout](#job-timeout-option)         | Integer   | `300000` ms (5 min)  |
-| [retryMax](#job-retrymax-option)       | Integer   | `3`                  |
-| [retryDelay](#job-retrydelay-option)   | Integer   | `600000` ms (10 min) |
-| [repeat](#job-repeat-option)           | Bool/Int  | `false`              |
-| [repeatDelay](#job-repeatdelay-option) | Integer   | `300000` ms (5 min)  |
+| Option                                 | Type      | Default                   |
+|----------------------------------------|-----------|---------------------------|
+| [name](#job-name-option)               | String    | `uuid` same as the Job id |
+| [priority](#job-priority-option)       | String    | `normal`                  |
+| [timeout](#job-timeout-option)         | Integer   | `300000` ms (5 min)       |
+| [retryMax](#job-retrymax-option)       | Integer   | `3`                       |
+| [retryDelay](#job-retrydelay-option)   | Integer   | `600000` ms (10 min)      |
+| [repeat](#job-repeat-option)           | Bool/Int  | `false`                   |
+| [repeatDelay](#job-repeatdelay-option) | Integer   | `300000` ms (5 min)       |
+| [dateEnable](#job-dateenable-option)   | Date      | `new Date()`              |
 
 You can change the job option default values for the Queue object, meaning you do not need to customize each job. See the [[Queue.jobOptions]] document for more detail.
 
@@ -21,6 +22,7 @@ There are four ways to set or change the job options.
 *   Set the default options using the [[Queue.jobOptions]] property.
 *   Supply options with the data when calling the [[Queue.createJob]] method.
 *   Use the fluent API on a Job object. Fluent APIs are;
+   *   [[Job.setName]]
    *   [[Job.setPriority]]
    *   [[Job.setTimeout]]
    *   [[Job.setRetryMax]]
@@ -41,6 +43,7 @@ const q = new Queue()
 
 // Change the default options for every new job.
 q.jobOptions = {
+  name: 'Unique or Group Name',
   priority: 'low',
   timeout: 200,
   retryMax: 2,
@@ -56,6 +59,7 @@ let job = q.createJob({ priority: 'low' }).setTimeout(10000)
 job.retryMax = 4
 
 // The job object will have these options values.
+// name = 'Unique or Group Name'
 // priority = 'low'
 // timeout = 10000
 // retryMax = 4
@@ -91,6 +95,22 @@ let job = q.createJob().setDateEnable(new Date() + 1000000)
 // Now add the job to the Queue
 
 ```
+
+## Job `name` Option
+
+### Default: `uuid` copied from the [[Job.id]].
+
+### Valid: Any string value.
+
+You can use the `name` job property to group jobs or identify jobs.
+
+__Warning:__ Setting the job `name` is not guaranteed to be unique. Use the [[Job.id]] for unique identification.
+
+The benefit of the `name` property is that it is backed by an index within the database. This makes [[finding named jobs|Queue.findJobByName]] and [[testing job existence|Queue.containsJobByName]] faster with less load on the database.
+
+### `name` Example
+
+
 
 ## Job `priority` Option
 
