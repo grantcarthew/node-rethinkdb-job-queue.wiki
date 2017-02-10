@@ -72,7 +72,7 @@ job.retryMax = 4
 
 ## Job `name` Option
 
-### Default: `uuid` copied from the [[Job.id]].
+### Default: `uuid` copied from the [[Job.id]]
 
 ### Valid: Any string value.
 
