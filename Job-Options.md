@@ -70,32 +70,6 @@ job.retryMax = 4
 
 ```
 
-## Job `dateEnable` Option
-
-### Default: `new Date()` _Current date and time_
-
-### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
-
-You don't need to change this option if you are happy for the job to be processed as soon as possible. If you wish to delay the job processing until a future date, change this option.
-
-See the [[Delayed Job]] document for more detail.
-
-### `dateEnable` Example
-
-The below example sets the `dateEnable` value to now plus 1000000 milliseconds:
-
-```js
-
-const Queue = require('rethinkdb-job-queue')
-const q = new Queue()
-
-
-let job = q.createJob().setDateEnable(new Date() + 1000000)
-
-// Now add the job to the Queue
-
-```
-
 ## Job `name` Option
 
 ### Default: `uuid` copied from the [[Job.id]].
@@ -291,6 +265,32 @@ const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
 let job = q.createJob().setRepeat(3).setRepeatDelay(86400000)
+
+// Now add the job to the Queue
+
+```
+
+## Job `dateEnable` Option
+
+### Default: `new Date()` _Current date and time_
+
+### Valid: Any date. The job will be processed only after the current date is past the `dateEnable` value.
+
+You don't need to change this option if you are happy for the job to be processed as soon as possible. If you wish to delay the job processing until a future date, change this option.
+
+See the [[Delayed Job]] document for more detail.
+
+### `dateEnable` Example
+
+The below example sets the `dateEnable` value to now plus 1000000 milliseconds:
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue()
+
+
+let job = q.createJob().setDateEnable(new Date() + 1000000)
 
 // Now add the job to the Queue
 
