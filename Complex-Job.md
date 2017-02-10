@@ -82,7 +82,7 @@ The default behavior of `rethinkdb-job-queue` is as a [First In First Out](https
 
 ## FILO Job
 
-[First In Last Out](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+I don't really think `rethinkdb-job-queue` is a good solution if you need [First In Last Out](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) job processing. If you think of a good way to process FILO jobs with the queue [let me know](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/new).
 
 ## Incomplete Job
 
