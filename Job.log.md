@@ -1,6 +1,6 @@
 ## Property Details
 
-### Usage: Read Only
+### Usage: Read / Write
 
 __Get:__ _Array_
 

@@ -10,9 +10,10 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 
 | API                          | Type     | Description                                            |
 |------------------------------|----------|--------------------------------------------------------|
-| [[Job.setDateEnable]]        | Method   | Changes the jobs `dateEnable` value                    |
+| [[Job.setName]]              | Method   | Changes the jobs `name` value                          |
 | [[Job.setPriority]]          | Method   | Changes the jobs `priority` value                      |
 | [[Job.setTimeout]]           | Method   | Changes the jobs `timeout` value                       |
+| [[Job.setDateEnable]]        | Method   | Changes the jobs `dateEnable` value                    |
 | [[Job.setRetryMax]]          | Method   | Changes the jobs `retryMax` value                      |
 | [[Job.setRetryDelay]]        | Method   | Changes the jobs `retryDelay` value                    |
 | [[Job.setRepeat]]            | Method   | Changes the jobs `repeat` value                        |
@@ -23,6 +24,7 @@ Note: Although the properties below do not indicate __[Read Only]__, do not chan
 | [[Job.addLog]]               | Method   | Saves a log entry against the job                      |
 | [[Job.getLastLog]]           | Method   | Retrieves the latest or last log entry                 |
 | [[Job.id]]                   | Property | The UUID for the job                                   |
+| [[Job.name]]                 | Property | Name value for the job                                 |
 | [[Job.priority]]             | Property | Priority value for the job                             |
 | [[Job.timeout]]              | Property | The processing timeout value for the job               |
 | [[Job.retryDelay]]           | Property | After failure, the delay before retry                  |

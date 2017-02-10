@@ -12,6 +12,8 @@ Job objects are stored in the RethinkDB database and contain the [[details or da
 | [[Queue.addJob]]             | Method   | Adds Job objects to the queue for processing           |
 | [[Queue.getJob]]             | Method   | Returns updated jobs from the Queue                    |
 | [[Queue.findJob]]            | Method   | Returns an array of jobs based on a predicate filter   |
+| [[Queue.findJobByName]]      | Method   | Returns an array of jobs based on a string name        |
+| [[Queue.containsJobByName]]  | Method   | Returns a boolean if a job with the name exists        |
 | [[Queue.cancelJob]]          | Method   | Permanently cancels one or more jobs in the Queue      |
 | [[Queue.reanimateJob]]       | Method   | Re-enables a job that was cancelled or terminated      |
 | [[Queue.removeJob]]          | Method   | Permanently removes one or more jobs from the Queue    |
