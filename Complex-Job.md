@@ -26,7 +26,7 @@ Here is an example of the logic required to build an application that has a comp
 
 With the above three tasks we can use `rethinkdb-job-queue` to manage each task by creating three distinct queues; `ActivationEmail`, `SPRegistration`, and `ConfirmationEmail` queues.
 
-For the management of the higher level task you will need to build this logic into your application and use your applications database to save each state. You could add another queue for the higher level application logic also however this will not be described below.
+For the management of the higher level task you will need to build this logic into your application and use your applications database to save each state. You could add another queue for the higher level application logic however this will not be described below.
 
 The application logic would go something like this;
 
