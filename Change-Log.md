@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## v2.3.2 / 2017-02-16
+
+*   Fixed `next()` with undefined arguments bug.
+*   Dependency packages updated.
+
 ## v2.3.1 / 2017-02-10
 
 *   Dependency packages updated.
