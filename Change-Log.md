@@ -3,6 +3,7 @@
 ## vNext / 2017-02-20
 
 *   Changed [[Event.error]] arguments due to [API design flaw and Nodejs bug](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/55). This is a breaking public API change.
+*   Dependency packages updated.
 
 ## v2.3.2 / 2017-02-16
 
