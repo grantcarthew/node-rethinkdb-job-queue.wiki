@@ -5,13 +5,10 @@
 ![Thinker](https://cdn.rawgit.com/grantcarthew/node-rethinkdb-job-queue/master/thinkerjoblist.png)
 
 
-Find all the details you need about the job queue in this wiki.
-
-See the menu on your right for links to the documents.
-
-See the [[Change Log]] for details about what has changed.
-
-See the documentation [[WORKLOG]] for current documentation state.
+*   Find all the details you need about the job queue in this wiki.
+*   See the menu on your right for links to the documents.
+*   See the [[Change Log]] for details about what has changed.
+*   See the documentation [[WORKLOG]] for current documentation state.
 
 ## What is a job queue?
 
