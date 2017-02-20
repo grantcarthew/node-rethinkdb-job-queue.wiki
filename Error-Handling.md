@@ -40,6 +40,6 @@ This example will log all errors that occur within the Queue object.
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('error', (queueId, err) => console.error(err))
+q.on('error', (err) => console.error(err))
 
 ```
