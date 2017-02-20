@@ -9,13 +9,9 @@ Find all the details you need about the job queue in this wiki.
 
 See the menu on your right for links to the documents.
 
-## v2.0 Breaking Changes
+See the [[Change Log]] for details about what has changed.
 
-Please be aware that `rethinkdb-job-queue` version 2.0.0 has been published to NPM and there are breaking changes. See the [[Change Log]] for details about what has changed.
-
-The documentation in this wiki has been fully updated for v2.0.
-
-See the documentation [[WORKLOG]] for more detail.
+See the documentation [[WORKLOG]] for current documentation state.
 
 ## What is a job queue?
 
