@@ -31,7 +31,7 @@ q.addJob(job).catch(err => console.error(err))
 
 ## Error Event
 
-When you create your Queue object you can subscribe to the [[error event|Event.error]] and log or respond to errors within the callback method.
+When you create your Queue object you can subscribe to the [[error event|Event.error]] and log or respond to errors within the callback method. The error object will contain an extra property `queueId` to help identify the Queue object involved in raising the error.
 
 This example will log all errors that occur within the Queue object.
 
@@ -40,6 +40,9 @@ This example will log all errors that occur within the Queue object.
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
 
-q.on('error', (err) => console.error(err))
+q.on('error', (err) => {
+  console.log('Queue Id: ' + err.queueId)
+  console.error(err)
+})
 
 ```
