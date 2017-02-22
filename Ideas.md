@@ -18,3 +18,7 @@ Would be a good addition.
 Found this: https://github.com/whyhankee/dbwrkr
 It's a shame it was not around before I started work on the queue.
 
+### Add [[Job.name]] to the arguments returned by the `Events`.
+
+This was a feature I didn't think about adding when the `name` feature was added to jobs. Could be handy to have the job name in the returned events. This would probably change the public API though so would need some thought.
+
