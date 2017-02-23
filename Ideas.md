@@ -13,6 +13,8 @@ Add an export option to the Queue object.
 Saw this on a [Bull PR](https://github.com/OptimalBits/bull/pull/395#discussion_r89953817) to add rate limiting.
 Would be a good addition.
 
+A [great discussion on Kue](https://github.com/Automattic/kue/issues/441) about rate limiting.
+
 ### DBWRKR Project
 
 Found this: https://github.com/whyhankee/dbwrkr
