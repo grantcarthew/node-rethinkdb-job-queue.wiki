@@ -41,13 +41,15 @@ const queueName = module.exports.queueName = 'rjqJobQueueTestJobs'
 
 ```
 
-Also, take note of the [test-current](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/tests/test-current.js) file. If you are trying to work on just a limited feature this will make your testing a lot faster.
-
-Simply run the current module you want to test as an argument as follows:
+If you wish to run a tests for a single module use the example command below from within the `rethinkdb-job-queue` directory. This will make your testing a lot faster.
 
 ```sh
 
-> npm run tc queueProcess
+# Minimal output
+> ./node_modules/.bin/tap ./tests/queue-process.spec.js
+
+# Verbose output with extended test timeout
+> ./node_modules/.bin/tap ./tests/queue-process.spec.js --timeout 10000 --reporter tap
 
 ```
 
