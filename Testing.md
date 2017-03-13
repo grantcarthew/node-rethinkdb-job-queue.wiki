@@ -53,57 +53,8 @@ If you wish to run a tests for a single module use the example command below fro
 
 ```
 
-If you make a mistake with the module name or run the command without a module argument the following help will be displayed:
-
-```sh
-
- ==============================================
-   INVALID TEST NAME!
-   Use one of the test names below:
- ==============================================
-   enums
-   is
-   datetime
-   dbAssertDatabase
-   dbAssertTable
-   dbAssertIndex
-   dbAssert
-   dbDriver
-   dbResult
-   dbReview
-   job
-   jobOptions
-   jobParse
-   jobProgress
-   jobCompleted
-   jobUpdate
-   jobFailed
-   jobLog
-   queue
-   queueDb
-   queueState
-   queueAddJob
-   queueGetJob
-   queueFindJob
-   queueGetNextJob
-   queueReanimateJob
-   queueProcess
-   queueChange
-   queueInterruption
-   queueCancelJob
-   queueRemoveJob
-   queueReset
-   queueStop
-   queueDrop
-   queueSummary
- ==============================================
-   Example: npm run tc jobOptions
- ==============================================
-
-```
-
 Have you read the [[Debugging]] document yet?
 
 ## Test Cleanup
 
-The integration tests for `rethinkdb-job-queue` will leave an empty database on your `RethinkDB` server. Please connect to the [RethinkDB web interface](https://www.rethinkdb.com/docs/administration-tools/) and delete the database.
+The integration tests for `rethinkdb-job-queue` will leave a database on your `RethinkDB` server. Please connect to the [RethinkDB web interface](https://www.rethinkdb.com/docs/administration-tools/) and delete the database.
