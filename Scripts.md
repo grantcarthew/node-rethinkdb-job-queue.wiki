@@ -10,8 +10,6 @@ To use the below commands from the command line, change directory into the locat
 |--------------------|-------------------------------------------------------------------------------------|
 | `npm test`         | Integration tests                                                                   |
 | `npm run tv`       | Integration tests with verbose output                                               |
-| `npm run tc`       | Single integration test eg: `npm run tc jobOptions`                                 |
-| `npm run tcd`      | Single integration test with debug eg: `npm run tcd jobOptions`                      |
 | `npm run lint`     | [JavaScript Standard Style](http://standardjs.com/) linting                         |
 | `npm run coverage` | Produces a coverage report using [Istanbul](https://github.com/gotwarlost/istanbul) |
 | `npm run build`    | Transpiles the `src` directory to the `dist` directory                              |
