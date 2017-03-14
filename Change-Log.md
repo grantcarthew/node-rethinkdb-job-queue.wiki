@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## v3.0.1 / 2017-03-13
+
+*   Fixed logic bug related to `next(err)` calls.
+*   Major changes to tests making them atomic (each test is using its own table).
+
 ## v3.0.0 / 2017-02-20
 
 *   Changed [[Event.error]] arguments due to [API design flaw and Nodejs bug](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/55). This is a breaking public API change.
