@@ -4,6 +4,7 @@
 
 *   Fixed logic bug related to `next(err)` calls.
 *   Major changes to tests making them atomic (each test is using its own table).
+*   Dependency packages updated.
 
 ## v3.0.0 / 2017-02-20
 
