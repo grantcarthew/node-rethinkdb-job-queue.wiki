@@ -1,5 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
+## vNext
+
+*   Add Job.truncateLog feature.
+
 ## v3.0.1 / 2017-03-13
 
 *   Fixed logic bug related to `next(err)` calls.
