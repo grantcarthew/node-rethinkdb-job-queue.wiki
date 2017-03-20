@@ -1,8 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext
+## v3.1.0 / 2017-03-20
 
-*   Add Job.truncateLog feature.
+*   Add [[Queue.limitJobLogs]] option and feature.
+*   Dependency packages updated.
 
 ## v3.0.1 / 2017-03-13
 
