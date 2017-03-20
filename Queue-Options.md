@@ -10,7 +10,7 @@ When creating the Queue object you can supply options to customize the way the q
 | [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
 | [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
-| [limitJobLogs](#queue-limitjoblogs-option)           | Integer    | `1000` log entries          |
+| [limitJobLogs](#queue-limitjoblogs-option)             | Integer    | `1000` log entries          |
 | [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |
 
 ## Options Example
@@ -184,6 +184,8 @@ const q = new Queue(null, { masterInterval: 600000 })
 ### Default: `1000` maximum number of log entries for each job
 
 ### Valid: Any positive integer. Do set to `0`.
+
+If your job queue is using the [[Job Repeat]] option or some other variant of processing that will cause a job to never be completed or terminated, then the Jobs log entries will continue to grow in number. This Queue option will limit the Jobs log entries to the value specified.
 
 ## Queue `removeFinishedJobs` Option
 
