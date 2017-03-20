@@ -10,7 +10,7 @@ When creating the Queue object you can supply options to customize the way the q
 | [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
 | [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
 | [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
-| [limitJobLogs](#queue-limit-job-logs-option)           | Integer    | `1000` log entries          |
+| [limitJobLogs](#queue-limitjoblogs-option)           | Integer    | `1000` log entries          |
 | [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |
 
 ## Options Example
