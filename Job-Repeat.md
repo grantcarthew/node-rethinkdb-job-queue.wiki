@@ -10,6 +10,8 @@ If a job fails processing and has the [[retry options|Job Retry]] enabled, the j
 
 __Note:__ If the queue is not working hard the repeated processing of jobs will require the [[Queue Master]] review process to begin processing the job after the [[Job.repeatDelay]] time period.
 
+__Note:__ Consider setting the Queue option [[limitJobLogs|Queue-Options#queue-limitjoblogs-option]] to a smaller number than the default `1000` log entries.
+
 __Warning:__ Do not set the [[retryDelay|Job Options#job-retrydelay-option]] value too low unless the repeated job takes a long time to run. Judge the delay time related to the task as hand.
 
 ## Examples
