@@ -36,6 +36,7 @@ Job objects are stored in the RethinkDB database and contain the [[details or da
 | [[Queue.changeFeed]]         | Property | Queue change feed instance __[Read Only]__             |
 | [[Queue.master]]             | Property | Queue master status __[Read Only]__                    |
 | [[Queue.masterInterval]]     | Property | The master Queue review interval __[Read Only]__       |
+| [[Queue.limitJobLogs]]       | Property | Limits maximum job log entries __[Read Only]__         |
 | [[Queue.removeFinishedJobs]] | Property | Queue clean up configuration __[Read Only]__           |
 | [[Queue.running]]            | Property | Number of jobs being processed __[Read Only]__         |
 | [[Queue.concurrency]]        | Property | Maximum number of concurrent jobs                      |
