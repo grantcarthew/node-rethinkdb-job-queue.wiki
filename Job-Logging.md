@@ -2,6 +2,8 @@
 
 To help with tracking job changes and job process debugging, `rethinkdb-job-queue` logs major state changes against jobs in the queue database. These log entries are either automatically added or can be manually added. 
 
+There is a default limit applied to the log entries restricting the number of entries to 1000. See the Queue option [[limitJobLogs|Queue-Options#queue-limitjoblogs-option]] for more detail.
+
 ### Automatic Logging
 
 The following is a list of job events that will cause `rethinkdb-job-queue` to add a log entry against a job:
