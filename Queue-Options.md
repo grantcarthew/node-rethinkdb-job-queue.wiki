@@ -191,22 +191,6 @@ It is important to note that the log limit is only applied during the job comple
 
 If the number of log entries on a job exceeds the `limitJobLogs` value and the job is completed or failed, the most recent log entries are retained up to the `limitJobLogs` value. There is also a log truncation entry added to the existing log entries.
 
-Here is an example of the truncation log entry:
-
-```js
-{
-  "data":  "Retaining 3 log entries" ,
-  "date": Mon Mar 20 2017 00:10:33 GMT+00:00 ,
-  "message":  "Job logs have been truncated" ,
-  "processCount": 2 ,
-  "queueId":  "WebDev:rjqJobQueueTests:jobCompleted:43870:d0d30257-6c2b-4553-9779-4a3c2e97fae2" ,
-  "retryCount": 0 ,
-  "status":  "completed" ,
-  "type":  "information"
-}
-
-```
-
 ### `limitJobLogs` Example
 
 This example shows setting the `limitJobLogs` option to `50`.
@@ -218,6 +202,22 @@ const q = new Queue(null, { limitJobLogs: 50})
 
 ```
 
+If the above limit is reached on a job the following log entry is added:
+
+```js
+
+{
+  "data":  "Retaining 50 log entries" ,
+  "date": Mon Mar 20 2017 00:10:33 GMT+00:00 ,
+  "message":  "Job logs have been truncated" ,
+  "processCount": 2 ,
+  "queueId":  "WebDev:rjqJobQueueTests:jobCompleted:43870:d0d30257-6c2b-4553-9779-4a3c2e97fae2" ,
+  "retryCount": 0 ,
+  "status":  "waiting" ,
+  "type":  "information"
+}
+
+```
 
 ## Queue `removeFinishedJobs` Option
 
