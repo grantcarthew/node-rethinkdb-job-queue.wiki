@@ -4,7 +4,7 @@
 
 __Get:__ _Number_
 
-*   Returns the configured value for [[limitJobLogs|Queue-Master#limit-job-logs]]
+*   Returns the configured value for [[limitJobLogs|Queue-Options#queue-limitjoblogs-option]]
 
 __Example:__
 
