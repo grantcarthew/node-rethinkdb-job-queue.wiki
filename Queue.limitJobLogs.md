@@ -12,8 +12,8 @@ __Example:__
 
 const Queue = require('rethinkdb-job-queue')
 const q = new Queue()
-let rfj = q.limitJobLogs
-// rfj === 1000
+let limit = q.limitJobLogs
+// limit === 1000
 
 ```
 
