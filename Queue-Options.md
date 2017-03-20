@@ -2,16 +2,16 @@
 
 When creating the Queue object you can supply options to customize the way the queue works. Each one of the Queue object options is discussed below. See the [[Queue Constructor]] document for more detail.
 
-| Option                                                 | Type       | Default                     |
-|--------------------------------------------------------|------------|-----------------------------|
-| [name](#queue-name-option)                             | String     | `rjqJobList`                |
-| [databaseInitDelay](#queue-databaseinitdelay-option)   | Integer    | `1000` ms (1 sec)           |
-| [queryRunOptions](#queue-queryrunoptions-option)       | Boolean    | `{ readMode: 'majority' }`  |
-| [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |
-| [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |
-| [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |
-| [limitJobLogs](#queue-limitjoblogs-option)             | Integer    | `1000` log entries          |
-| [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |
+| Option                                                 | Type       | Default                     | Version |
+|--------------------------------------------------------|------------|-----------------------------|---------|
+| [name](#queue-name-option)                             | String     | `rjqJobList`                |         |
+| [databaseInitDelay](#queue-databaseinitdelay-option)   | Integer    | `1000` ms (1 sec)           |         |
+| [queryRunOptions](#queue-queryrunoptions-option)       | Boolean    | `{ readMode: 'majority' }`  |         |
+| [changeFeed](#queue-changefeed-option)                 | Boolean    | `true`                      |         |
+| [concurrency](#queue-concurrency-option)               | Integer    | `1`                         |         |
+| [masterInterval](#queue-masterinterval-option)         | Integer    | `310000` ms (5 min 10 sec)  |         |
+| [limitJobLogs](#queue-limitjoblogs-option)             | Integer    | `1000` log entries          | v3.1.0  |
+| [removeFinishedJobs](#queue-removefinishedjobs-option) | Bool / Int | `15552000000` ms (180 days) |         |
 
 ## Options Example
 
@@ -183,9 +183,25 @@ const q = new Queue(null, { masterInterval: 600000 })
 
 ### Default: `1000` maximum number of log entries for each job
 
-### Valid: Any positive integer. Do set to `0`.
+### Valid: Any positive integer. Do not set to `0`.
 
-If your job queue is using the [[Job Repeat]] option or some other variant of processing that will cause a job to never be completed or terminated, then the Jobs log entries will continue to grow in number. This Queue option will limit the Jobs log entries to the value specified.
+Using the [[Job Repeat]] option or some other variant of processing, a Jobs log entries will continue to grow in number. This Queue option will limit the Jobs log entries to the value specified.
+
+It is important to note that the log limit is only applied during the job completion or failure. If some other processing is applied to a single job and it is never completed or failed the log limit will not apply.
+
+If the number of log entries on a job exceeds the `limitJobLogs` value and the job is completed or failed, the most recent log entries are retained up to the `limitJobLogs` value. There is also a log truncation entry added to the existing log entries.
+
+### `limitJobLogs` example
+
+This example shows setting the `limitJobLogs` option to `50`.
+
+```js
+
+const Queue = require('rethinkdb-job-queue')
+const q = new Queue(null, { limitJobLogs: 50})
+
+```
+
 
 ## Queue `removeFinishedJobs` Option
 
