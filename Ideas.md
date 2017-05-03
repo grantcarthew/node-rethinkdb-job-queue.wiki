@@ -15,7 +15,7 @@ Would be a good addition.
 
 A [great discussion on Kue](https://github.com/Automattic/kue/issues/441) about rate limiting.
 
-Now documented on #61
+Now documented on [#61](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/61)
 
 ### Change `Events` argument to an object with job properties.
 
