@@ -19,7 +19,7 @@ A [great discussion on Kue](https://github.com/Automattic/kue/issues/441) about 
 
 The events returned by the Queue object could contain more detail about the job. I suggest changing the event returned argument to be an object with many properties for all events.
 
-## Cron Scheduled Jobs
+### Cron Scheduled Jobs
 
 Watching [this Bull issue](https://github.com/OptimalBits/bull/issues/252#issuecomment-298736058) for interest. 
 
