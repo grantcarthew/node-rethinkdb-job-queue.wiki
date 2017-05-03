@@ -15,6 +15,8 @@ Would be a good addition.
 
 A [great discussion on Kue](https://github.com/Automattic/kue/issues/441) about rate limiting.
 
+Now documented on #61
+
 ### Change `Events` argument to an object with job properties.
 
 The events returned by the Queue object could contain more detail about the job. I suggest changing the event returned argument to be an object with many properties for all events.
