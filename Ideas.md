@@ -20,7 +20,11 @@ A [great discussion on Kue](https://github.com/Automattic/kue/issues/441) about 
 Found this: https://github.com/whyhankee/dbwrkr
 It's a shame it was not around before I started work on the queue.
 
-### Add [[Job.name]] to the arguments returned by the `Events`.
+### Change `Events` argument to an object with job properties.
 
-This was a feature I didn't think about adding when the `name` feature was added to jobs. Could be handy to have the job name in the returned events. This would probably change the public API though so would need some thought.
+The events returned by the Queue object could contain more detail about the job. I suggest changing the event returned argument to be an object with many properties for all events.
+
+## Cron Scheduled Jobs
+
+Watching [this Bull issue](https://github.com/OptimalBits/bull/issues/252#issuecomment-298736058) for interest. 
 
