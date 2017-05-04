@@ -97,7 +97,7 @@ If you have finished processing a job and you have a reason to delay it, you can
 
 1.   Job `timeout` processing and `onCancel` handlers are removed.
 2.   If the `Job` object has a [[Job Status]] of `active`, its status is changed to `waiting`.
-3.   A new log entry is added to the Job with the message "Job has not been processed to completion and is being placed back into the queue".
+3.   A new log entry is added to the Job with the message "Job has not been processed to completion and is being placed back into the queue". _Log entry new in v3.1.1_
 3.   The `Job` object is saved as is back to the queue database table.
 
 With this in mind, you have the ability to add or change any data associated with the job whilst the job is within the process handler, saving it on the `next()` call.
