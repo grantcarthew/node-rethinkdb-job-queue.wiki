@@ -3,6 +3,7 @@
 ## vNext
 
 *   Added extra log entry when the job is passed back into the `next(null, job)` callback.
+*   Dependency packages updated.
 
 ## v3.1.0 / 2017-03-20
 
