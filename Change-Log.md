@@ -1,5 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
+## vNext
+
+*   Added extra log entry when the job is passed back into the `next(null, job)` callback.
+
 ## v3.1.0 / 2017-03-20
 
 *   Add [[Queue.limitJobLogs]] option and feature.
