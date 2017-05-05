@@ -6,7 +6,7 @@ __Parameter:__ `dateEnable` _Date_
 
 *   The new `dateEnable` value for the job.
 
-__Returns:__ `Promise` => `Job Object`
+__Returns:__ `Job Object`
 
 __Example:__
 
