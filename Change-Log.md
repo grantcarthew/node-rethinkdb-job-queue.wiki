@@ -1,6 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
-## vNext
+## v3.1.2 / 2017-05-07
+
+*   TypeScript definitions added thanks to [Talin (@viridia)](https://github.com/viridia)
+
+## v3.1.1 / 2017-05-04
 
 *   Added extra log entry when the job is passed back into the `next(null, job)` callback.
 *   Dependency packages updated.
