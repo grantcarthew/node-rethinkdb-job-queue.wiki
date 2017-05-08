@@ -22,7 +22,7 @@ q.createJob().setRetryMax(6)
 
 ## Description
 
-The `Job.setRetryMax` changes the current `retryMax` value assigned to the job.
+The `Job.setRetryMax` changes the current `retryMax` value assigned to the job. This change is not persisted to the database. Use [[Queue.addJob]] or [[Job.update]] to save any changes.
 
 See the [[Job Options]] document for more detail.
 

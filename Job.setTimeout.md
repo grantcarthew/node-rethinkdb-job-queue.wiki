@@ -22,7 +22,7 @@ q.createJob().setTimeout(10000)
 
 ## Description
 
-The `Job.setTimeout` method changes the current `timeout` value assigned to the job.
+The `Job.setTimeout` method changes the current `timeout` value assigned to the job. This change is not persisted to the database. Use [[Queue.addJob]] or [[Job.update]] to save any changes.
 
 See the [[Job Options]] document for more detail.
 

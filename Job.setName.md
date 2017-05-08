@@ -22,7 +22,7 @@ q.createJob().setName('Unique Job Name or Group Name')
 
 ## Description
 
-The `Job.setName` method changes the current `name` value assigned to the job.
+The `Job.setName` method changes the current `name` value assigned to the job. This change is not persisted to the database. Use [[Queue.addJob]] or [[Job.update]] to save any changes.
 
 See the [[Job Name]] document for more detail.
 

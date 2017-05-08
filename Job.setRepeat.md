@@ -22,7 +22,7 @@ q.createJob().setRepeat(6)
 
 ## Description
 
-The `Job.setRepeat` method changes the current `repeat` value assigned to the job.
+The `Job.setRepeat` method changes the current `repeat` value assigned to the job. This change is not persisted to the database. Use [[Queue.addJob]] or [[Job.update]] to save any changes.
 
 See the [[Job Repeat]] document for more detail.
 

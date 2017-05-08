@@ -22,7 +22,7 @@ q.createJob().setRepeatDelay(12000)
 
 ## Description
 
-The `Job.setRepeatDelay` method changes the current `repeatDelay` value assigned to the job.
+The `Job.setRepeatDelay` method changes the current `repeatDelay` value assigned to the job. This change is not persisted to the database. Use [[Queue.addJob]] or [[Job.update]] to save any changes.
 
 See the [[Job Repeat]] document for more detail.
 
