@@ -14,7 +14,7 @@ job.update().catch(err => console.error(err))
 
 ## Description
 
-The `Job.update` method enables you to customize a job any way you like. See the [[Job Editing]] document for more detail. 
+The `Job.update` method pushes any changes to the job properties to the database. It enables you to customize a job any way you like. See the [[Job Editing]] document for more detail. 
 
 When the `Job.update` method is called a job log entry is added automatically. The `log.data` property contains a copy of the old job data excluding the `Job.log` property.
 
