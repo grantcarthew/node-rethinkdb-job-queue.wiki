@@ -117,7 +117,7 @@
 
 *   Added [[Job.getLastLog]] method.
 *   Renamed the `job-add-log` module to `job-log`.
-*   Calling [[Job.setProgress]] adds a log entry automatically.
+*   Calling [[Job.setProgress (renamed to Job.updateProgress in v2.0 above)|Job.updateProgress]] adds a log entry automatically.
 *   Added `Object.freeze` to enum objects.
 
 ## v1.0.1 / 2016-10-17
