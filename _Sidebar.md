@@ -64,6 +64,7 @@
 *   [[Queue.reset]]
 *   [[Queue.stop]]
 *   [[Queue.drop]]
+*   [[Queue.Job]]
 
 ## Queue Properties
 
