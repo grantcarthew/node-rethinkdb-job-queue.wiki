@@ -1,5 +1,9 @@
 # `rethinkdb-job-queue` Change log
 
+## v3.1.3 / 2017-05-15
+
+*   TypeScript definitions updated.
+
 ## v3.1.2 / 2017-05-07
 
 *   TypeScript definitions added thanks to [Talin (@viridia)](https://github.com/viridia)
