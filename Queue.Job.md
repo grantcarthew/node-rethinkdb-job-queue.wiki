@@ -1,0 +1,20 @@
+## Method Signature
+
+### `Queue.Job`
+
+__Returns:__ `Job` object
+
+__Example:__
+
+```js
+
+let jobObject = q.Job
+
+```
+
+## Description
+
+This public facing API was added in v3.1.3 of the `rethinkdb-job-queue` purely to support the TypeScript definitions. The Job object has been defined as an abstract class.
+
+It is not needed by client code and should not be used.
+
