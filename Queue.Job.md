@@ -2,13 +2,14 @@
 
 ### `Queue.Job`
 
-__Returns:__ `Job` object
+__Returns:__ `Job` object reference
 
 __Example:__
 
 ```js
 
-let jobObject = q.Job
+// Do not use this public API.
+// Added to support TypeScript.
 
 ```
 
