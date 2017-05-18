@@ -10,7 +10,7 @@ If you have a need to process complex jobs `rethinkdb-job-queue` may do the job 
 *   [FILO Job](#filo-job)
 *   [Incomplete Job](#incomplete-job)
 
-By all means use `rethinkdb-job-queue` if it meets your requirements, however please use the right tool for the right job. Consider other options before making a decision.
+By all means use `rethinkdb-job-queue` if it meets your requirements, however please use the right tool for the right job. Consider other options before making a decision. See [this issue](https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/64) for an example of when you should roll your own queue.
 
 ## Fixed Multi-Part Job
 
