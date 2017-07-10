@@ -11,6 +11,8 @@
 
 ## What is a job queue?
 
+Queues are an everyday part of life and are more complex than you might think. Queueing Theory has been around since the early 1900s. The 30 page book [The Essential Guide to Queueing Theory](https://www.vividcortex.com/resources/queueing-theory) is a great introduction and well worth the read.
+
 When building an application you will typically need to process many tasks or jobs for one reason or another. Some examples of jobs you may need to process within an application are;
 
 *   Sending emails to application users; Registration, News Letters, or confirmation emails for example.
