@@ -25,3 +25,7 @@ The events returned by the Queue object could contain more detail about the job.
 
 Watching [this Bull issue](https://github.com/OptimalBits/bull/issues/252#issuecomment-298736058) for interest. 
 
+### Change instantiation code
+
+Don't know if this is worth worrying about however have a read here: https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/74
+It may be worth moving from a constructor `new Queue()` to a factory function `queueFactory.create()`.
