@@ -38,6 +38,7 @@
 *   [[Debugging]]
 *   [[Testing]]
 *   [[Ideas]]
+*   [Code of Conduct](https://github.com/grantcarthew/node-rethinkdb-job-queue/blob/master/CODE_OF_CONDUCT.md)
 
 ## API
 
