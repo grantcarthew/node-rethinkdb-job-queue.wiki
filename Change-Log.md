@@ -1,5 +1,11 @@
 # `rethinkdb-job-queue` Change log
 
+## v3.1.4 / 2017-08-31
+
+*   Dependencies update.
+*   Fixed dbReview tests.
+*   Added CODE_OF_CONDUCT.md
+
 ## v3.1.3 / 2017-05-15
 
 *   TypeScript definitions updated.
