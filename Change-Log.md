@@ -2,7 +2,7 @@
 
 ## v3.1.4 / 2017-08-31
 
-*   Dependencies update.
+*   Dependencies updated.
 *   Fixed dbReview tests.
 *   Added CODE_OF_CONDUCT.md
 
