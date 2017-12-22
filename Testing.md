@@ -10,7 +10,15 @@ There are over 1300 tests available to run against `rethinkdb-job-queue`. Due to
 
 ## Running the Tests
 
-If you installed RethinkDB on your laptop and you are testing on your laptop you can simply do the following from a command line:
+If you have [docker-compose](https://docs.docker.com/compose/) installed, first run the following command to launch RethinkDB:
+
+```sh
+docker-compose up
+```
+
+If you installed RethinkDB on your laptop, make sure the service is running.
+
+Once RethinkDB is running simply do the following from a command line:
 
 ```sh
 
