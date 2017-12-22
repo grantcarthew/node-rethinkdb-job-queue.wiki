@@ -1,5 +1,11 @@
 # `rethinkdb-job-queue` Change log
 
+## v3.1.5 / 2017-12-22
+
+*   Dependencies updated.
+*   Added `docker-compose.yaml` to support testing.
+*   Fixed table name collisions in the tests.
+
 ## v3.1.4 / 2017-08-31
 
 *   Dependencies updated.
