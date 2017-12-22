@@ -32,4 +32,4 @@ It may be worth moving from a constructor `new Queue()` to a factory function `q
 
 ### Update Test to support Async/Await
 
-You would also migrate the test to Jest. I'm very impressed with it.
+You would also migrate the test to [Jest](https://facebook.github.io/jest/). I'm very impressed with it.
