@@ -29,3 +29,7 @@ Watching [this Bull issue](https://github.com/OptimalBits/bull/issues/252#issuec
 
 Don't know if this is worth worrying about however have a read here: https://github.com/grantcarthew/node-rethinkdb-job-queue/issues/74
 It may be worth moving from a constructor `new Queue()` to a factory function `queueFactory.create()`.
+
+### Update Test to support Async/Await
+
+You would also migrate the test to Jest. I'm very impressed with it.
