@@ -14,3 +14,5 @@ To use the below commands from the command line, change directory into the locat
 | `npm run coverage` | Produces a coverage report using [Istanbul](https://github.com/gotwarlost/istanbul) |
 | `npm run build`    | Transpiles the `src` directory to the `dist` directory                              |
 | `npm run upgrade`  | Upgrades the projects dependency packages                                           |
+
+If you have `docker-compose` installed there is a `docker-compose.yaml` file in the root of the repository you can use to launch an instance of RethinkDB. This is handy for testing purposes.
