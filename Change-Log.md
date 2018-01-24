@@ -1,5 +1,10 @@
 # `rethinkdb-job-queue` Change log
 
+## v3.1.6 / 2018-01-24
+
+*   Fixed the README NSP link.
+*   Dependencies updated.
+
 ## v3.1.5 / 2017-12-22
 
 *   Dependencies updated.
